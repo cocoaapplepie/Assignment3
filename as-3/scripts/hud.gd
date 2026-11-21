@@ -1,0 +1,70 @@
+extends CanvasLayer
+## HUD：钥匙计数、交互提示、画框对话框、通关提示。
+## 完全通过 GameState 信号驱动，可实例化到任何关卡。
+
+var _dialog_lock := 0.0
+
+@onready var key_label: Label = $Root/KeyLabel
+@onready var gravity_label: Label = $Root/GravityLabel
+@onready var prompt_label: Label = $Root/PromptLabel
+@onready var dialog_panel: PanelContainer = $Root/DialogPanel
+@onready var speaker_label: Label = $Root/DialogPanel/VBox/SpeakerLabel
+@onready var body_label: RichTextLabel = $Root/DialogPanel/VBox/BodyLabel
+@onready var complete_panel: PanelContainer = $Root/CompletePanel
+
+func _ready() -> void:
+	GameState.keys_changed.connect(_on_keys_changed)
+	GameState.prompt_changed.connect(_on_prompt_changed)
+	GameState.dialog_requested.connect(_on_dialog_requested)
+	GameState.dialog_closed.connect(_on_dialog_closed)
+	GameState.level_completed.connect(_on_level_completed)
+	prompt_label.text = ""
+	dialog_panel.visible = false
+	complete_panel.visible = false
+	_on_keys_changed(GameState.collected_keys, GameState.total_keys)
+	var player := get_tree().get_first_node_in_group("player")
+	if player != null and player.has_signal("gravity_changed"):
+		player.gravity_changed.connect(_on_gravity_changed)
+
+func _process(delta: float) -> void:
+	_dialog_lock = maxf(_dialog_lock - delta, 0.0)
+
+func _on_keys_changed(collected: int, total: int) -> void:
+	key_label.text = "钥匙 %d/%d" % [collected, total]
+	if total > 0 and collected >= total:
+		key_label.modulate = Color(0.65, 1.0, 0.70)
+	else:
+		key_label.modulate = Color(1, 1, 1)
+
+func _on_gravity_changed(dir: Vector2) -> void:
+	var name_text := "向下"
+	if absf(dir.x) > 0.6:
+		name_text = "水平向左" if dir.x < 0.0 else "水平向右"
+	elif dir.y < -0.6:
+		name_text = "向上（天花板）"
+	elif absf(dir.x) > 0.2:
+		name_text = "斜向"
+	gravity_label.text = "重力：%s      [鼠标左键]按住瞄准 · 松开施法" % name_text
+
+func _on_prompt_changed(text: String) -> void:
+	prompt_label.text = text
+	prompt_label.visible = text != ""
+
+func _on_dialog_requested(speaker: String, lines: PackedStringArray) -> void:
+	speaker_label.text = speaker
+	body_label.text = "\n".join(lines)
+	dialog_panel.visible = true
+	_dialog_lock = 0.25
+
+func _on_dialog_closed() -> void:
+	dialog_panel.visible = false
+
+func _on_level_completed() -> void:
+	complete_panel.visible = true
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not dialog_panel.visible or _dialog_lock > 0.0:
+		return
+	if event.is_action_pressed("interact"):
+		GameState.close_dialog()
+		get_viewport().set_input_as_handled()

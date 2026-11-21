@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/blue_plane.gd" id="1_plane"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plane"]
+size = Vector2(160, 20)
+
+[node name="BluePlane" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_plane")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_plane")

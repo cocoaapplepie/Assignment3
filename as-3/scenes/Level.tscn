@@ -1,0 +1,193 @@
+[gd_scene format=3 uid="uid://bqyxnb3d2ar06"]
+
+[ext_resource type="Script" uid="uid://dnp6kpq7rgavs" path="res://scripts/level.gd" id="1_level"]
+[ext_resource type="Script" uid="uid://ckex6p3qv0u7m" path="res://scripts/backdrop.gd" id="2_backdrop"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/BluePlane.tscn" id="4_blue_plane"]
+[ext_resource type="PackedScene" path="res://scenes/WhiteXPlatform.tscn" id="5_platform"]
+[ext_resource type="PackedScene" path="res://scenes/Key.tscn" id="6_key"]
+[ext_resource type="PackedScene" path="res://scenes/Hazard.tscn" id="7_hazard"]
+[ext_resource type="PackedScene" path="res://scenes/Painting.tscn" id="8_painting"]
+[ext_resource type="PackedScene" path="res://scenes/ExitGate.tscn" id="9_gate"]
+[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="10_hud"]
+[ext_resource type="PackedScene" path="res://scenes/StoneBlock.tscn" id="11_stone"]
+[ext_resource type="PackedScene" path="res://scenes/KillWall.tscn" id="12_kill_wall"]
+
+[node name="Level" type="Node2D" unique_id=1487999791]
+script = ExtResource("1_level")
+
+[node name="Backdrop" type="Node2D" parent="." unique_id=728958292]
+z_index = -10
+script = ExtResource("2_backdrop")
+
+[node name="Solidity" type="Node2D" parent="." unique_id=336427711]
+
+[node name="FloorA" parent="Solidity" unique_id=2091683336 instance=ExtResource("11_stone")]
+position = Vector2(760, 860)
+size = Vector2(1520, 60)
+
+[node name="FloorB" parent="Solidity" unique_id=397795676 instance=ExtResource("11_stone")]
+position = Vector2(2080, 860)
+size = Vector2(640, 60)
+
+[node name="Ledge1" parent="Solidity" unique_id=1145251270 instance=ExtResource("11_stone")]
+position = Vector2(2217, 1043)
+size = Vector2(160, 20)
+
+[node name="Ledge2" parent="Solidity" unique_id=6655781 instance=ExtResource("11_stone")]
+position = Vector2(876, 362)
+size = Vector2(140, 20)
+
+[node name="BluePlanes" type="Node2D" parent="." unique_id=1695216562]
+
+[node name="BluePlaneCeiling" parent="BluePlanes" unique_id=1495855590 instance=ExtResource("4_blue_plane")]
+position = Vector2(620, 690)
+size = Vector2(200, 20)
+
+[node name="BluePlaneCeiling2" parent="BluePlanes" unique_id=118253513 instance=ExtResource("4_blue_plane")]
+position = Vector2(617, 510)
+size = Vector2(200, 20)
+
+[node name="BluePlaneCeiling3" parent="BluePlanes" unique_id=904942533 instance=ExtResource("4_blue_plane")]
+position = Vector2(419, 360)
+size = Vector2(200, 20)
+
+[node name="BluePlaneWall" parent="BluePlanes" unique_id=2117386031 instance=ExtResource("4_blue_plane")]
+position = Vector2(1593, 689)
+rotation = -1.5707964
+size = Vector2(200, 20)
+
+[node name="BluePlaneDiagonal" parent="BluePlanes" unique_id=1711751523 instance=ExtResource("4_blue_plane")]
+position = Vector2(1336, 428.99997)
+rotation = 0.7853982
+size = Vector2(240, 18)
+
+[node name="BluePlaneReturnA" parent="BluePlanes" unique_id=674667787 instance=ExtResource("4_blue_plane")]
+position = Vector2(1720, 452)
+size = Vector2(120, 16)
+
+[node name="BluePlaneReturnA2" parent="BluePlanes" unique_id=370187645 instance=ExtResource("4_blue_plane")]
+position = Vector2(1868, 330)
+size = Vector2(120, 16)
+
+[node name="BluePlaneReturnA3" parent="BluePlanes" unique_id=375587004 instance=ExtResource("4_blue_plane")]
+position = Vector2(2163, 454)
+size = Vector2(120, 16)
+
+[node name="BluePlaneReturnB" parent="BluePlanes" unique_id=737496021 instance=ExtResource("4_blue_plane")]
+position = Vector2(2003, 687)
+size = Vector2(120, 16)
+
+[node name="DynamicPlatforms" type="Node2D" parent="." unique_id=1818887013]
+
+[node name="WhiteX1" parent="DynamicPlatforms" unique_id=210447395 instance=ExtResource("5_platform")]
+position = Vector2(886, 601)
+scale = Vector2(2, 2)
+size = Vector2(110, 16)
+exist_time = 2.0
+
+[node name="WhiteX2" parent="DynamicPlatforms" unique_id=1006380475 instance=ExtResource("5_platform")]
+position = Vector2(1942, 517)
+size = Vector2(110, 16)
+start_offset = 0.35
+
+[node name="WhiteX3" parent="DynamicPlatforms" unique_id=2085078953 instance=ExtResource("5_platform")]
+position = Vector2(1770, 629)
+size = Vector2(110, 16)
+start_offset = 0.7
+
+[node name="Keys" type="Node2D" parent="." unique_id=1825667564]
+
+[node name="Key1" parent="Keys" unique_id=757373510 instance=ExtResource("6_key")]
+position = Vector2(927, 641)
+
+[node name="Key2" parent="Keys" unique_id=1339496074 instance=ExtResource("6_key")]
+position = Vector2(359, 396)
+
+[node name="Key3" parent="Keys" unique_id=2091889288 instance=ExtResource("6_key")]
+position = Vector2(2196, 801)
+
+[node name="Hazards" type="Node2D" parent="." unique_id=948786165]
+
+[node name="SpikeRow" parent="Hazards" unique_id=1269337433 instance=ExtResource("7_hazard")]
+position = Vector2(480, 824)
+size = Vector2(72, 28)
+
+[node name="SpikeRow2" parent="Hazards" unique_id=475568395 instance=ExtResource("7_hazard")]
+position = Vector2(471, 386)
+rotation = 3.1415927
+size = Vector2(72, 28)
+
+[node name="SpikeRow3" parent="Hazards" unique_id=652722650 instance=ExtResource("7_hazard")]
+position = Vector2(910, 380)
+rotation = 3.1415927
+size = Vector2(72, 28)
+
+[node name="Pit" parent="Hazards" unique_id=2026228495 instance=ExtResource("7_hazard")]
+position = Vector2(1640, 900)
+size = Vector2(240, 120)
+spikes = 6
+
+[node name="Pit2" parent="Hazards" unique_id=1297677693 instance=ExtResource("7_hazard")]
+position = Vector2(1092, 865)
+size = Vector2(240, 120)
+spikes = 6
+
+[node name="Paintings" type="Node2D" parent="." unique_id=604672930]
+
+[node name="Painting1" parent="Paintings" unique_id=862888458 instance=ExtResource("8_painting")]
+position = Vector2(300, 690)
+speaker = "会说话的画像 · 老校长"
+lines = PackedStringArray("年轻人，魔杖不只是用来照明。", "按住鼠标左键瞄准蓝色平面，松开左键就会吸附过去。", "虚线指到哪里，你就会落到哪里。")
+unlock_keys = 1
+lines_after_unlock = PackedStringArray("干得好，第一把钥匙已经到手了。", "竖直的蓝色平面让你沿墙行走，别怕。", "离开蓝色平面一会儿，重力就会自己恢复。")
+
+[node name="Painting2" parent="Paintings" unique_id=242220899 instance=ExtResource("8_painting")]
+position = Vector2(1300, 690)
+speaker = "会说话的画像 · 石像守卫"
+lines = PackedStringArray("白色的格纹板子不牢靠。", "它亮一下就会消失，踩上去要算好时机。")
+unlock_keys = 2
+lines_after_unlock = PackedStringArray("两把钥匙了……门就在最右边。", "斜着的蓝色平面会把你斜着拉住，试着沿它走。")
+
+[node name="Painting3" parent="Paintings" unique_id=252194160 instance=ExtResource("8_painting")]
+position = Vector2(2242, 688)
+speaker = "会说话的画像 · 门房"
+lines = PackedStringArray("钥匙不满三把，封印不会开。", "深渊里摔下去，钥匙会全部回到原处。")
+lines_after_unlock = PackedStringArray("三把钥匙齐了！封印已解除，走过去吧。")
+
+[node name="ExitGate" parent="." unique_id=1840007388 instance=ExtResource("9_gate")]
+position = Vector2(2158, 367)
+
+[node name="KillWalls" type="Node2D" parent="." unique_id=1101893712]
+
+[node name="TopBoundary" parent="KillWalls" unique_id=604929997 instance=ExtResource("12_kill_wall")]
+position = Vector2(1230, 30)
+size = Vector2(2660, 90)
+
+[node name="BottomBoundary" parent="KillWalls" unique_id=2132262524 instance=ExtResource("12_kill_wall")]
+position = Vector2(1230, 1010)
+size = Vector2(2660, 120)
+show_runes = false
+
+[node name="LeftBoundary" parent="KillWalls" unique_id=1443991034 instance=ExtResource("12_kill_wall")]
+position = Vector2(-20, 450)
+size = Vector2(100, 1100)
+
+[node name="RightBoundary" parent="KillWalls" unique_id=731481563 instance=ExtResource("12_kill_wall")]
+position = Vector2(2450, 450)
+size = Vector2(100, 1100)
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=917532559]
+position = Vector2(140, 780)
+
+[node name="Player" parent="." unique_id=1085538736 instance=ExtResource("3_player")]
+position = Vector2(140, 780)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1265343476]
+position = Vector2(140, 780)
+limit_left = 0
+limit_top = 0
+limit_right = 2460
+limit_bottom = 900
+
+[node name="HUD" parent="." unique_id=755527944 instance=ExtResource("10_hud")]
