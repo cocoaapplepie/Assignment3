@@ -3,7 +3,7 @@ extends Area2D
 ## 收集后隐藏并计数；关卡死亡重置时由 level.gd 调用 reset_key() 重新出现。
 
 @export var auto_pickup := true
-@export var prompt_text := "按 E 拾取钥匙"
+@export var prompt_text := "Press E to pick up the key"
 @export var gold := Color(1.0, 0.82, 0.28)
 
 var taken := false

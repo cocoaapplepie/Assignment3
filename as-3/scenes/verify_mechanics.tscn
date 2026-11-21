@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://cxm7pq3g7ykoe" path="res://scripts/verify_mechanics.gd" id="1_verify"]
+
+[node name="Verify" type="Node"]
+script = ExtResource("1_verify")

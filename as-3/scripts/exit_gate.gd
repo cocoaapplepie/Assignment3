@@ -49,7 +49,7 @@ func _on_body_entered(body: Node2D) -> void:
 		GameState.complete_level()
 	else:
 		var need := maxi(required_keys - GameState.collected_keys, 0)
-		GameState.set_prompt(self, "封印未解除：还需要 %d 把钥匙" % need)
+		GameState.set_prompt(self, "Seal Not Broken: %d more keys are needed" % need)
 
 func _on_body_exited(body: Node2D) -> void:
 	if not body.is_in_group("player"):

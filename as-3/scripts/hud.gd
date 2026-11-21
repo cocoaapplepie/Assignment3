@@ -30,21 +30,21 @@ func _process(delta: float) -> void:
 	_dialog_lock = maxf(_dialog_lock - delta, 0.0)
 
 func _on_keys_changed(collected: int, total: int) -> void:
-	key_label.text = "钥匙 %d/%d" % [collected, total]
+	key_label.text = "Key %d/%d" % [collected, total]
 	if total > 0 and collected >= total:
 		key_label.modulate = Color(0.65, 1.0, 0.70)
 	else:
 		key_label.modulate = Color(1, 1, 1)
 
 func _on_gravity_changed(dir: Vector2) -> void:
-	var name_text := "向下"
+	var name_text := "Down"
 	if absf(dir.x) > 0.6:
-		name_text = "水平向左" if dir.x < 0.0 else "水平向右"
+		name_text = "Horizontally to the left" if dir.x < 0.0 else "Horizontally to the right"
 	elif dir.y < -0.6:
-		name_text = "向上（天花板）"
+		name_text = "Up (toward the ceiling)"
 	elif absf(dir.x) > 0.2:
-		name_text = "斜向"
-	gravity_label.text = "重力：%s      [鼠标左键]按住瞄准 · 松开施法" % name_text
+		name_text = "Diagonal"
+	gravity_label.text = "Gravity: %s      [Left Mouse Button] Hold to aim · Release to cast" % name_text
 
 func _on_prompt_changed(text: String) -> void:
 	prompt_label.text = text

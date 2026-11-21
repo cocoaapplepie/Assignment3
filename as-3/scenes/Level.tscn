@@ -7,9 +7,9 @@
 [ext_resource type="PackedScene" path="res://scenes/WhiteXPlatform.tscn" id="5_platform"]
 [ext_resource type="PackedScene" path="res://scenes/Key.tscn" id="6_key"]
 [ext_resource type="PackedScene" path="res://scenes/Hazard.tscn" id="7_hazard"]
-[ext_resource type="PackedScene" path="res://scenes/Painting.tscn" id="8_painting"]
+[ext_resource type="PackedScene" uid="uid://ld7djhstdemv" path="res://scenes/Painting.tscn" id="8_painting"]
 [ext_resource type="PackedScene" path="res://scenes/ExitGate.tscn" id="9_gate"]
-[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="10_hud"]
+[ext_resource type="PackedScene" uid="uid://d0ddbcithwq1q" path="res://scenes/HUD.tscn" id="10_hud"]
 [ext_resource type="PackedScene" path="res://scenes/StoneBlock.tscn" id="11_stone"]
 [ext_resource type="PackedScene" path="res://scenes/KillWall.tscn" id="12_kill_wall"]
 
@@ -137,23 +137,24 @@ spikes = 6
 
 [node name="Painting1" parent="Paintings" unique_id=862888458 instance=ExtResource("8_painting")]
 position = Vector2(300, 690)
-speaker = "会说话的画像 · 老校长"
-lines = PackedStringArray("年轻人，魔杖不只是用来照明。", "按住鼠标左键瞄准蓝色平面，松开左键就会吸附过去。", "虚线指到哪里，你就会落到哪里。")
+speaker = "The Talking Portrait · The Old Principal"
+lines = PackedStringArray("Young man, a wand isn\'t just for lighting the way.", "Hold down the left mouse button to aim at the blue plane; when you release the button, the object will snap into place.", "Wherever the dotted line points, that\'s where you\'ll land.")
 unlock_keys = 1
-lines_after_unlock = PackedStringArray("干得好，第一把钥匙已经到手了。", "竖直的蓝色平面让你沿墙行走，别怕。", "离开蓝色平面一会儿，重力就会自己恢复。")
+lines_after_unlock = PackedStringArray("Great job—you\'ve already got the first key.", "The vertical blue plane guides you along the wall—don\'t be afraid.")
 
 [node name="Painting2" parent="Paintings" unique_id=242220899 instance=ExtResource("8_painting")]
-position = Vector2(1300, 690)
-speaker = "会说话的画像 · 石像守卫"
-lines = PackedStringArray("白色的格纹板子不牢靠。", "它亮一下就会消失，踩上去要算好时机。")
+position = Vector2(1277, 591.00006)
+rotation = -2.3561945
+speaker = "The Talking Portrait · The Stone Statue Guard"
+lines = PackedStringArray("The white checkered boards aren\'t very sturdy, so you have to time your steps carefully when stepping on them.")
 unlock_keys = 2
-lines_after_unlock = PackedStringArray("两把钥匙了……门就在最右边。", "斜着的蓝色平面会把你斜着拉住，试着沿它走。")
+lines_after_unlock = PackedStringArray("Two keys... The door is on the far right.", "The slanted blue plane will pull you along at an angle; try walking along it.")
 
 [node name="Painting3" parent="Paintings" unique_id=252194160 instance=ExtResource("8_painting")]
 position = Vector2(2242, 688)
-speaker = "会说话的画像 · 门房"
-lines = PackedStringArray("钥匙不满三把，封印不会开。", "深渊里摔下去，钥匙会全部回到原处。")
-lines_after_unlock = PackedStringArray("三把钥匙齐了！封印已解除，走过去吧。")
+speaker = "The Talking Portrait · The Doorman"
+lines = PackedStringArray("Unless there are at least three keys, the seal will not break.", "If you fall into the abyss, all the keys will return to where they were.")
+lines_after_unlock = PackedStringArray("We have all three keys! The seal has been broken. Let\'s go through.")
 
 [node name="ExitGate" parent="." unique_id=1840007388 instance=ExtResource("9_gate")]
 position = Vector2(2158, 367)

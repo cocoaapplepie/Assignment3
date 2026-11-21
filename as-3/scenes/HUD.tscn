@@ -1,25 +1,29 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://d0ddbcithwq1q"]
 
-[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="Script" uid="uid://3yk2fisbif5a" path="res://scripts/hud.gd" id="1_hud"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialog"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
 bg_color = Color(0.07, 0.08, 0.15, 0.94)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.72, 0.60, 0.34, 1)
+border_color = Color(0.72, 0.6, 0.34, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
-content_margin_left = 18.0
-content_margin_top = 14.0
-content_margin_right = 18.0
-content_margin_bottom = 14.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_complete"]
-bg_color = Color(0.05, 0.10, 0.09, 0.95)
+content_margin_left = 26.0
+content_margin_top = 20.0
+content_margin_right = 26.0
+content_margin_bottom = 20.0
+bg_color = Color(0.05, 0.1, 0.09, 0.95)
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
@@ -29,22 +33,21 @@ corner_radius_top_left = 14
 corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
-content_margin_left = 26.0
-content_margin_top = 20.0
-content_margin_right = 26.0
-content_margin_bottom = 20.0
 
-[node name="HUD" type="CanvasLayer"]
+[node name="HUD" type="CanvasLayer" unique_id=989412917]
 script = ExtResource("1_hud")
 
-[node name="Root" type="Control" parent="."]
+[node name="Root" type="Control" parent="." unique_id=1957228017]
+layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="KeyLabel" type="Label" parent="Root"]
+[node name="KeyLabel" type="Label" parent="Root" unique_id=1906481286]
+layout_mode = 0
 offset_left = 24.0
 offset_top = 16.0
 offset_right = 340.0
@@ -53,9 +56,10 @@ theme_override_colors/font_color = Color(1, 0.93, 0.72, 1)
 theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.1, 1)
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 28
-text = "钥匙 0/3"
+text = "Key 0/3"
 
-[node name="GravityLabel" type="Label" parent="Root"]
+[node name="GravityLabel" type="Label" parent="Root" unique_id=2109396728]
+layout_mode = 0
 offset_left = 24.0
 offset_top = 54.0
 offset_right = 520.0
@@ -64,10 +68,10 @@ theme_override_colors/font_color = Color(0.72, 0.9, 1, 1)
 theme_override_colors/font_outline_color = Color(0.04, 0.05, 0.1, 1)
 theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 18
-text = "重力：向下      [鼠标左键]按住瞄准 · 松开施法"
+text = "Gravity: Dow      [Left Mouse Button] Hold to aim · Release to cast"
 
-[node name="PromptLabel" type="Label" parent="Root"]
-mouse_filter = 2
+[node name="PromptLabel" type="Label" parent="Root" unique_id=827494055]
+layout_mode = 0
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
@@ -83,10 +87,10 @@ theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.08, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 22
 horizontal_alignment = 1
-text = ""
 
-[node name="DialogPanel" type="PanelContainer" parent="Root"]
+[node name="DialogPanel" type="PanelContainer" parent="Root" unique_id=1047253487]
 visible = false
+layout_mode = 0
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -340.0
@@ -97,25 +101,27 @@ grow_horizontal = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_dialog")
 
-[node name="VBox" type="VBoxContainer" parent="Root/DialogPanel"]
+[node name="VBox" type="VBoxContainer" parent="Root/DialogPanel" unique_id=1130365268]
+layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="SpeakerLabel" type="Label" parent="Root/DialogPanel/VBox"]
-mouse_filter = 2
+[node name="SpeakerLabel" type="Label" parent="Root/DialogPanel/VBox" unique_id=120207060]
+layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.86, 0.45, 1)
 theme_override_font_sizes/font_size = 20
-text = "会说话的画像"
+text = "The Talking Portrait"
 
-[node name="BodyLabel" type="RichTextLabel" parent="Root/DialogPanel/VBox"]
-mouse_filter = 2
+[node name="BodyLabel" type="RichTextLabel" parent="Root/DialogPanel/VBox" unique_id=1787897627]
 custom_minimum_size = Vector2(620, 96)
+layout_mode = 2
+mouse_filter = 2
 bbcode_enabled = true
-text = ""
 scroll_active = false
 
-[node name="CompletePanel" type="PanelContainer" parent="Root"]
+[node name="CompletePanel" type="PanelContainer" parent="Root" unique_id=1536992465]
 visible = false
+layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -129,11 +135,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_complete")
 
-[node name="Label" type="Label" parent="Root/CompletePanel"]
-mouse_filter = 2
+[node name="Label" type="Label" parent="Root/CompletePanel" unique_id=421549379]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.72, 1, 0.82, 1)
 theme_override_font_sizes/font_size = 26
-text = "试炼完成！
-三把钥匙解除了密室封印。"
+text = "The trial is complete!
+The three keys have broken the seal."
 horizontal_alignment = 1
 vertical_alignment = 1

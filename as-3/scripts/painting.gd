@@ -7,9 +7,9 @@ extends Area2D
 	set(value):
 		frame_size = value
 		queue_redraw()
-@export var speaker := "会说话的画像"
+@export var speaker := "The Talking Portrait"
 @export_multiline var lines: PackedStringArray = PackedStringArray([
-	"年轻的巫师，魔杖能拉住蓝色平面，试试对它施法。",
+	"Young wizard, your wand can hold onto the blue plane—try casting a spell on it.",
 ])
 @export var unlock_keys := 3
 @export var lines_after_unlock: PackedStringArray = PackedStringArray()
@@ -31,7 +31,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player"):
 		return
 	_player_inside = true
-	GameState.set_prompt(self, "按 E 交谈")
+	GameState.set_prompt(self, "Press E to chat")
 
 func _on_body_exited(body: Node2D) -> void:
 	if not body.is_in_group("player"):
