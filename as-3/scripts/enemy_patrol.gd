@@ -12,7 +12,7 @@ extends CharacterBody2D
 ## 两者任一触发就按配置转身 / 停下。
 
 enum PatrolAxis { AUTO, HORIZONTAL, VERTICAL }
-
+@onready var game_state: Node = get_tree().get_first_node_in_group("game_state")
 @export_group("Patrol")
 @export var speed := 60.0
 @export var patrol_axis: PatrolAxis = PatrolAxis.AUTO
@@ -91,7 +91,7 @@ func _turn() -> void:
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
-		GameState.kill_player()
+		game_state.kill_player()
 
 func _draw() -> void:
 	var body_col := Color(0.62, 0.28, 0.72)

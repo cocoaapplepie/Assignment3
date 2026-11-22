@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://yo4mewmfrjsq"]
+
+[ext_resource type="Script" uid="uid://cy8hkx8203qnv" path="res://scripts/DormLevel/ladder.gd" id="1_xb1tl"]
+[ext_resource type="Texture2D" uid="uid://ejpq5qlmr0f7" path="res://assets/DormLevel/stuff_8.png" id="2_hpu12"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_lgojk"]
+points = PackedVector2Array(-31, -274, 97, -274, 27, 283, -101, 283)
+
+[node name="Ladder" type="Area2D" unique_id=1705180750]
+script = ExtResource("1_xb1tl")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=166076996]
+position = Vector2(-1.0000019, 3.8727112)
+scale = Vector2(3.6363637, 2.6181817)
+texture = ExtResource("2_hpu12")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1390857286]
+position = Vector2(-1, 0)
+shape = SubResource("ConvexPolygonShape2D_lgojk")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

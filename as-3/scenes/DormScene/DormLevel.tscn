@@ -1,0 +1,316 @@
+[gd_scene format=3 uid="uid://68ymd6gslvnn"]
+
+[ext_resource type="PackedScene" uid="uid://r2mypk4lfdxm" path="res://scenes/DormScene/player.tscn" id="1_ucj8v"]
+[ext_resource type="PackedScene" uid="uid://yo4mewmfrjsq" path="res://scenes/DormScene/ladder.tscn" id="2_sdr0d"]
+[ext_resource type="PackedScene" uid="uid://cw0hw338bgej1" path="res://scenes/DormScene/guard.tscn" id="3_632sb"]
+[ext_resource type="PackedScene" uid="uid://bn6r8i3xih8s2" path="res://scenes/DormScene/monitor.tscn" id="4_a0rbf"]
+[ext_resource type="Script" uid="uid://cq5xlt3js3bgp" path="res://scripts/DormLevel/moving_platform.gd" id="5_bsm3e"]
+[ext_resource type="PackedScene" uid="uid://cj3y2np8iy8xm" path="res://scenes/DormScene/portal_1.tscn" id="6_n162c"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_vjahr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o5qli"]
+size = Vector2(303, 19.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85g3d"]
+size = Vector2(196, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
+size = Vector2(192, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sugp2"]
+size = Vector2(179, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dklao"]
+size = Vector2(178, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jyhfs"]
+size = Vector2(149, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tbgi4"]
+size = Vector2(141, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o6xl0"]
+size = Vector2(810, 71)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tipki"]
+size = Vector2(753, 69)
+
+[sub_resource type="QuadMesh" id="QuadMesh_dklao"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yujjy"]
+size = Vector2(1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trceg"]
+size = Vector2(0.50000024, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_choun"]
+size = Vector2(0.50000024, 2.5)
+
+[sub_resource type="QuadMesh" id="QuadMesh_yujjy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eb6dy"]
+size = Vector2(127.999954, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tefeu"]
+size = Vector2(233.99986, 20)
+
+[node name="DormLevel" type="Node2D" unique_id=821790003]
+
+[node name="Player" parent="." unique_id=931642991 instance=ExtResource("1_ucj8v")]
+position = Vector2(80, 83)
+two_floor_height = 300.0
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=18339732]
+visible = false
+color = Color(0.5409905, 0.5409905, 0.5409905, 1)
+blend_mode = 1
+
+[node name="Platform" type="StaticBody2D" parent="." unique_id=398559022]
+position = Vector2(0, 122)
+collision_layer = 2
+collision_mask = 0
+metadata/_edit_group_ = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Platform" unique_id=1273155493]
+position = Vector2(146.51599, 9.249999)
+scale = Vector2(302.968, 20)
+mesh = SubResource("QuadMesh_vjahr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform" unique_id=212206576]
+position = Vector2(146.5, 9.25)
+shape = SubResource("RectangleShape2D_o5qli")
+
+[node name="Platform2" type="StaticBody2D" parent="." unique_id=451573368]
+position = Vector2(547, 122)
+collision_layer = 2
+collision_mask = 0
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Platform2" unique_id=56560391]
+position = Vector2(28.999973, 9)
+scale = Vector2(196.00003, 20)
+mesh = SubResource("QuadMesh_vjahr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2" unique_id=1139460950]
+position = Vector2(29, 9)
+shape = SubResource("RectangleShape2D_85g3d")
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="Platform2" unique_id=1044386099]
+position = Vector2(267.5, 8.999993)
+scale = Vector2(192.99998, 19.999994)
+mesh = SubResource("QuadMesh_vjahr")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Platform2" unique_id=198305228]
+position = Vector2(267, 9)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="Platform3" type="StaticBody2D" parent="." unique_id=2082083652]
+position = Vector2(257, 219)
+collision_layer = 2
+collision_mask = 0
+metadata/_edit_group_ = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Platform3" unique_id=455554866]
+position = Vector2(173.5, 10.750002)
+scale = Vector2(178.667, 20)
+mesh = SubResource("QuadMesh_vjahr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform3" unique_id=1489201034]
+position = Vector2(173.5, 11)
+shape = SubResource("RectangleShape2D_sugp2")
+
+[node name="Platform4" type="StaticBody2D" parent="." unique_id=18183679]
+position = Vector2(552, 296)
+collision_layer = 2
+collision_mask = 0
+metadata/_edit_group_ = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Platform4" unique_id=605405515]
+position = Vector2(101.99999, 10.75)
+scale = Vector2(178.00002, 20)
+mesh = SubResource("QuadMesh_vjahr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform4" unique_id=391712035]
+position = Vector2(102, 11)
+shape = SubResource("RectangleShape2D_dklao")
+
+[node name="Platform5" type="StaticBody2D" parent="." unique_id=970114945]
+position = Vector2(851, 223)
+collision_layer = 2
+collision_mask = 0
+metadata/_edit_group_ = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Platform5" unique_id=1707046576]
+position = Vector2(160.41675, 10.750002)
+scale = Vector2(149.16649, 20)
+mesh = SubResource("QuadMesh_vjahr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform5" unique_id=432385493]
+position = Vector2(160.5, 11)
+shape = SubResource("RectangleShape2D_jyhfs")
+
+[node name="Platform7" type="StaticBody2D" parent="." unique_id=625040906]
+position = Vector2(998, 357)
+collision_layer = 2
+collision_mask = 0
+metadata/_edit_group_ = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Platform7" unique_id=1832366952]
+position = Vector2(120.499985, 8.750002)
+scale = Vector2(140.99995, 20)
+mesh = SubResource("QuadMesh_vjahr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform7" unique_id=242987211]
+position = Vector2(120.5, 9)
+shape = SubResource("RectangleShape2D_tbgi4")
+
+[node name="Platform8" type="StaticBody2D" parent="." unique_id=1120792937]
+position = Vector2(-78, 597)
+collision_layer = 2
+collision_mask = 0
+metadata/_edit_group_ = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Platform8" unique_id=130693332]
+position = Vector2(478, 22.000008)
+scale = Vector2(810, 69.999985)
+mesh = SubResource("QuadMesh_vjahr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform8" unique_id=904747428]
+position = Vector2(478, 21.5)
+shape = SubResource("RectangleShape2D_o6xl0")
+
+[node name="Platform9" type="StaticBody2D" parent="." unique_id=1257010205]
+position = Vector2(854, 597)
+collision_layer = 2
+collision_mask = 0
+metadata/_edit_group_ = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Platform9" unique_id=59831029]
+position = Vector2(449.50006, 22.500006)
+scale = Vector2(753.00006, 68.99999)
+mesh = SubResource("QuadMesh_vjahr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform9" unique_id=1146230103]
+position = Vector2(449.5, 22.5)
+shape = SubResource("RectangleShape2D_tipki")
+
+[node name="Stair1" type="StaticBody2D" parent="." unique_id=695832410]
+position = Vector2(865, 304)
+collision_layer = 2
+collision_mask = 0
+metadata/_edit_group_ = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Stair1" unique_id=420965384]
+position = Vector2(44, 5.000004)
+scale = Vector2(100, 20)
+mesh = SubResource("QuadMesh_dklao")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stair1" unique_id=1078237493]
+position = Vector2(44.00006, 5)
+scale = Vector2(100, 20)
+shape = SubResource("RectangleShape2D_yujjy")
+
+[node name="Stair4" type="StaticBody2D" parent="." unique_id=1170718169]
+position = Vector2(815, 329)
+collision_layer = 2
+collision_mask = 0
+metadata/_edit_group_ = true
+
+[node name="MeshInstance2D3" type="MeshInstance2D" parent="Stair4" unique_id=1481941897]
+position = Vector2(-146.99998, 132)
+scale = Vector2(100, 20)
+mesh = SubResource("QuadMesh_dklao")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Stair4" unique_id=365084640]
+position = Vector2(-147, 132)
+scale = Vector2(200, 20)
+shape = SubResource("RectangleShape2D_trceg")
+
+[node name="Stair3" type="StaticBody2D" parent="." unique_id=452097203]
+position = Vector2(841, 315)
+collision_layer = 2
+collision_mask = 0
+metadata/_edit_group_ = true
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="Stair3" unique_id=642288234]
+position = Vector2(-47.000015, 71)
+scale = Vector2(100, 20)
+mesh = SubResource("QuadMesh_dklao")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Stair3" unique_id=228738]
+position = Vector2(-47, 71)
+scale = Vector2(200, 8)
+shape = SubResource("RectangleShape2D_choun")
+
+[node name="Stair6" type="StaticBody2D" parent="." unique_id=1742016585]
+position = Vector2(1272, 374)
+collision_layer = 2
+collision_mask = 0
+metadata/_edit_group_ = true
+
+[node name="MeshInstance2D2" type="MeshInstance2D" parent="Stair6" unique_id=1771461832]
+position = Vector2(-47.000015, 71)
+scale = Vector2(100, 20)
+mesh = SubResource("QuadMesh_dklao")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Stair6" unique_id=2131546334]
+position = Vector2(-47, 71)
+scale = Vector2(200, 8)
+shape = SubResource("RectangleShape2D_choun")
+
+[node name="Ladder" parent="." unique_id=1705180750 instance=ExtResource("2_sdr0d")]
+position = Vector2(687, 207)
+scale = Vector2(0.32, 0.32)
+collision_layer = 8
+
+[node name="Guard" parent="." unique_id=516193150 instance=ExtResource("3_632sb")]
+position = Vector2(57, 534)
+patrol_distance = 300.0
+move_speed = 30.0
+
+[node name="Monitor" parent="." unique_id=1175314538 instance=ExtResource("4_a0rbf")]
+position = Vector2(1102, 53)
+rotate_speed = 10.0
+
+[node name="MovingPlatform" type="AnimatableBody2D" parent="." unique_id=676839991]
+position = Vector2(-551, 80)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("5_bsm3e")
+move_offset = Vector2(400, 0)
+wait_time = 0.5
+metadata/_edit_group_ = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="MovingPlatform" unique_id=787393785]
+position = Vector2(936.6451, 446.99997)
+scale = Vector2(127.29016, 20)
+mesh = SubResource("QuadMesh_yujjy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlatform" unique_id=350853585]
+position = Vector2(937, 447)
+scale = Vector2(1.0000006, 1.0000006)
+shape = SubResource("RectangleShape2D_eb6dy")
+
+[node name="MovingPlatform2" type="AnimatableBody2D" parent="." unique_id=117693332]
+position = Vector2(-748, -53)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("5_bsm3e")
+move_offset = Vector2(300, 0)
+move_speed = 70.0
+metadata/_edit_group_ = true
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="MovingPlatform2" unique_id=678910449]
+position = Vector2(925, 446.99997)
+scale = Vector2(234, 20)
+mesh = SubResource("QuadMesh_yujjy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlatform2" unique_id=1151554497]
+position = Vector2(925, 447)
+scale = Vector2(1.0000006, 1.0000006)
+shape = SubResource("RectangleShape2D_tefeu")
+
+[node name="Portal1" parent="." unique_id=1478664647 instance=ExtResource("6_n162c")]
+position = Vector2(1471, 525)
+scale = Vector2(1.5, 1.5)

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cw0hw338bgej1"]
+
+[ext_resource type="Script" uid="uid://bfc0ndkswqdsu" path="res://scripts/DormLevel/guard.gd" id="1_k0dx2"]
+[ext_resource type="Texture2D" uid="uid://mni7hiuxmlt0" path="res://assets/DormLevel/guard.png" id="2_xtveq"]
+[ext_resource type="PackedScene" uid="uid://cxhymer6slsrt" path="res://scenes/DormScene/light_detector.tscn" id="3_gn8tx"]
+
+[node name="Guard" type="Node2D" unique_id=516193150]
+script = ExtResource("1_k0dx2")
+patrol_distance = 450.0
+swing_speed = 1.0
+turn_rotate_speed = 15.0
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=535795154]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_xtveq")
+
+[node name="LightDetector" parent="." unique_id=887422165 instance=ExtResource("3_gn8tx")]
+position = Vector2(26, -3)
+
+[node name="Polygon2D" parent="LightDetector" index="0" unique_id=1180013607]
+color = Color(0.98039216, 0.9372549, 0.7137255, 0.39215687)
+polygon = PackedVector2Array(0, 0, 508.13373, -210.47589, 520.8116, -176.79172, 531.2592, -142.35048, 539.4319, -107.299675, 545.2947, -71.7894, 548.8224, -35.971718, 550, 0, 548.8224, 35.971718, 545.2947, 71.7894, 539.4319, 107.299675, 531.2592, 142.35048, 520.8116, 176.79172, 508.13373, 210.47589)
+radius = 550.0
+
+[node name="CollisionPolygon2D" parent="LightDetector/Area2D" parent_id_path=PackedInt32Array(887422165, 520726924) index="0" unique_id=2066550925]
+polygon = PackedVector2Array(0, 0, 508.13373, -210.47589, 520.8116, -176.79172, 531.2592, -142.35048, 539.4319, -107.299675, 545.2947, -71.7894, 548.8224, -35.971718, 550, 0, 548.8224, 35.971718, 545.2947, 71.7894, 539.4319, 107.299675, 531.2592, 142.35048, 520.8116, 176.79172, 508.13373, 210.47589)
+
+[editable path="LightDetector"]

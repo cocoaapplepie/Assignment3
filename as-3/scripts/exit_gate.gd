@@ -1,6 +1,6 @@
 extends Area2D
 ## 出口门禁。收集 required_keys 把钥匙后自动解锁；解锁后玩家进入即通关。
-
+@onready var game_state: Node = get_tree().get_first_node_in_group("game_state")
 @export var required_keys := 3
 @export var size := Vector2(92.0, 150.0):
 	set(value):
@@ -17,7 +17,7 @@ func _ready() -> void:
 	add_to_group("exit_gate")
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
-	GameState.keys_changed.connect(_on_keys_changed)
+	game_state.keys_changed.connect(_on_keys_changed)
 	_refresh_shape()
 	_refresh_state()
 
@@ -35,7 +35,7 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _refresh_state() -> void:
-	unlocked = GameState.collected_keys >= required_keys and required_keys > 0
+	unlocked = game_state.collected_keys >= required_keys and required_keys > 0
 	queue_redraw()
 
 func _on_keys_changed(_collected: int, _total: int) -> void:
@@ -46,16 +46,16 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	_player_inside = true
 	if unlocked:
-		GameState.complete_level()
+		game_state.complete_level()
 	else:
-		var need := maxi(required_keys - GameState.collected_keys, 0)
-		GameState.set_prompt(self, "Seal Not Broken: %d more keys are needed" % need)
+		var need := maxi(required_keys - game_state.collected_keys, 0)
+		game_state.set_prompt(self, "Seal Not Broken: %d more keys are needed" % need)
 
 func _on_body_exited(body: Node2D) -> void:
 	if not body.is_in_group("player"):
 		return
 	_player_inside = false
-	GameState.clear_prompt(self)
+	game_state.clear_prompt(self)
 
 func _draw() -> void:
 	var half := size * 0.5
@@ -78,7 +78,7 @@ func _draw() -> void:
 		]
 		for i in key_holes.size():
 			var p: Vector2 = key_holes[i]
-			var filled := i < GameState.collected_keys
+			var filled = i < game_state.collected_keys
 			var col := Color(1.0, 0.84, 0.30) if filled else Color(0.38, 0.34, 0.40)
 			draw_circle(p, 6.0, col)
 			draw_line(p + Vector2(0, 6), p + Vector2(0, 14), col, 3.0)

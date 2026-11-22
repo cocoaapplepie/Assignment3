@@ -3,6 +3,7 @@ extends Area2D
 ## 靠近显示交互提示，按 E 弹出对话框；台词可以按"已收集钥匙数"切换。
 ## 全部用 Area2D + 自绘 + HUD 实现，不依赖 Dialogic 等外部插件。
 
+@onready var game_state: Node = get_tree().get_first_node_in_group("game_state")
 @export var frame_size := Vector2(120.0, 150.0):
 	set(value):
 		frame_size = value
@@ -31,27 +32,27 @@ func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player"):
 		return
 	_player_inside = true
-	GameState.set_prompt(self, "Press E to chat")
+	game_state.set_prompt(self, "Press E to chat")
 
 func _on_body_exited(body: Node2D) -> void:
 	if not body.is_in_group("player"):
 		return
 	_player_inside = false
-	GameState.clear_prompt(self)
+	game_state.clear_prompt(self)
 	# 离开交互范围就自动关闭由本画框打开的对话（12.3）
-	if GameState.dialog_open and GameState.dialog_owner == self:
-		GameState.close_dialog()
+	if game_state.dialog_open and game_state.dialog_owner == self:
+		game_state.close_dialog()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not _player_inside or GameState.dialog_open:
+	if not _player_inside or game_state.dialog_open:
 		return
 	if event.is_action_pressed("interact"):
-		GameState.request_dialog(speaker, active_lines(), self)
+		game_state.request_dialog(speaker, active_lines(), self)
 		get_viewport().set_input_as_handled()
 
 ## 按钥匙数量切换台词
 func active_lines() -> PackedStringArray:
-	if lines_after_unlock.size() > 0 and GameState.collected_keys >= unlock_keys:
+	if lines_after_unlock.size() > 0 and game_state.collected_keys >= unlock_keys:
 		return lines_after_unlock
 	return lines
 

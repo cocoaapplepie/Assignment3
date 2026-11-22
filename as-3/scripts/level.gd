@@ -6,7 +6,7 @@ extends Node2D
 ##   - 通关提示
 ## 所有可摆放对象（平面/平台/钥匙/危险物/画框/门禁）都是独立场景实例，
 ## 位置与旋转完全由编辑器场景树决定，这里不写任何硬编码坐标。
-
+@onready var game_state: Node = get_tree().get_first_node_in_group("game_state")
 @export var respawn_delay := 0.30
 
 var _spawn: Marker2D
@@ -28,9 +28,9 @@ func _ready() -> void:
 		if is_ancestor_of(node):
 			_keys.append(node)
 
-	GameState.begin_level(_keys.size())
-	GameState.player_died.connect(_on_player_died)
-	GameState.level_completed.connect(_on_level_completed)
+	game_state.begin_level(_keys.size())
+	game_state.player_died.connect(_on_player_died)
+	game_state.level_completed.connect(_on_level_completed)
 
 	if _player != null and _spawn != null:
 		_player.global_position = _spawn.global_position
@@ -55,7 +55,7 @@ func _on_player_died() -> void:
 		return
 	_pending_respawn = true
 	_respawn_timer = respawn_delay
-	GameState.close_dialog()
+	game_state.close_dialog()
 
 func _do_respawn() -> void:
 	_pending_respawn = false
@@ -69,7 +69,7 @@ func _do_respawn() -> void:
 	for key_node in _keys:
 		if key_node.has_method("reset_key"):
 			key_node.reset_key()
-	GameState.reset_progress()
+	game_state.reset_progress()
 	if _camera != null:
 		_camera.global_position = _player.global_position
 

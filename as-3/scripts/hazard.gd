@@ -1,7 +1,7 @@
 extends Area2D
 ## 危险物（尖刺 / 魔法陷阱）。碰到立即触发死亡并回到出生点。
 ## 尺寸由 @export size 决定，位置/旋转由编辑器场景树决定。
-
+@onready var game_state: Node = get_tree().get_first_node_in_group("game_state")
 @export var size := Vector2(64.0, 24.0):
 	set(value):
 		size = value
@@ -27,7 +27,7 @@ func _refresh_shape() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
-		GameState.kill_player()
+		game_state.kill_player()
 
 func _draw() -> void:
 	var half := size * 0.5

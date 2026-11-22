@@ -4,6 +4,7 @@ extends CanvasLayer
 
 var _dialog_lock := 0.0
 
+@onready var game_state: Node = get_tree().get_first_node_in_group("game_state")
 @onready var key_label: Label = $Root/KeyLabel
 @onready var gravity_label: Label = $Root/GravityLabel
 @onready var prompt_label: Label = $Root/PromptLabel
@@ -13,15 +14,15 @@ var _dialog_lock := 0.0
 @onready var complete_panel: PanelContainer = $Root/CompletePanel
 
 func _ready() -> void:
-	GameState.keys_changed.connect(_on_keys_changed)
-	GameState.prompt_changed.connect(_on_prompt_changed)
-	GameState.dialog_requested.connect(_on_dialog_requested)
-	GameState.dialog_closed.connect(_on_dialog_closed)
-	GameState.level_completed.connect(_on_level_completed)
+	game_state.keys_changed.connect(_on_keys_changed)
+	game_state.prompt_changed.connect(_on_prompt_changed)
+	game_state.dialog_requested.connect(_on_dialog_requested)
+	game_state.dialog_closed.connect(_on_dialog_closed)
+	game_state.level_completed.connect(_on_level_completed)
 	prompt_label.text = ""
 	dialog_panel.visible = false
 	complete_panel.visible = false
-	_on_keys_changed(GameState.collected_keys, GameState.total_keys)
+	_on_keys_changed(game_state.collected_keys, game_state.total_keys)
 	var player := get_tree().get_first_node_in_group("player")
 	if player != null and player.has_signal("gravity_changed"):
 		player.gravity_changed.connect(_on_gravity_changed)
@@ -66,5 +67,5 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not dialog_panel.visible or _dialog_lock > 0.0:
 		return
 	if event.is_action_pressed("interact"):
-		GameState.close_dialog()
+		game_state.close_dialog()
 		get_viewport().set_input_as_handled()

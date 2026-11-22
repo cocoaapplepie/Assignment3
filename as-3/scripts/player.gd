@@ -28,7 +28,7 @@ signal gravity_changed(new_dir: Vector2)
 
 ## 魔杖交互状态
 enum WandState { IDLE, AIMING }
-
+@onready var game_state: Node = get_tree().get_first_node_in_group("game_state")
 @export_group("Movement")
 @export var move_speed := 250.0
 @export var ground_accel := 2400.0
@@ -76,7 +76,7 @@ func _ready() -> void:
 		_shape.shape = circle
 	_apply_gravity_orientation()
 	# 死亡时立即取消瞄准 + 闪烁反馈
-	GameState.player_died.connect(_on_player_died)
+	game_state.player_died.connect(_on_player_died)
 	# 窗口失焦 / 鼠标移出窗口时取消瞄准，避免漏掉松开事件后残留状态
 	var win := get_window()
 	if win != null:
@@ -206,7 +206,7 @@ func _attach_to_plane(point: Vector2, normal: Vector2) -> void:
 
 	# 吸附开始时检查一次：落点若落在致死墙里，直接判定死亡而不是钻进去
 	if overlaps_kill_wall(target_pos):
-		GameState.kill_player()
+		game_state.kill_player()
 		return
 
 	_snapping = true
@@ -229,7 +229,7 @@ func _attach_to_plane(point: Vector2, normal: Vector2) -> void:
 
 	# 吸附结束时再检查一次：防止落点被人为塞进致死墙而卡住
 	if overlaps_kill_wall(global_position):
-		GameState.kill_player()
+		game_state.kill_player()
 
 # ------------------------------------------------------------------ 致死墙 / 重力兜底
 ## 用与角色碰撞体等大的圆形做一次形状查询，只看 KillWall。

@@ -2,6 +2,7 @@ extends Area2D
 ## 钥匙。@export auto_pickup = true 时靠近自动拾取，false 时按交互键拾取。
 ## 收集后隐藏并计数；关卡死亡重置时由 level.gd 调用 reset_key() 重新出现。
 
+@onready var game_state: Node = get_tree().get_first_node_in_group("game_state")
 @export var auto_pickup := true
 @export var prompt_text := "Press E to pick up the key"
 @export var gold := Color(1.0, 0.82, 0.28)
@@ -22,19 +23,19 @@ func _on_body_entered(body: Node2D) -> void:
 	if auto_pickup:
 		collect()
 	else:
-		GameState.set_prompt(self, prompt_text)
+		game_state.set_prompt(self, prompt_text)
 
 func _on_body_exited(body: Node2D) -> void:
 	if not body.is_in_group("player"):
 		return
 	_player_inside = false
 	if not taken:
-		GameState.clear_prompt(self)
+		game_state.clear_prompt(self)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if taken or auto_pickup or not _player_inside:
 		return
-	if GameState.dialog_open:
+	if game_state.dialog_open:
 		return
 	if event.is_action_pressed("interact"):
 		collect()
@@ -47,8 +48,8 @@ func collect() -> void:
 	visible = false
 	# 在 body_entered 信号回调里改 monitoring 会被引擎阻塞，必须延迟到帧末
 	set_deferred("monitoring", false)
-	GameState.clear_prompt(self)
-	GameState.collect_key()
+	game_state.clear_prompt(self)
+	game_state.collect_key()
 
 func reset_key() -> void:
 	taken = false

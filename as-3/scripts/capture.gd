@@ -6,6 +6,7 @@ extends Node
 ## 而是「控制相机 → 决定光标的世界坐标」再摆放玩家，使
 ## 「玩家 → 光标」方向正好穿过想命中的目标点。
 ## 瞄准方向、射线、落点、吸附全部走游戏真实逻辑。
+@onready var game_state: Node = get_tree().get_first_node_in_group("game_state")
 
 const LEVEL := preload("res://scenes/Level.tscn")
 
@@ -96,8 +97,8 @@ func _ready() -> void:
 	await _send_interact()
 	await _frames(6)
 	await _shot("05_painting_dialog.png")
-	print("CAP dialog_open=", GameState.dialog_open)
-	GameState.close_dialog()
+	print("CAP dialog_open=", game_state.dialog_open)
+	game_state.close_dialog()
 	await _frames(6)
 
 	# 6) 按住左键瞄准：命中蓝色平面（青蓝虚线 + 落点标记）

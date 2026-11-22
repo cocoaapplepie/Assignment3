@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dnp6kpq7rgavs" path="res://scripts/level.gd" id="1_level"]
 [ext_resource type="Script" uid="uid://ckex6p3qv0u7m" path="res://scripts/backdrop.gd" id="2_backdrop"]
-[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="3_player"]
+[ext_resource type="PackedScene" uid="uid://capvloxm0j8mu" path="res://scenes/Player.tscn" id="3_player"]
 [ext_resource type="PackedScene" path="res://scenes/BluePlane.tscn" id="4_blue_plane"]
 [ext_resource type="PackedScene" path="res://scenes/WhiteXPlatform.tscn" id="5_platform"]
 [ext_resource type="PackedScene" path="res://scenes/Key.tscn" id="6_key"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://d0ddbcithwq1q" path="res://scenes/HUD.tscn" id="10_hud"]
 [ext_resource type="PackedScene" path="res://scenes/StoneBlock.tscn" id="11_stone"]
 [ext_resource type="PackedScene" path="res://scenes/KillWall.tscn" id="12_kill_wall"]
+[ext_resource type="Script" uid="uid://bpn8f46wkfgmi" path="res://scripts/game_state.gd" id="13_m0xki"]
 
 [node name="Level" type="Node2D" unique_id=1487999791]
 script = ExtResource("1_level")
@@ -178,7 +179,7 @@ size = Vector2(100, 1100)
 position = Vector2(2450, 450)
 size = Vector2(100, 1100)
 
-[node name="SpawnPoint" type="Marker2D" parent="." unique_id=917532559]
+[node name="SpawnFromDorm" type="Marker2D" parent="." unique_id=917532559]
 position = Vector2(140, 780)
 
 [node name="Player" parent="." unique_id=1085538736 instance=ExtResource("3_player")]
@@ -187,8 +188,11 @@ position = Vector2(140, 780)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1265343476]
 position = Vector2(140, 780)
 limit_left = 0
-limit_top = 0
+limit_top = 2
 limit_right = 2460
-limit_bottom = 900
+limit_bottom = 902
 
 [node name="HUD" parent="." unique_id=755527944 instance=ExtResource("10_hud")]
+
+[node name="GameState" type="Node" parent="." unique_id=120585171 groups=["game_state"]]
+script = ExtResource("13_m0xki")

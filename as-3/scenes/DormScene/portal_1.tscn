@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cj3y2np8iy8xm"]
+
+[ext_resource type="Script" uid="uid://dvwsaweunle7p" path="res://scripts/DormLevel/portal_1.gd" id="1_5ghl2"]
+[ext_resource type="Texture2D" uid="uid://twtape6h8l28" path="res://assets/DormLevel/Tilesetv3.png" id="2_voblm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vjahr"]
+size = Vector2(44, 80)
+
+[node name="Portal1" type="Area2D" unique_id=1478664647]
+script = ExtResource("1_5ghl2")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=162796290]
+scale = Vector2(2, 2)
+texture = ExtResource("2_voblm")
+region_enabled = true
+region_rect = Rect2(36.311546, 503.79092, 23.49582, 39.8851)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=308005485]
+shape = SubResource("RectangleShape2D_vjahr")

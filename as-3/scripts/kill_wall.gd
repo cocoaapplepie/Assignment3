@@ -5,7 +5,7 @@ extends Area2D
 ## 用法：在编辑器里拖进关卡、拖动 / 缩放 / 复制即可，
 ## 尺寸由 @export size 决定（也可直接改节点 scale，判定与视觉一起缩放）。
 ## 致死逻辑复用 GameState.kill_player()，与尖刺 Hazard 完全同一条死亡链路。
-
+@onready var game_state: Node = get_tree().get_first_node_in_group("game_state")
 @export var size := Vector2(64.0, 256.0):
 	set(value):
 		size = value
@@ -78,7 +78,7 @@ func _on_body_entered(body: Node2D) -> void:
 	_flash = flash_time
 	queue_redraw()
 	# 与尖刺 Hazard 完全同一条死亡链路（GameState.kill_player）
-	GameState.kill_player()
+	game_state.kill_player()
 
 func _process(delta: float) -> void:
 	_time += delta

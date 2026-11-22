@@ -1,7 +1,7 @@
 extends Node
 ## 机制验收脚本：直接实例化真实场景，用输入/物理帧驱动，读回状态断言。
 ## 用法：godot --headless --path <project> res://tools/verify_mechanics.tscn
-
+@onready var game_state: Node = get_tree().get_first_node_in_group("game_state")
 const PLAYER := preload("res://scenes/Player.tscn")
 const PLANE := preload("res://scenes/BluePlane.tscn")
 const PLATFORM := preload("res://scenes/WhiteXPlatform.tscn")
@@ -455,18 +455,18 @@ func test_dialog_non_blocking() -> void:
 	check("R 键已移除：不影响瞄准状态", player.is_aiming())
 
 	# 12.4：对话显示期间 AIMING 不应被打断
-	GameState.request_dialog("测试画框", PackedStringArray(["内容"]))
+	game_state.request_dialog("测试画框", PackedStringArray(["内容"]))
 	await _frames(4)
 	check("12.4：对话打开后仍处于 AIMING", player.is_aiming())
 	check("12.4：对话打开后虚线仍显示", player.get_node("WandPreview").visible)
 
 	# 12.5.3：对话期间松开左键照常位移（这里瞄准墙面另一处，位移可测量）
-	GameState.close_dialog()
+	game_state.close_dialog()
 	await _frames(2)
 	await _release_wand_button()
 	await _frames(10)
 
-	GameState.request_dialog("测试画框", PackedStringArray(["内容"]))
+	game_state.request_dialog("测试画框", PackedStringArray(["内容"]))
 	await _frames(3)
 	await _aim_at_world(player, Vector2(700, 520))
 	await _press_wand()
@@ -475,16 +475,16 @@ func test_dialog_non_blocking() -> void:
 	check("12.5.3：对话显示期间进入 AIMING", player.is_aiming())
 	check("12.5.3：对话显示期间虚线有落点", preview.has_valid_landing(),
 		"landing=%.1f,%.1f" % [predicted.x, predicted.y])
-	check("12.5.4：对话未被魔杖操作打断", GameState.dialog_open)
+	check("12.5.4：对话未被魔杖操作打断", game_state.dialog_open)
 	await _release_wand_button()
 	await _frames(18)
 	check("12.5.3：对话显示期间松开左键正常位移", player.global_position.distance_to(predicted) <= 6.0,
 		"actual=%.1f,%.1f predicted=%.1f,%.1f" % [player.global_position.x, player.global_position.y, predicted.x, predicted.y])
 	check("位移后重力仍为贴墙方向", player.gravity_dir.is_equal_approx(Vector2(1, 0)),
 		"gravity=%s" % player.gravity_dir)
-	GameState.close_dialog()
+	game_state.close_dialog()
 	await _frames(3)
-	check("关闭对话后无需额外操作即可继续操作", not GameState.dialog_open and not player.is_aiming())
+	check("关闭对话后无需额外操作即可继续操作", not game_state.dialog_open and not player.is_aiming())
 	await _drop_arena()
 
 # ---------------------------------------------------------------- 5. 钥匙 / 门禁 / 通关
@@ -505,7 +505,7 @@ func test_level_flow() -> void:
 			hud = n
 			break
 
-	check("关卡：识别到 3 把钥匙", GameState.total_keys == 3, "total=%d" % GameState.total_keys)
+	check("关卡：识别到 3 把钥匙", game_state.total_keys == 3, "total=%d" % game_state.total_keys)
 	check("关卡：玩家已生成", player != null)
 	check("关卡：出口门禁存在", gate != null)
 
@@ -519,7 +519,7 @@ func test_level_flow() -> void:
 		player.teleport(k.global_position)
 		await _frames(8)
 
-	check("钥匙：自动拾取后计数为 3", GameState.collected_keys == 3, "collected=%d" % GameState.collected_keys)
+	check("钥匙：自动拾取后计数为 3", game_state.collected_keys == 3, "collected=%d" % game_state.collected_keys)
 	check("门禁：集齐后解锁", gate.unlocked)
 	var visible_keys := 0
 	for k in keys:
@@ -528,10 +528,10 @@ func test_level_flow() -> void:
 	check("钥匙：拾取后隐藏", visible_keys == 0, "still_visible=%d" % visible_keys)
 
 	_level_completed_flag = false
-	GameState.level_completed.connect(_on_level_completed_flag)
+	game_state.level_completed.connect(_on_level_completed_flag)
 	player.teleport(gate.global_position)
 	await _frames(10)
-	GameState.level_completed.disconnect(_on_level_completed_flag)
+	game_state.level_completed.disconnect(_on_level_completed_flag)
 	check("通关：进入解锁的门禁触发通关", _level_completed_flag)
 	if hud != null and hud.has_method("_on_keys_changed"):
 		check("HUD：钥匙计数显示 3/3", String(hud.get("key_label").text).find("3/3") != -1,
@@ -554,11 +554,11 @@ func test_death_reset() -> void:
 	var key1: Area2D = keys[0]
 	player.teleport(key1.global_position)
 	await _frames(8)
-	check("死亡前：已收集 1 把钥匙", GameState.collected_keys == 1, "collected=%d" % GameState.collected_keys)
+	check("死亡前：已收集 1 把钥匙", game_state.collected_keys == 1, "collected=%d" % game_state.collected_keys)
 
-	GameState.kill_player()
+	game_state.kill_player()
 	await _frames(40)
-	check("死亡：钥匙进度归零", GameState.collected_keys == 0, "collected=%d" % GameState.collected_keys)
+	check("死亡：钥匙进度归零", game_state.collected_keys == 0, "collected=%d" % game_state.collected_keys)
 	check("死亡：已拾取钥匙重新出现", key1.visible)
 	check("死亡：玩家回到出生点", absf(player.global_position.x - 140.0) <= 6.0 and player.global_position.y > 700.0 and player.global_position.y <= 824.0,
 		"pos=%.1f,%.1f" % [player.global_position.x, player.global_position.y])
@@ -568,7 +568,7 @@ func test_death_reset() -> void:
 	await _aim_at_world(player, Vector2(620, 690))
 	await _press_wand()
 	check("瞄准中：死亡前虚线可见", preview.visible)
-	GameState.kill_player()
+	game_state.kill_player()
 	await _frames(45)
 	check("死亡：瞄准被取消回 IDLE", not player.is_aiming())
 	check("死亡重生后预览不残留", not preview.visible)
@@ -610,8 +610,8 @@ func test_painting_dialog() -> void:
 	check("画框：靠近显示交互提示", prompt.visible and prompt.text.find("E") != -1, "prompt='%s'" % prompt.text)
 
 	await _send_action_event("interact")
-	check("画框：按 E 打开对话", GameState.dialog_open and hud.get("dialog_panel").visible,
-		"open=%s" % str(GameState.dialog_open))
+	check("画框：按 E 打开对话", game_state.dialog_open and hud.get("dialog_panel").visible,
+		"open=%s" % str(game_state.dialog_open))
 	var body: RichTextLabel = hud.get("body_label")
 	check("画框：对话内容非空", body.text.length() > 4, "text='%s'" % body.text.substr(0, 30))
 
@@ -621,10 +621,10 @@ func test_painting_dialog() -> void:
 	await _press_wand()
 	check("12.5.3：对话显示期间可进入 AIMING", player.is_aiming())
 	check("12.5.3：对话显示期间虚线可见", preview.visible)
-	check("12.5.4：对话未被魔杖操作关闭", GameState.dialog_open)
+	check("12.5.4：对话未被魔杖操作关闭", game_state.dialog_open)
 	await _frames(20)
 	await _send_action_event("interact")
-	check("画框：再次按 E 关闭对话", not GameState.dialog_open, "open=%s" % str(GameState.dialog_open))
+	check("画框：再次按 E 关闭对话", not game_state.dialog_open, "open=%s" % str(game_state.dialog_open))
 
 	# 12.5.4：对话期间按 E 关闭后，AIMING 不受影响
 	check("12.4：关闭对话后仍可继续瞄准", player.is_aiming())
@@ -635,10 +635,10 @@ func test_painting_dialog() -> void:
 	player.teleport(painting.global_position + Vector2(0, 60))
 	await _frames(10)
 	await _send_action_event("interact")
-	check("12.5.5：重新打开对话", GameState.dialog_open)
+	check("12.5.5：重新打开对话", game_state.dialog_open)
 	player.teleport(Vector2(900, 800))
 	await _frames(14)
-	check("12.5.5：离开交互范围后对话自动关闭", not GameState.dialog_open, "open=%s" % str(GameState.dialog_open))
+	check("12.5.5：离开交互范围后对话自动关闭", not game_state.dialog_open, "open=%s" % str(game_state.dialog_open))
 
 	# 12.5.6：对话期间死亡 → 对话关闭、瞄准取消、无残留
 	player.teleport(painting.global_position + Vector2(0, 60))
@@ -647,10 +647,10 @@ func test_painting_dialog() -> void:
 	await _frames(4)
 	await _aim_at_world(player, Vector2(620, 690))
 	await _press_wand()
-	check("12.5.6：死亡前对话与瞄准同时存在", GameState.dialog_open and player.is_aiming())
-	GameState.kill_player()
+	check("12.5.6：死亡前对话与瞄准同时存在", game_state.dialog_open and player.is_aiming())
+	game_state.kill_player()
 	await _frames(50)
-	check("12.5.6：死亡后对话立即关闭", not GameState.dialog_open)
+	check("12.5.6：死亡后对话立即关闭", not game_state.dialog_open)
 	check("12.5.6：死亡后 AIMING 已取消", not player.is_aiming())
 	check("12.5.6：死亡后虚线不残留", not preview.visible)
 	check("12.5.6：死亡后回到出生点", absf(player.global_position.x - 140.0) <= 8.0,
@@ -750,7 +750,7 @@ func _plane_aabb(plane: Node2D) -> Rect2:
 func test_kill_wall_does_not_block() -> void:
 	_make_arena()
 	_death_count = 0
-	GameState.player_died.connect(_on_any_death)
+	game_state.player_died.connect(_on_any_death)
 	_add_floor(Vector2(400, 640), Vector2(900, 60))
 	var wall: Area2D = KILL_WALL.instantiate()
 	wall.size = Vector2(60, 240)
@@ -781,7 +781,7 @@ func test_kill_wall_does_not_block() -> void:
 		if child is StaticBody2D:
 			has_blocker = true
 	check("致死墙：block_player 时生成挡路 StaticBody2D", has_blocker)
-	GameState.player_died.disconnect(_on_any_death)
+	game_state.player_died.disconnect(_on_any_death)
 	await _drop_arena()
 
 ## 9.6.1：死亡走同一条链路 → 钥匙进度与 HUD 归零
@@ -791,7 +791,7 @@ func test_kill_wall_resets_progress() -> void:
 	var level: Node2D = LEVEL.instantiate()
 	add_child(level)
 	await _frames(10)
-	GameState.player_died.connect(_on_any_death)
+	game_state.player_died.connect(_on_any_death)
 	var player: CharacterBody2D = get_tree().get_first_node_in_group("player")
 	var keys := _find_group(level, "keys")
 	var hud: CanvasLayer = null
@@ -801,7 +801,7 @@ func test_kill_wall_resets_progress() -> void:
 
 	player.teleport(keys[0].global_position)
 	await _frames(10)
-	check("致死墙死亡前：已收集 1 把钥匙", GameState.collected_keys == 1, "collected=%d" % GameState.collected_keys)
+	check("致死墙死亡前：已收集 1 把钥匙", game_state.collected_keys == 1, "collected=%d" % game_state.collected_keys)
 
 	var walls := _find_group(level, "kill_wall")
 	check("关卡内存在致死墙", walls.size() >= 1, "count=%d" % walls.size())
@@ -814,12 +814,12 @@ func test_kill_wall_resets_progress() -> void:
 	await _frames(45)
 	check("致死墙：玩家回到出生点", absf(player.global_position.x - 140.0) <= 8.0,
 		"pos=%.1f,%.1f" % [player.global_position.x, player.global_position.y])
-	check("致死墙死亡：钥匙进度归零", GameState.collected_keys == 0, "collected=%d" % GameState.collected_keys)
+	check("致死墙死亡：钥匙进度归零", game_state.collected_keys == 0, "collected=%d" % game_state.collected_keys)
 	check("致死墙死亡：钥匙重新出现", keys[0].visible)
 	if hud != null:
 		check("致死墙死亡：HUD 归零", String(hud.get("key_label").text).find("0/3") != -1,
 			"label=%s" % hud.get("key_label").text)
-	GameState.player_died.disconnect(_on_any_death)
+	game_state.player_died.disconnect(_on_any_death)
 	level.queue_free()
 	await _frames(5)
 
@@ -830,7 +830,7 @@ func test_attached_walking_not_lethal() -> void:
 	var level: Node2D = LEVEL.instantiate()
 	add_child(level)
 	await _frames(10)
-	GameState.player_died.connect(_on_any_death)
+	game_state.player_died.connect(_on_any_death)
 	var player: CharacterBody2D = get_tree().get_first_node_in_group("player")
 
 	player.teleport(Vector2(1020, 620))
@@ -848,7 +848,7 @@ func test_attached_walking_not_lethal() -> void:
 	check("贴附普通墙体/天花板行走不触发死亡", _death_count == 0, "deaths=%d" % _death_count)
 	check("贴墙行走后仍贴在墙上", player.global_position.x > 1100.0 and player.global_position.x < 1150.0,
 		"pos=%.1f,%.1f" % [player.global_position.x, player.global_position.y])
-	GameState.player_died.disconnect(_on_any_death)
+	game_state.player_died.disconnect(_on_any_death)
 	level.queue_free()
 	await _frames(5)
 
@@ -856,7 +856,7 @@ func test_attached_walking_not_lethal() -> void:
 func test_kill_wall_blocks_bad_snap() -> void:
 	_make_arena()
 	_death_count = 0
-	GameState.player_died.connect(_on_any_death)
+	game_state.player_died.connect(_on_any_death)
 	_add_floor(Vector2(400, 640), Vector2(900, 60))
 	_add_plane(Vector2(400, 460), Vector2(400, 20), 0.0)
 	# 故意把致死墙摆在吸附落点 (400,486) 上
@@ -876,7 +876,7 @@ func test_kill_wall_blocks_bad_snap() -> void:
 	check("吸附落点与致死墙重叠：不会切成天花板重力", player.gravity_dir.is_equal_approx(Vector2.DOWN),
 		"gravity=%s" % player.gravity_dir)
 	check("吸附落点与致死墙重叠：玩家没被卡进墙里", player.overlaps_kill_wall(player.global_position) == false or _death_count > 0)
-	GameState.player_died.disconnect(_on_any_death)
+	game_state.player_died.disconnect(_on_any_death)
 	await _drop_arena()
 
 ## 9.6.4 / 9.6.5：顶部致死墙覆盖整个可活动区域，并接住向上飞出的玩家
@@ -886,7 +886,7 @@ func test_top_boundary_catches_flight() -> void:
 	var level: Node2D = LEVEL.instantiate()
 	add_child(level)
 	await _frames(10)
-	GameState.player_died.connect(_on_any_death)
+	game_state.player_died.connect(_on_any_death)
 	var player: CharacterBody2D = get_tree().get_first_node_in_group("player")
 	var walls := _find_group(level, "kill_wall")
 	var top: Area2D = null
@@ -932,7 +932,7 @@ func test_top_boundary_catches_flight() -> void:
 	await _frames(40)
 	check("顶部致死墙死亡后回到出生点", absf(player.global_position.x - 140.0) <= 20.0,
 		"pos=%.1f,%.1f" % [player.global_position.x, player.global_position.y])
-	GameState.player_died.disconnect(_on_any_death)
+	game_state.player_died.disconnect(_on_any_death)
 	level.queue_free()
 	await _frames(5)
 
@@ -1024,7 +1024,7 @@ func test_playthrough_route() -> void:
 	add_child(level)
 	await _frames(10)
 	var player: CharacterBody2D = get_tree().get_first_node_in_group("player")
-	GameState.player_died.connect(_on_any_death)
+	game_state.player_died.connect(_on_any_death)
 
 	# 1) 向右走，在尖刺前起跳越过
 	Input.action_press("move_right")
@@ -1060,8 +1060,8 @@ func test_playthrough_route() -> void:
 	Input.action_press("move_left")
 	await _frames(45)
 	Input.action_release("move_left")
-	check("试玩：沿天花板拾取到第一把钥匙", GameState.collected_keys >= 1,
-		"collected=%d x=%.1f" % [GameState.collected_keys, player.global_position.x])
+	check("试玩：沿天花板拾取到第一把钥匙", game_state.collected_keys >= 1,
+		"collected=%d x=%.1f" % [game_state.collected_keys, player.global_position.x])
 
 	# 4) 12.1：重力不会自动恢复，必须再对另一块蓝平面施法。
 	#    关卡为此在天花板路线旁放了「返回垫」BluePlaneReturnA。
@@ -1077,6 +1077,6 @@ func test_playthrough_route() -> void:
 	check("试玩：再次施法把重力切回向下", player.gravity_dir.is_equal_approx(Vector2(0, 1)),
 		"gravity=%s pos=%.1f,%.1f" % [player.gravity_dir, player.global_position.x, player.global_position.y])
 
-	GameState.player_died.disconnect(_on_any_death)
+	game_state.player_died.disconnect(_on_any_death)
 	level.queue_free()
 	await _frames(5)
