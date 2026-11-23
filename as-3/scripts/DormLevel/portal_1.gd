@@ -1,6 +1,6 @@
 extends Area2D
 
-@export_file("*.tscn") var target_scene_path: String = "res://scenes/Level.tscn"
+@export_file("*.tscn") var target_scene_path: String = "res://scenes/LibraryScene/library.tscn"
 @export var target_spawn_name: String = "SpawnFromDorm"
 
 var _triggered: bool = false

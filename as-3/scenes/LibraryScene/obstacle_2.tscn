@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cqlytc8b7mjpu"]
+
+[ext_resource type="Script" uid="uid://bhjrycc70ei1l" path="res://script_library/obstacle_2.gd" id="1_hyuqi"]
+[ext_resource type="Texture2D" uid="uid://bgune842niesr" path="res://asset_library/book1.png" id="2_ggqur"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o7pdq"]
+radius = 82.0
+height = 164.0
+
+[node name="Obstacle2" type="Area2D" unique_id=230044298]
+script = ExtResource("1_hyuqi")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1027559971]
+texture_filter = 1
+position = Vector2(-0.57247925, -0.5)
+scale = Vector2(0.36413044, 0.36413047)
+texture = ExtResource("2_ggqur")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=761797731]
+position = Vector2(1, 1)
+shape = SubResource("CapsuleShape2D_o7pdq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bvudm3xqewciu"]
+
+[ext_resource type="Script" uid="uid://dtgx10uwewhbu" path="res://script_library/obstacle_1.gd" id="1_eq40i"]
+[ext_resource type="Texture2D" uid="uid://wgm64cqo1n4s" path="res://asset_library/bookpile.png" id="2_mi0lh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wn3v7"]
+size = Vector2(113, 183)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l3ike"]
+size = Vector2(151, 65.25)
+
+[node name="Obstacle1" type="Area2D" unique_id=2120299020]
+script = ExtResource("1_eq40i")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=410645117]
+texture_filter = 1
+position = Vector2(-5.499996, -5.7239113)
+scale = Vector2(0.25158226, 0.25158224)
+texture = ExtResource("2_mi0lh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=60087747]
+position = Vector2(-8.5, -5.5)
+shape = SubResource("RectangleShape2D_wn3v7")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1426535815]
+position = Vector2(-9.5, 49.625)
+shape = SubResource("RectangleShape2D_l3ike")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

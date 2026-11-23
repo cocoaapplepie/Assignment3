@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dfdxtct3ee384"]
+
+[ext_resource type="Script" uid="uid://dfytg0xc32anl" path="res://script_library/obstacle_3.gd" id="1_wq76i"]
+[ext_resource type="Texture2D" uid="uid://calfv5cce1k1s" path="res://asset_library/Full Asset 2.png" id="2_p62wx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l3ike"]
+size = Vector2(181, 382)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_l3ike"]
+radius = 34.0
+height = 128.0
+
+[node name="Obstacle3" type="Area2D" unique_id=740987168]
+script = ExtResource("1_wq76i")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1327661631]
+texture_filter = 1
+position = Vector2(0.5000012, 0.90178585)
+scale = Vector2(5.6250005, 5.625001)
+texture = ExtResource("2_p62wx")
+region_enabled = true
+region_rect = Rect2(524.5621, 624.6199, 40.90912, 82.55078)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=215511392]
+position = Vector2(-4.5, 24)
+shape = SubResource("RectangleShape2D_l3ike")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1980290670]
+position = Vector2(-1, -165)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_l3ike")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

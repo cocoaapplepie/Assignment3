@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cjpowxw8dmdt8"]
+
+[ext_resource type="Script" uid="uid://cdhlwr2h7u2g8" path="res://script_library/player.gd" id="1_te5hk"]
+[ext_resource type="Texture2D" uid="uid://bdh2coild2s5j" path="res://icon.svg" id="2_7plit"]
+[ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://asset_library/PixelifySans-Regular.ttf" id="3_e12q2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l3ike"]
+size = Vector2(127, 128)
+
+[node name="Player" type="CharacterBody2D" unique_id=685727195]
+script = ExtResource("1_te5hk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1438405325]
+texture = ExtResource("2_7plit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1324940277]
+position = Vector2(-0.5, 1)
+shape = SubResource("RectangleShape2D_l3ike")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1777393558]
+limit_left = 0
+limit_top = 0
+limit_bottom = 648
+position_smoothing_enabled = true
+position_smoothing_speed = 3.0
+
+[node name="StartLabel" type="Label" parent="." unique_id=826389849]
+offset_left = -77.0
+offset_top = -141.0
+offset_right = 84.0
+offset_bottom = -74.0
+theme_override_fonts/font = ExtResource("3_e12q2")
+theme_override_font_sizes/font_size = 26
+text = "Press space 
+to start"
+horizontal_alignment = 1

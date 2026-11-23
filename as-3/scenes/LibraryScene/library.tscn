@@ -1,0 +1,308 @@
+[gd_scene format=3 uid="uid://cmruu60gmua3j"]
+
+[ext_resource type="Texture2D" uid="uid://h33pex3e2ij2" path="res://assets/LibraryLevel/Full Asset 1.png" id="1_jd6mf"]
+[ext_resource type="Texture2D" uid="uid://4bgcgrk4a112" path="res://scenes/LibraryScene/window.tres" id="2_cblo6"]
+[ext_resource type="Script" uid="uid://d6gvq5orp3ha" path="res://scripts/LibraryScript/portal_2.gd" id="3_l48wu"]
+[ext_resource type="PackedScene" uid="uid://cjpowxw8dmdt8" path="res://scenes/LibraryScene/player.tscn" id="3_qf4tj"]
+[ext_resource type="Texture2D" uid="uid://calfv5cce1k1s" path="res://assets/LibraryLevel/Full Asset 2.png" id="4_k1fgk"]
+[ext_resource type="PackedScene" uid="uid://bvudm3xqewciu" path="res://scenes/LibraryScene/obstacle_1.tscn" id="5_eee03"]
+[ext_resource type="PackedScene" uid="uid://c0oxqbk5utgbr" path="res://scenes/LibraryScene/obstacle_5.tscn" id="6_nq808"]
+[ext_resource type="PackedScene" uid="uid://cqlytc8b7mjpu" path="res://scenes/LibraryScene/obstacle_2.tscn" id="7_d6jfu"]
+[ext_resource type="PackedScene" uid="uid://bqh61j87x7p36" path="res://scenes/LibraryScene/obstacle_3.tscn" id="8_ofcgb"]
+[ext_resource type="PackedScene" uid="uid://dfdxtct3ee384" path="res://scenes/LibraryScene/obstacle_4.tscn" id="9_fat0r"]
+[ext_resource type="PackedScene" uid="uid://bh7um57al01rc" path="res://scenes/LibraryScene/portal.tscn" id="10_wocei"]
+[ext_resource type="PackedScene" uid="uid://bq80giy303ry4" path="res://scenes/LibraryScene/obstacle_6.tscn" id="11_mhmyr"]
+[ext_resource type="Script" uid="uid://0rdtysb7re8f" path="res://scripts/LibraryScript/door_mechanism.gd" id="12_6oxy5"]
+[ext_resource type="PackedScene" uid="uid://bqoxmu0vbct35" path="res://scenes/LibraryScene/key.tscn" id="13_44chi"]
+[ext_resource type="Script" uid="uid://df8ntyodyvt4i" path="res://scripts/LibraryScript/checkpoint.gd" id="14_k0fti"]
+[ext_resource type="PackedScene" uid="uid://bop8ypdak8iay" path="res://scenes/LibraryScene/obstacle_7.tscn" id="15_ofbup"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wn3v7"]
+size = Vector2(224, 324)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h5tmg"]
+size = Vector2(163, 317.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o7pdq"]
+size = Vector2(84, 305.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l3ike"]
+size = Vector2(55, 664)
+
+[node name="Library" type="Node2D" unique_id=999200595]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=145689143]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=403138930]
+position = Vector2(258, 0)
+motion_mirroring = Vector2(1510, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=1160378924]
+modulate = Color(1, 1, 1, 0.43137255)
+position = Vector2(521, 330.00003)
+scale = Vector2(2.3257916, 2.4258258)
+texture = ExtResource("1_jd6mf")
+region_enabled = true
+region_rect = Rect2(778.0095, 29.827866, 221.99048, 326.81177)
+
+[node name="Sprite2D4" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=1400681852]
+modulate = Color(1, 1, 1, 0.43137255)
+position = Vector2(1150, 328)
+scale = Vector2(2.3030105, 2.411202)
+texture = ExtResource("1_jd6mf")
+region_enabled = true
+region_rect = Rect2(415.41568, 33.179977, 98.49405, 320.00006)
+
+[node name="Sprite2D2" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=413738991]
+modulate = Color(1, 1, 1, 0.43137255)
+position = Vector2(151.83905, 329.83316)
+scale = Vector2(2.348991, 2.4500234)
+texture = ExtResource("2_cblo6")
+region_rect = Rect2(778.0095, 29.827866, 221.99048, 326.81177)
+
+[node name="Sprite2D3" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=1730279900]
+modulate = Color(1, 1, 1, 0.43137255)
+position = Vector2(892, 329)
+scale = Vector2(2.3307083, 2.4309545)
+texture = ExtResource("2_cblo6")
+region_rect = Rect2(778.0095, 29.827866, 221.99048, 326.81177)
+
+[node name="Sprite2D5" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=657407238]
+modulate = Color(1, 1, 1, 0.43137255)
+position = Vector2(-127.49994, 380.57144)
+scale = Vector2(2.6836736, 2.7998636)
+texture = ExtResource("1_jd6mf")
+region_enabled = true
+region_rect = Rect2(415.41568, 33.179977, 98.49405, 320.00006)
+
+[node name="StartDoor" type="Area2D" parent="." unique_id=352896278]
+position = Vector2(240, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="StartDoor" unique_id=53441699]
+modulate = Color(1, 1, 1, 0.827451)
+position = Vector2(-113.49722, 270.72592)
+scale = Vector2(-3.6244118, 3.6244118)
+texture = ExtResource("1_jd6mf")
+region_enabled = true
+region_rect = Rect2(448.75522, 384.09286, 64.88626, 95.24902)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StartDoor" unique_id=767666041]
+position = Vector2(-113, 264)
+shape = SubResource("RectangleShape2D_wn3v7")
+
+[node name="EndDoor" type="Area2D" parent="." unique_id=592396439]
+position = Vector2(12900, 0)
+script = ExtResource("3_l48wu")
+target_scene_path = "uid://bqyxnb3d2ar06"
+
+[node name="Sprite2D" type="Sprite2D" parent="EndDoor" unique_id=155740853]
+modulate = Color(1, 1, 1, 0.827451)
+position = Vector2(-113.49722, 270.72592)
+scale = Vector2(-3.6244118, 3.6244118)
+texture = ExtResource("1_jd6mf")
+region_enabled = true
+region_rect = Rect2(448.75522, 384.09286, 64.88626, 95.24902)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndDoor" unique_id=599500136]
+position = Vector2(-86.5, 262.25)
+shape = SubResource("RectangleShape2D_h5tmg")
+
+[node name="Player" parent="." unique_id=685727195 instance=ExtResource("3_qf4tj")]
+position = Vector2(164, 336)
+
+[node name="StartStair" type="Node2D" parent="." unique_id=2081743135]
+
+[node name="starting2" type="Area2D" parent="StartStair" unique_id=1872392969]
+position = Vector2(240, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="StartStair/starting2" unique_id=147772515]
+position = Vector2(123.00006, 511.00003)
+scale = Vector2(2.9779415, 2.4181817)
+texture = ExtResource("4_k1fgk")
+region_enabled = true
+region_rect = Rect2(722.0407, 562.9435, 272.27106, 165.44824)
+
+[node name="Area2D" type="Area2D" parent="StartStair/starting2" unique_id=542298341]
+
+[node name="starting" type="Area2D" parent="StartStair" unique_id=623447817]
+position = Vector2(240, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="StartStair/starting" unique_id=1170815979]
+position = Vector2(362.00006, 511)
+scale = Vector2(2.9779415, 2.4181817)
+texture = ExtResource("4_k1fgk")
+region_enabled = true
+region_rect = Rect2(722.0407, 562.9435, 272.27106, 165.44824)
+
+[node name="EndStair" type="Node2D" parent="." unique_id=1647795059]
+position = Vector2(13000, 0)
+scale = Vector2(-1, 1)
+
+[node name="starting2" type="Area2D" parent="EndStair" unique_id=2055658825]
+position = Vector2(240, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="EndStair/starting2" unique_id=663670352]
+position = Vector2(123.00006, 511.00003)
+scale = Vector2(2.9779415, 2.4181817)
+texture = ExtResource("4_k1fgk")
+region_enabled = true
+region_rect = Rect2(722.0407, 562.9435, 272.27106, 165.44824)
+
+[node name="Area2D" type="Area2D" parent="EndStair/starting2" unique_id=1191445418]
+
+[node name="starting" type="Area2D" parent="EndStair" unique_id=1040546526]
+position = Vector2(240, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="EndStair/starting" unique_id=1573003974]
+position = Vector2(362.00006, 511)
+scale = Vector2(2.9779415, 2.4181817)
+texture = ExtResource("4_k1fgk")
+region_enabled = true
+region_rect = Rect2(722.0407, 562.9435, 272.27106, 165.44824)
+
+[node name="Obstacle1" parent="." unique_id=2120299020 instance=ExtResource("5_eee03")]
+position = Vector2(1250, 559)
+
+[node name="Obstacle15" parent="." unique_id=740987168 instance=ExtResource("6_nq808")]
+position = Vector2(1643, 175)
+
+[node name="Obstacle3" parent="." unique_id=230044298 instance=ExtResource("7_d6jfu")]
+position = Vector2(2141, 537)
+
+[node name="Obstacle4" parent="." unique_id=977013244 instance=ExtResource("7_d6jfu")]
+position = Vector2(2607, 113)
+
+[node name="Obstacle5" parent="." unique_id=1713979458 instance=ExtResource("5_eee03")]
+position = Vector2(3082, 566)
+
+[node name="Obstacle6" parent="." unique_id=1853965930 instance=ExtResource("5_eee03")]
+position = Vector2(3062, 105)
+
+[node name="Obstacle7" parent="." unique_id=26302625 instance=ExtResource("8_ofcgb")]
+position = Vector2(5175, 471)
+
+[node name="Obstacle8" parent="." unique_id=915144715 instance=ExtResource("9_fat0r")]
+position = Vector2(6596, 472)
+
+[node name="Obstacle9" parent="." unique_id=638546778 instance=ExtResource("6_nq808")]
+position = Vector2(5954, 178)
+
+[node name="Portal" parent="." unique_id=1799007248 node_paths=PackedStringArray("target_portal") instance=ExtResource("10_wocei")]
+position = Vector2(7190, 131)
+target_portal = NodePath("../Portal2")
+
+[node name="Portal2" parent="." unique_id=202832805 instance=ExtResource("10_wocei")]
+position = Vector2(7785, 567)
+
+[node name="Obstacle10" parent="." unique_id=2028458975 instance=ExtResource("11_mhmyr")]
+position = Vector2(7482, 371)
+
+[node name="DoorMechanism" type="Node2D" parent="." unique_id=1570515250]
+position = Vector2(575, 0)
+script = ExtResource("12_6oxy5")
+
+[node name="Key" parent="DoorMechanism" unique_id=1436166344 instance=ExtResource("13_44chi")]
+position = Vector2(3109, 358)
+
+[node name="TopDoor" type="Area2D" parent="DoorMechanism" unique_id=1841870844]
+position = Vector2(3549, 2)
+
+[node name="Sprite2D" type="Sprite2D" parent="DoorMechanism/TopDoor" unique_id=602971868]
+texture_filter = 1
+position = Vector2(-0.99990594, 167.08296)
+scale = Vector2(3.0370264, 3.8744948)
+texture = ExtResource("1_jd6mf")
+region_enabled = true
+region_rect = Rect2(800.3622, 254.54398, 27.798645, 81.89334)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorMechanism/TopDoor" unique_id=1027340053]
+position = Vector2(0, 158.75)
+shape = SubResource("RectangleShape2D_o7pdq")
+
+[node name="BottomDoor" type="Area2D" parent="DoorMechanism" unique_id=66455602]
+position = Vector2(3547, 644)
+
+[node name="Sprite2D" type="Sprite2D" parent="DoorMechanism/BottomDoor" unique_id=1837061904]
+texture_filter = 1
+position = Vector2(1, -158.00006)
+rotation = 3.1415927
+scale = Vector2(3.0370264, 3.8744948)
+texture = ExtResource("1_jd6mf")
+region_enabled = true
+region_rect = Rect2(800.3622, 254.54398, 27.798645, 81.89334)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorMechanism/BottomDoor" unique_id=769742466]
+position = Vector2(1, -154.375)
+shape = SubResource("RectangleShape2D_o7pdq")
+
+[node name="DoorMechanism2" type="Node2D" parent="." unique_id=1332318656]
+position = Vector2(8088, -1)
+script = ExtResource("12_6oxy5")
+
+[node name="Key" parent="DoorMechanism2" unique_id=435498739 instance=ExtResource("13_44chi")]
+position = Vector2(2987, 433)
+
+[node name="TopDoor" type="Area2D" parent="DoorMechanism2" unique_id=29282580]
+position = Vector2(3373, 16)
+
+[node name="Sprite2D" type="Sprite2D" parent="DoorMechanism2/TopDoor" unique_id=437102809]
+texture_filter = 1
+position = Vector2(1, 163)
+scale = Vector2(3.0370264, 3.8744948)
+texture = ExtResource("1_jd6mf")
+region_enabled = true
+region_rect = Rect2(800.3622, 254.54398, 27.798645, 81.89334)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorMechanism2/TopDoor" unique_id=1846962848]
+position = Vector2(0, 158.75)
+shape = SubResource("RectangleShape2D_o7pdq")
+
+[node name="BottomDoor" type="Area2D" parent="DoorMechanism2" unique_id=1528132675]
+position = Vector2(3371, 658)
+
+[node name="Sprite2D" type="Sprite2D" parent="DoorMechanism2/BottomDoor" unique_id=1206766173]
+texture_filter = 1
+position = Vector2(2, -162.00006)
+rotation = 3.1415927
+scale = Vector2(3.0370264, 3.8744948)
+texture = ExtResource("1_jd6mf")
+region_enabled = true
+region_rect = Rect2(800.3622, 254.54398, 27.798645, 81.89334)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorMechanism2/BottomDoor" unique_id=131196706]
+position = Vector2(1, -154.375)
+shape = SubResource("RectangleShape2D_o7pdq")
+
+[node name="Obstacle1" parent="DoorMechanism2" unique_id=1501869012 instance=ExtResource("5_eee03")]
+position = Vector2(2992, 601)
+
+[node name="Checkpoint" type="Area2D" parent="." unique_id=1867707367]
+position = Vector2(4329, 338)
+script = ExtResource("14_k0fti")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint" unique_id=545203475]
+position = Vector2(1.5, 10)
+shape = SubResource("RectangleShape2D_l3ike")
+
+[node name="Obstacle11" parent="." unique_id=1645500602 instance=ExtResource("5_eee03")]
+position = Vector2(8508, 590)
+
+[node name="Obstacle12" parent="." unique_id=1834689514 instance=ExtResource("7_d6jfu")]
+position = Vector2(9046, 336)
+
+[node name="Portal3" parent="." unique_id=1141122000 node_paths=PackedStringArray("target_portal") instance=ExtResource("10_wocei")]
+position = Vector2(9667, 555)
+target_portal = NodePath("../Portal4")
+
+[node name="Portal4" parent="." unique_id=1404377143 instance=ExtResource("10_wocei")]
+position = Vector2(10411, 134)
+
+[node name="Obstacle14" parent="." unique_id=1279981382 instance=ExtResource("8_ofcgb")]
+position = Vector2(9897, 509)
+
+[node name="Obstacle13" parent="." unique_id=302297686 instance=ExtResource("15_ofbup")]
+position = Vector2(10239, 315)
+
+[connection signal="body_entered" from="DoorMechanism/Key" to="DoorMechanism" method="_on_key_body_entered"]
+[connection signal="body_entered" from="DoorMechanism2/Key" to="DoorMechanism2" method="_on_key_body_entered"]
+[connection signal="body_entered" from="Checkpoint" to="Checkpoint" method="_on_body_entered"]

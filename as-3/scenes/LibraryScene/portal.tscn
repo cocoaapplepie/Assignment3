@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://bh7um57al01rc"]
+
+[ext_resource type="Script" uid="uid://bsjnerdnbwc28" path="res://script_library/portal.gd" id="1_2mu2i"]
+[ext_resource type="Texture2D" uid="uid://cwyjpdkawcr66" path="res://asset_library/Dimensional_Portal.png" id="2_w5vuq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cfsmh"]
+atlas = ExtResource("2_w5vuq")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vtg32"]
+atlas = ExtResource("2_w5vuq")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5eg8"]
+atlas = ExtResource("2_w5vuq")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u3hp6"]
+atlas = ExtResource("2_w5vuq")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c6xy5"]
+atlas = ExtResource("2_w5vuq")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3gwi4"]
+atlas = ExtResource("2_w5vuq")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l3ike"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cfsmh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vtg32")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q5eg8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u3hp6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c6xy5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3gwi4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pno75"]
+radius = 41.0
+height = 148.0
+
+[node name="Portal" type="Area2D" unique_id=1799007248]
+script = ExtResource("1_2mu2i")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1144060544]
+texture_filter = 1
+position = Vector2(-9.000004, -8.613632)
+scale = Vector2(8.4375, 8.437498)
+sprite_frames = SubResource("SpriteFrames_l3ike")
+autoplay = "default"
+frame_progress = 0.84327334
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1293601998]
+position = Vector2(1, 1)
+shape = SubResource("CapsuleShape2D_pno75")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
