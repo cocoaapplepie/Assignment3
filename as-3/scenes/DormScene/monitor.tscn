@@ -8,6 +8,7 @@
 script = ExtResource("1_712wi")
 min_angle = 75.0
 max_angle = 175.0
+rotate_speed = 20.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1962541139]
 texture_filter = 1
@@ -22,14 +23,12 @@ rotation = 2.268928
 
 [node name="Polygon2D" parent="LightDetector" index="0" unique_id=1180013607]
 color = Color(0.98039216, 0.9372549, 0.7137255, 0.39215687)
-polygon = PackedVector2Array(0, 0, 446.1502, -58.736782, 447.32535, -48.990093, 448.28763, -39.220085, 449.03653, -29.431406, 449.57172, -19.628723, 449.8929, -9.816698, 450, 0, 449.8929, 9.816698, 449.57172, 19.628723, 449.03653, 29.431406, 448.28763, 39.220085, 447.32535, 48.990093, 446.1502, 58.736782)
+polygon = PackedVector2Array(0, 0, 347.0057, -45.684166, 347.9197, -38.10341, 348.66815, -30.50451, 349.25064, -22.891094, 349.66687, -15.266786, 349.9167, -7.6352096, 350, 0, 349.9167, 7.6352096, 349.66687, 15.266786, 349.25064, 22.891094, 348.66815, 30.50451, 347.9197, 38.10341, 347.0057, 45.684166)
 angle_degrees = 15.0
-radius = 450.0
 arc_segments = 12
-occluder_mask = null
-sync_collision_polygon = null
 
 [node name="CollisionPolygon2D" parent="LightDetector/Area2D" parent_id_path=PackedInt32Array(887422165, 520726924) index="0" unique_id=2066550925]
+scale = Vector2(0.777, 0.777)
 polygon = PackedVector2Array(0, 0, 446.1502, -58.736782, 447.32535, -48.990093, 448.28763, -39.220085, 449.03653, -29.431406, 449.57172, -19.628723, 449.8929, -9.816698, 450, 0, 449.8929, 9.816698, 449.57172, 19.628723, 449.03653, 29.431406, 448.28763, 39.220085, 447.32535, 48.990093, 446.1502, 58.736782)
 
 [node name="RayCast2D" parent="LightDetector" index="2" unique_id=1571123754]

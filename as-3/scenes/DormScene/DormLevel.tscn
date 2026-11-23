@@ -10,24 +10,28 @@
 [ext_resource type="Texture2D" uid="uid://cmtjlfcbmaht" path="res://assets/DormLevel/Dark Castle Interior – 2D Pixel Art Platformer Asset Pack/Test Map.png" id="4_yssde"]
 [ext_resource type="Script" uid="uid://cq5xlt3js3bgp" path="res://scripts/DormLevel/moving_platform.gd" id="5_bsm3e"]
 [ext_resource type="PackedScene" uid="uid://cj3y2np8iy8xm" path="res://scenes/DormScene/portal_1.tscn" id="6_n162c"]
+[ext_resource type="PackedScene" uid="uid://cqh5preq6hai4" path="res://scenes/DormScene/monitor_2.tscn" id="9_bpp5d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_o6xl0"]
-size = Vector2(2521, 42)
+size = Vector2(1487, 23)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_24ple"]
+size = Vector2(282.75, 23)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bpp5d"]
 size = Vector2(2081, 35)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pp3n3"]
-size = Vector2(1982.5, 38)
+size = Vector2(1715, 38)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xc8ti"]
 size = Vector2(2521, 42)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_thgrg"]
-size = Vector2(62, 1233)
+size = Vector2(62, 1495.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yssde"]
-size = Vector2(41, 1230)
+size = Vector2(69, 1531)
 
 [sub_resource type="QuadMesh" id="QuadMesh_yujjy"]
 
@@ -44,14 +48,21 @@ size = Vector2(233.99986, 20)
 [node name="BottomLevel" type="Sprite2D" parent="DormBackground" unique_id=1490231895]
 z_index = -10
 texture_filter = 1
-position = Vector2(266, 475.5)
-scale = Vector2(1.3148147, 1.3148147)
+position = Vector2(782.00006, 640)
+scale = Vector2(2.3999996, 2.3999996)
+texture = ExtResource("1_lgojk")
+
+[node name="BottomLevel" type="Sprite2D" parent="DormBackground/BottomLevel" unique_id=1916614007]
+z_index = -10
+texture_filter = 1
+position = Vector2(782.00006, 640)
+scale = Vector2(2.3999996, 2.3999996)
 texture = ExtResource("1_lgojk")
 
 [node name="BottomLevel3" type="Sprite2D" parent="DormBackground" unique_id=318748409]
 z_index = -10
 texture_filter = 1
-position = Vector2(900.1029, 765.5345)
+position = Vector2(896.99994, 1030)
 scale = Vector2(2.6331189, 7.3643694)
 texture = ExtResource("1_lgojk")
 region_enabled = true
@@ -60,8 +71,8 @@ region_rect = Rect2(0, 239.26718, 960, 30.732819)
 [node name="BottomLevel2" type="Sprite2D" parent="DormBackground" unique_id=1742555743]
 z_index = -10
 texture_filter = 1
-position = Vector2(1527, 475.50003)
-scale = Vector2(1.315, 1.315)
+position = Vector2(3118.9998, 633)
+scale = Vector2(2.467639, 2.467639)
 texture = ExtResource("1_lgojk")
 metadata/_aseprite_wizard_interface_config_ = {
 "animation_section": true,
@@ -179,14 +190,14 @@ metadata/_aseprite_wizard_interface_config_ = {
 [node name="MidLevel" type="Sprite2D" parent="DormBackground" unique_id=1500027938]
 z_index = -10
 texture_filter = 1
-position = Vector2(927, 103.00001)
-scale = Vector2(1.0436661, 1.1116667)
+position = Vector2(956.5413, 98)
+scale = Vector2(1.1010363, 1.1727748)
 texture = ExtResource("4_yssde")
 region_enabled = true
 region_rect = Rect2(0, 121.46048, 2404, 382.02863)
 
 [node name="Player" parent="." unique_id=931642991 instance=ExtResource("1_ucj8v")]
-position = Vector2(350, -318)
+position = Vector2(17, -170)
 one_floor_height = 500.0
 two_floor_height = 1000.0
 
@@ -200,15 +211,19 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=904747428]
-position = Vector2(896.5, 633)
+position = Vector2(745.5, 639)
 shape = SubResource("RectangleShape2D_o6xl0")
 
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Ground" unique_id=196927183]
+position = Vector2(1683.625, 639)
+shape = SubResource("RectangleShape2D_24ple")
+
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Ground" unique_id=99104265]
-position = Vector2(1147.5, 273.5)
+position = Vector2(895, 937)
 shape = SubResource("RectangleShape2D_bpp5d")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Ground" unique_id=798852261]
-position = Vector2(641.75, -128)
+position = Vector2(816.5, -128)
 shape = SubResource("RectangleShape2D_pp3n3")
 
 [node name="Ceiling" type="StaticBody2D" parent="." unique_id=2108552776]
@@ -224,7 +239,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=149786036]
-position = Vector2(1797, 35)
+position = Vector2(1797, 166.25)
 shape = SubResource("RectangleShape2D_thgrg")
 
 [node name="LeftWall" type="StaticBody2D" parent="." unique_id=34313328]
@@ -232,25 +247,29 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=151653455]
-position = Vector2(-20.5, 38)
+position = Vector2(-34.5, 188.5)
 shape = SubResource("RectangleShape2D_yssde")
 
 [node name="Ladder" parent="." unique_id=1705180750 instance=ExtResource("2_sdr0d")]
-position = Vector2(1438, 174)
+position = Vector2(1509, 715)
 scale = Vector2(0.32, 0.32)
 collision_layer = 8
 
 [node name="Guard" parent="." unique_id=516193150 instance=ExtResource("3_632sb")]
-position = Vector2(56, 564)
+position = Vector2(147, 840)
 patrol_distance = 300.0
 move_speed = 30.0
 
 [node name="Monitor" parent="." unique_id=1175314538 instance=ExtResource("4_a0rbf")]
-position = Vector2(1446, -331)
-rotate_speed = 10.0
+position = Vector2(1363, -330)
+min_angle = 70.0
+
+[node name="Monitor2" parent="." unique_id=1690425074 instance=ExtResource("9_bpp5d")]
+position = Vector2(809, -328)
+max_angle = 100.0
 
 [node name="MovingPlatform" type="AnimatableBody2D" parent="." unique_id=676839991]
-position = Vector2(-551, 80)
+position = Vector2(-575, -339)
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("5_bsm3e")
@@ -269,7 +288,7 @@ scale = Vector2(1.0000006, 1.0000006)
 shape = SubResource("RectangleShape2D_eb6dy")
 
 [node name="MovingPlatform2" type="AnimatableBody2D" parent="." unique_id=117693332]
-position = Vector2(-748, -53)
+position = Vector2(-652, -415)
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("5_bsm3e")
@@ -288,6 +307,6 @@ scale = Vector2(1.0000006, 1.0000006)
 shape = SubResource("RectangleShape2D_tefeu")
 
 [node name="Portal1" parent="." unique_id=1478664647 instance=ExtResource("6_n162c")]
-position = Vector2(1585, 550)
-scale = Vector2(1.5, 1.5)
+position = Vector2(1505, 860)
+scale = Vector2(3, 3)
 target_scene_path = "uid://bqyxnb3d2ar06"
