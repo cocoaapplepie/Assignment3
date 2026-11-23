@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dmd8xkl7jpxnt"]
+
+[ext_resource type="Script" uid="uid://dinb4d0ko432o" path="res://scripts/hazard.gd" id="1_hazard"]
+[ext_resource type="Texture2D" uid="uid://6g7xv2bm58ef" path="res://assets/CorridorLevel/hazard.png" id="2_gun7r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hazard"]
+size = Vector2(90, 22)
+
+[node name="Hazard" type="Area2D" unique_id=661828925]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_hazard")
+spikes = 0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=393571333]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_hazard")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=2145391180]
+position = Vector2(3.33786e-06, -2.3841858e-07)
+scale = Vector2(0.24999999, 0.2736842)
+texture = ExtResource("2_gun7r")

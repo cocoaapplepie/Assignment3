@@ -1,6 +1,6 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/key.gd" id="1_key"]
+[ext_resource type="Script" uid="uid://cdyfjy4blbeeh" path="res://scripts/key.gd" id="1_key"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_key"]
 radius = 22.0

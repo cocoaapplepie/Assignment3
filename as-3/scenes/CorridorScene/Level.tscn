@@ -1,25 +1,34 @@
 [gd_scene format=3 uid="uid://bqyxnb3d2ar06"]
 
 [ext_resource type="Script" uid="uid://dnp6kpq7rgavs" path="res://scripts/level.gd" id="1_level"]
-[ext_resource type="Script" uid="uid://ckex6p3qv0u7m" path="res://scripts/backdrop.gd" id="2_backdrop"]
-[ext_resource type="PackedScene" uid="uid://capvloxm0j8mu" path="res://scenes/Player.tscn" id="3_player"]
-[ext_resource type="PackedScene" path="res://scenes/BluePlane.tscn" id="4_blue_plane"]
-[ext_resource type="PackedScene" path="res://scenes/WhiteXPlatform.tscn" id="5_platform"]
-[ext_resource type="PackedScene" path="res://scenes/Key.tscn" id="6_key"]
-[ext_resource type="PackedScene" path="res://scenes/Hazard.tscn" id="7_hazard"]
-[ext_resource type="PackedScene" uid="uid://ld7djhstdemv" path="res://scenes/Painting.tscn" id="8_painting"]
-[ext_resource type="PackedScene" path="res://scenes/ExitGate.tscn" id="9_gate"]
-[ext_resource type="PackedScene" uid="uid://d0ddbcithwq1q" path="res://scenes/HUD.tscn" id="10_hud"]
-[ext_resource type="PackedScene" path="res://scenes/StoneBlock.tscn" id="11_stone"]
-[ext_resource type="PackedScene" path="res://scenes/KillWall.tscn" id="12_kill_wall"]
+[ext_resource type="PackedScene" uid="uid://capvloxm0j8mu" path="res://scenes/CorridorScene/Player.tscn" id="3_player"]
+[ext_resource type="Texture2D" uid="uid://cggwfbt1setr7" path="res://assets/CorridorLevel/BG_corridor.png" id="3_xyj84"]
+[ext_resource type="PackedScene" uid="uid://druh8lp222am" path="res://scenes/CorridorScene/BluePlane.tscn" id="4_blue_plane"]
+[ext_resource type="PackedScene" uid="uid://brt2404jvuwrf" path="res://scenes/CorridorScene/WhiteXPlatform.tscn" id="5_platform"]
+[ext_resource type="PackedScene" path="res://scenes/CorridorScene/Key.tscn" id="6_key"]
+[ext_resource type="PackedScene" uid="uid://dmd8xkl7jpxnt" path="res://scenes/CorridorScene/Hazard.tscn" id="7_hazard"]
+[ext_resource type="PackedScene" uid="uid://ld7djhstdemv" path="res://scenes/CorridorScene/Painting.tscn" id="8_painting"]
+[ext_resource type="PackedScene" uid="uid://cp3csm510tve4" path="res://scenes/CorridorScene/ExitGate.tscn" id="9_gate"]
+[ext_resource type="PackedScene" uid="uid://d0ddbcithwq1q" path="res://scenes/CorridorScene/HUD.tscn" id="10_hud"]
+[ext_resource type="Texture2D" uid="uid://ctvq154haafim" path="res://assets/CorridorLevel/stuff_11.png" id="11_opqd1"]
+[ext_resource type="PackedScene" uid="uid://dp5cjl6wy8xth" path="res://scenes/CorridorScene/StoneBlock.tscn" id="11_stone"]
+[ext_resource type="PackedScene" path="res://scenes/CorridorScene/KillWall.tscn" id="12_kill_wall"]
 [ext_resource type="Script" uid="uid://bpn8f46wkfgmi" path="res://scripts/game_state.gd" id="13_m0xki"]
+[ext_resource type="Texture2D" uid="uid://d2u8ald6hhmb6" path="res://assets/CorridorLevel/stuff_13.png" id="14_opqd1"]
+[ext_resource type="Texture2D" uid="uid://gjl2vkba3hsw" path="res://assets/CorridorLevel/stuff_14.png" id="16_gips2"]
 
 [node name="Level" type="Node2D" unique_id=1487999791]
 script = ExtResource("1_level")
 
-[node name="Backdrop" type="Node2D" parent="." unique_id=728958292]
-z_index = -10
-script = ExtResource("2_backdrop")
+[node name="Background" type="Sprite2D" parent="." unique_id=629402145]
+z_index = -100
+position = Vector2(623, 274)
+texture = ExtResource("3_xyj84")
+
+[node name="Background2" type="Sprite2D" parent="." unique_id=397135341]
+z_index = -100
+position = Vector2(1873, 274)
+texture = ExtResource("3_xyj84")
 
 [node name="Solidity" type="Node2D" parent="." unique_id=336427711]
 
@@ -82,7 +91,7 @@ size = Vector2(120, 16)
 [node name="DynamicPlatforms" type="Node2D" parent="." unique_id=1818887013]
 
 [node name="WhiteX1" parent="DynamicPlatforms" unique_id=210447395 instance=ExtResource("5_platform")]
-position = Vector2(886, 601)
+position = Vector2(883, 599)
 scale = Vector2(2, 2)
 size = Vector2(110, 16)
 exist_time = 2.0
@@ -115,7 +124,7 @@ position = Vector2(480, 824)
 size = Vector2(72, 28)
 
 [node name="SpikeRow2" parent="Hazards" unique_id=475568395 instance=ExtResource("7_hazard")]
-position = Vector2(471, 386)
+position = Vector2(454, 381)
 rotation = 3.1415927
 size = Vector2(72, 28)
 
@@ -130,35 +139,51 @@ size = Vector2(240, 120)
 spikes = 6
 
 [node name="Pit2" parent="Hazards" unique_id=1297677693 instance=ExtResource("7_hazard")]
-position = Vector2(1092, 865)
-size = Vector2(240, 120)
-spikes = 6
+position = Vector2(1032, 816)
+scale = Vector2(2, 2)
 
 [node name="Paintings" type="Node2D" parent="." unique_id=604672930]
 
 [node name="Painting1" parent="Paintings" unique_id=862888458 instance=ExtResource("8_painting")]
 position = Vector2(300, 690)
-speaker = "The Talking Portrait · The Old Principal"
-lines = PackedStringArray("Young man, a wand isn\'t just for lighting the way.", "Hold down the left mouse button to aim at the blue plane; when you release the button, the object will snap into place.", "Wherever the dotted line points, that\'s where you\'ll land.")
+speaker = "The Talking Portrait · The Dog"
+lines = PackedStringArray("Young man, hold down the left mouse button to aim at the blue plane; when you release the button, the object will snap into place.", "Wherever the dotted line points, that\'s where you\'ll land.")
 unlock_keys = 1
-lines_after_unlock = PackedStringArray("Great job—you\'ve already got the first key.", "The vertical blue plane guides you along the wall—don\'t be afraid.")
+lines_after_unlock = PackedStringArray("Great job—you\'ve already got the first key.", "The blue plane guides you along the wall—don\'t be afraid.")
+
+[node name="Paint1" type="Sprite2D" parent="Paintings" unique_id=65044509]
+position = Vector2(300.00003, 674.00006)
+scale = Vector2(3.287037, 3.5169494)
+texture = ExtResource("14_opqd1")
 
 [node name="Painting2" parent="Paintings" unique_id=242220899 instance=ExtResource("8_painting")]
 position = Vector2(1277, 591.00006)
 rotation = -2.3561945
-speaker = "The Talking Portrait · The Stone Statue Guard"
+speaker = "The Talking Portrait · The Crow"
 lines = PackedStringArray("The white checkered boards aren\'t very sturdy, so you have to time your steps carefully when stepping on them.")
 unlock_keys = 2
 lines_after_unlock = PackedStringArray("Two keys... The door is on the far right.", "The slanted blue plane will pull you along at an angle; try walking along it.")
 
+[node name="Paint2" type="Sprite2D" parent="Paintings" unique_id=2065496233]
+position = Vector2(1279.0001, 589.00006)
+rotation = 0.7853982
+scale = Vector2(3.412719, 3.7134771)
+texture = ExtResource("16_gips2")
+
 [node name="Painting3" parent="Paintings" unique_id=252194160 instance=ExtResource("8_painting")]
 position = Vector2(2242, 688)
-speaker = "The Talking Portrait · The Doorman"
+speaker = "The Talking Portrait · The Owl"
 lines = PackedStringArray("Unless there are at least three keys, the seal will not break.", "If you fall into the abyss, all the keys will return to where they were.")
 lines_after_unlock = PackedStringArray("We have all three keys! The seal has been broken. Let\'s go through.")
 
+[node name="Paint3" type="Sprite2D" parent="Paintings" unique_id=1547504694]
+position = Vector2(2240, 677)
+scale = Vector2(7.950403, 8.928468)
+texture = ExtResource("11_opqd1")
+
 [node name="ExitGate" parent="." unique_id=1840007388 instance=ExtResource("9_gate")]
-position = Vector2(2158, 367)
+position = Vector2(2163, 387)
+size = Vector2(120, 150)
 
 [node name="KillWalls" type="Node2D" parent="." unique_id=1101893712]
 

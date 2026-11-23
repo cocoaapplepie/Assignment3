@@ -1,6 +1,0 @@
-[gd_scene format=3]
-
-[ext_resource type="Script" uid="uid://nsfm2r5dc5dp" path="res://scripts/capture.gd" id="1_cap"]
-
-[node name="Capture" type="Node"]
-script = ExtResource("1_cap")

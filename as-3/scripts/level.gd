@@ -19,24 +19,32 @@ var _pending_respawn := false
 var _completed := false
 
 func _ready() -> void:
-	_spawn = get_node_or_null("SpawnPoint") as Marker2D
+	_spawn = get_node_or_null("SpawnFromDorm") as Marker2D
 	_camera = get_node_or_null("Camera2D") as Camera2D
-	_player = get_tree().get_first_node_in_group("player")
 
 	_keys.clear()
 	for node in get_tree().get_nodes_in_group("keys"):
 		if is_ancestor_of(node):
 			_keys.append(node)
 
-	game_state.begin_level(_keys.size())
-	game_state.player_died.connect(_on_player_died)
-	game_state.level_completed.connect(_on_level_completed)
+	# 关键：延迟一帧，等 Player 的 _ready 跑完再加组
+	_bind_player.call_deferred()
 
+	if is_instance_valid(game_state):
+		game_state.begin_level(_keys.size())
+		if not game_state.player_died.is_connected(_on_player_died):
+			game_state.player_died.connect(_on_player_died)
+		if not game_state.level_completed.is_connected(_on_level_completed):
+			game_state.level_completed.connect(_on_level_completed)
+
+func _bind_player() -> void:
+	_player = get_tree().get_first_node_in_group("player")
 	if _player != null and _spawn != null:
 		_player.global_position = _spawn.global_position
 	if _camera != null and _player != null:
 		_camera.global_position = _player.global_position
 		_camera.rotation = 0.0
+
 
 func _process(delta: float) -> void:
 	if _camera != null and _player != null and not _pending_respawn:
@@ -55,10 +63,14 @@ func _on_player_died() -> void:
 		return
 	_pending_respawn = true
 	_respawn_timer = respawn_delay
-	game_state.close_dialog()
+	if is_instance_valid(game_state):
+		game_state.close_dialog()
 
 func _do_respawn() -> void:
 	_pending_respawn = false
+	# 保险：如果 _player 还没拿到，再补一次查找
+	if _player == null:
+		_player = get_tree().get_first_node_in_group("player")
 	if _player == null or _spawn == null:
 		return
 	if _player.has_method("teleport"):
@@ -67,9 +79,10 @@ func _do_respawn() -> void:
 		_player.global_position = _spawn.global_position
 	# 死亡重置全部钥匙收集进度（强制完整通关）
 	for key_node in _keys:
-		if key_node.has_method("reset_key"):
+		if is_instance_valid(key_node) and key_node.has_method("reset_key"):
 			key_node.reset_key()
-	game_state.reset_progress()
+	if is_instance_valid(game_state):
+		game_state.reset_progress()
 	if _camera != null:
 		_camera.global_position = _player.global_position
 

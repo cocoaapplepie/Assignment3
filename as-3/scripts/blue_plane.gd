@@ -32,19 +32,6 @@ func _refresh() -> void:
 
 func _draw() -> void:
 	var half := size * 0.5
-	# 外发光
-	draw_rect(Rect2(-half - Vector2(4, 4), size + Vector2(8, 8)), Color(glow_color, 0.18), true)
-	# 面板本体（半透明蓝）
-	draw_rect(Rect2(-half, size), Color(glow_color.r, glow_color.g, glow_color.b, 0.55), true)
-	# 能量斜纹
-	var step := 18.0
-	var x := -half.x + 6.0
-	while x <= half.x - 4.0:
-		draw_line(Vector2(x, -half.y + 3.0), Vector2(x, half.y - 3.0), Color(0.88, 0.97, 1.0, 0.55), 1.5)
-		x += step
-	# 边缘高光
-	draw_rect(Rect2(-half, size), Color(glow_color.lightened(0.4), 0.95), false, 2.0)
-	# 法线指示箭头（本地 -Y）
 	if show_normal_arrow:
 		var tip := Vector2(0.0, -half.y - 18.0)
 		var base := Vector2(0.0, -half.y - 3.0)

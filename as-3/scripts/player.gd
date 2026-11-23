@@ -52,6 +52,12 @@ enum WandState { IDLE, AIMING }
 @export_group("Wand Preview")
 @export var preview_enabled := true
 
+# 角色动画
+@onready var visual: Node2D = $Visual
+@onready var anim: AnimatedSprite2D = get_node_or_null("Visual/Player")
+@onready var preview: Node2D = get_node_or_null("WandPreview")
+@onready var _shape: CollisionShape2D = $CollisionShape2D
+
 var gravity_dir: Vector2 = Vector2.DOWN
 var facing := 1
 var wand_state: int = WandState.IDLE
@@ -63,10 +69,6 @@ var _spawn := Vector2.ZERO
 
 var _blink_tween: Tween = null
 
-@onready var visual: Node2D = $Visual
-@onready var preview: Node2D = get_node_or_null("WandPreview")
-@onready var _shape: CollisionShape2D = $CollisionShape2D
-
 func _ready() -> void:
 	add_to_group("player")
 	_spawn = global_position
@@ -75,8 +77,10 @@ func _ready() -> void:
 		circle.radius = collision_radius
 		_shape.shape = circle
 	_apply_gravity_orientation()
-	# 死亡时立即取消瞄准 + 闪烁反馈
-	game_state.player_died.connect(_on_player_died)
+	
+	# 关键：延迟一帧连接，且要判空
+	_connect_game_state.call_deferred()
+
 	# 窗口失焦 / 鼠标移出窗口时取消瞄准，避免漏掉松开事件后残留状态
 	var win := get_window()
 	if win != null:
@@ -85,6 +89,7 @@ func _ready() -> void:
 		if win.has_signal("mouse_exited"):
 			win.connect("mouse_exited", _cancel_aim)
 	_hide_preview()
+	_play_anim("idle", true)
 
 # ------------------------------------------------------------------ 状态查询
 func is_aiming() -> bool:
@@ -206,8 +211,9 @@ func _attach_to_plane(point: Vector2, normal: Vector2) -> void:
 
 	# 吸附开始时检查一次：落点若落在致死墙里，直接判定死亡而不是钻进去
 	if overlaps_kill_wall(target_pos):
-		game_state.kill_player()
-		return
+		if is_instance_valid(game_state):
+			game_state.kill_player()
+			return
 
 	_snapping = true
 	velocity = Vector2.ZERO
@@ -229,7 +235,8 @@ func _attach_to_plane(point: Vector2, normal: Vector2) -> void:
 
 	# 吸附结束时再检查一次：防止落点被人为塞进致死墙而卡住
 	if overlaps_kill_wall(global_position):
-		game_state.kill_player()
+		if is_instance_valid(game_state):
+			game_state.kill_player()
 
 # ------------------------------------------------------------------ 致死墙 / 重力兜底
 ## 用与角色碰撞体等大的圆形做一次形状查询，只看 KillWall。
@@ -354,6 +361,8 @@ func _physics_process(delta: float) -> void:
 	# 贴地时清掉沿重力方向的残留分量，避免离地瞬间"粘"在表面上
 	if is_on_floor():
 		velocity = velocity.slide(gravity_dir)
+		
+	_update_animation(velocity.dot(tangent))
 
 ## 传送到指定位置（死亡重生用）。会取消瞄准、清掉重力恢复 Tween 并恢复默认重力。
 func teleport(pos: Vector2) -> void:
@@ -372,3 +381,35 @@ func teleport(pos: Vector2) -> void:
 		gravity_dir = Vector2.DOWN
 		_apply_gravity_orientation()
 		gravity_changed.emit(gravity_dir)
+
+func _connect_game_state() -> void:
+	if not is_instance_valid(game_state):
+		game_state = get_tree().get_first_node_in_group("game_state")
+	if is_instance_valid(game_state) and game_state.has_signal("player_died"):
+		if not game_state.player_died.is_connected(_on_player_died):
+			game_state.player_died.connect(_on_player_died)
+			
+func _play_anim(name: StringName, force: bool = false) -> void:
+	if anim == null:
+		return
+	if anim.sprite_frames == null or not anim.sprite_frames.has_animation(name):
+		return
+	if force or anim.animation != name:
+		anim.play(name)
+
+func _update_animation(side_speed: float) -> void:
+	if anim == null:
+		return
+	if _snapping:
+		_play_anim("idle")
+		return
+	if not is_on_floor():
+		if anim.sprite_frames != null and anim.sprite_frames.has_animation("jump"):
+			_play_anim("jump")
+		else:
+			_play_anim("run" if absf(side_speed) > 1.0 else "idle")
+		return
+	if absf(side_speed) > 1.0:
+		_play_anim("run")
+	else:
+		_play_anim("idle")

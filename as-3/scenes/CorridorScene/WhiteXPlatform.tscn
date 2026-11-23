@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://brt2404jvuwrf"]
+
+[ext_resource type="Script" uid="uid://16ruf24ivqxy" path="res://scripts/white_x_platform.gd" id="1_platform"]
+[ext_resource type="Texture2D" uid="uid://cttbbexyuum8i" path="res://assets/CorridorLevel/whiteXplatform.png" id="2_u8nyl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(96, 12)
+
+[node name="WhiteXPlatform" type="StaticBody2D" unique_id=440742157]
+script = ExtResource("1_platform")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=897045309]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=789898523]
+scale = Vector2(0.21719456, 0.25)
+texture = ExtResource("2_u8nyl")

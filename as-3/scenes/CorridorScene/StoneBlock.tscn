@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dp5cjl6wy8xth"]
+
+[ext_resource type="Script" uid="uid://bynt0h6a61yjh" path="res://scripts/stone_block.gd" id="1_stone"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stone"]
+size = Vector2(177, 36)
+
+[node name="StoneBlock" type="StaticBody2D" unique_id=928974983]
+script = ExtResource("1_stone")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1180318078]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_stone")

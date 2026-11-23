@@ -5,7 +5,7 @@ extends StaticBody2D
 ## 消失时禁用碰撞体，玩家可以直接穿过。
 ## 格纹用 _draw() 程序化绘制，并按节点缩放反向补偿，保证平台放大缩小时
 ## 格子保持固定世界尺寸、平铺而不拉伸。
-
+@onready var sprite: Sprite2D = get_node_or_null("Sprite")
 @export var size := Vector2(96.0, 16.0):
 	set(value):
 		size = value
@@ -44,6 +44,10 @@ func _refresh_shape() -> void:
 	rect.size = size
 	shape_node.shape = rect
 	queue_redraw()
+	
+	if is_instance_valid(sprite) and sprite.texture != null:
+		var ts := sprite.texture.get_size()
+		sprite.scale = Vector2(size.x / ts.x, size.y / ts.y)
 
 func _process(delta: float) -> void:
 	_time += delta
@@ -79,36 +83,4 @@ func _set_solid(solid: bool) -> void:
 	shape_node.set_deferred("disabled", not solid)
 
 func _draw() -> void:
-	var half := size * 0.5
-	var sx := maxf(absf(scale.x), 0.001)
-	var sy := maxf(absf(scale.y), 0.001)
-	# 缩放反向补偿：本地格子尺寸 = 世界格子尺寸 / 缩放
-	var cell_w := maxf(cell_world / sx, 2.0)
-	var cell_h := maxf(cell_world / sy, 2.0)
-
-	# 白色底（闪烁时整体提亮）
-	var base := Color(0.97, 0.97, 1.0).lerp(Color(1.0, 1.0, 1.0), _pulse)
-	draw_rect(Rect2(-half, size), base, true)
-
-	# 浅灰格纹
-	var grid := Color(0.70, 0.74, 0.83)
-	var line_w := maxf(1.3 / sx, 0.4)
-	var x := -half.x
-	while x <= half.x + 0.001:
-		draw_line(Vector2(x, -half.y), Vector2(x, half.y), grid, line_w)
-		x += cell_w
-	var y := -half.y
-	while y <= half.y + 0.001:
-		draw_line(Vector2(-half.x, y), Vector2(half.x, y), grid, line_w)
-		y += cell_h
-
-	# 叠加 × 标记
-	var mark := Color(0.86, 0.34, 0.40)
-	var mark_w := maxf(3.0 / sx, 1.0)
-	var ex := half.x * 0.82
-	var ey := half.y * 0.72
-	draw_line(Vector2(-ex, -ey), Vector2(ex, ey), mark, mark_w)
-	draw_line(Vector2(-ex, ey), Vector2(ex, -ey), mark, mark_w)
-
-	# 边框
-	draw_rect(Rect2(-half, size), Color(0.52, 0.56, 0.68), false, maxf(2.0 / sx, 0.8))
+	pass

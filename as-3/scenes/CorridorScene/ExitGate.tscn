@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cp3csm510tve4"]
+
+[ext_resource type="Script" uid="uid://dcyyxffbsxx6u" path="res://scripts/exit_gate.gd" id="1_gate"]
+[ext_resource type="Texture2D" uid="uid://d0h64fg14alty" path="res://assets/CorridorLevel/exit_gate.png" id="2_cm3mt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gate"]
+size = Vector2(96, 114)
+
+[node name="ExitGate" type="Area2D" unique_id=866974891]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_gate")
+size = Vector2(150, 150)
+
+[node name="GateLocked" type="Sprite2D" parent="." unique_id=748970120]
+z_index = -1
+position = Vector2(-5.155802e-06, 0.49999857)
+scale = Vector2(0.34113708, 0.34138975)
+texture = ExtResource("2_cm3mt")
+
+[node name="GateUnlocked" type="Sprite2D" parent="." unique_id=767784108]
+modulate = Color(0.54509807, 1, 0.52156866, 0.63529414)
+z_index = -1
+texture_filter = 2
+scale = Vector2(0.34113708, 0.34138975)
+texture = ExtResource("2_cm3mt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=609371423]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_gate")

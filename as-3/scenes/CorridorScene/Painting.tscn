@@ -10,6 +10,7 @@ collision_layer = 0
 monitorable = false
 script = ExtResource("1_painting")
 lines = PackedStringArray()
+metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1950982894]
 shape = SubResource("RectangleShape2D_area")
