@@ -290,3 +290,4 @@ shape = SubResource("RectangleShape2D_tefeu")
 [node name="Portal1" parent="." unique_id=1478664647 instance=ExtResource("6_n162c")]
 position = Vector2(1585, 550)
 scale = Vector2(1.5, 1.5)
+target_scene_path = "uid://bqyxnb3d2ar06"
