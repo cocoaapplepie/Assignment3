@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cxhymer6slsrt"]
 
-[ext_resource type="Script" uid="uid://cm34unsikjef6" path="res://scripts/light_detector.gd" id="1_i0lkl"]
-[ext_resource type="Script" uid="uid://bx7c3vwgd0lgl" path="res://scripts/polygon_2d.gd" id="1_uefvo"]
+[ext_resource type="Script" uid="uid://cm34unsikjef6" path="res://scripts/DormLevel/light_detector.gd" id="1_i0lkl"]
+[ext_resource type="Script" uid="uid://bx7c3vwgd0lgl" path="res://scripts/DormLevel/polygon_2d.gd" id="1_uefvo"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_i0lkl"]
 blend_mode = 1
@@ -23,7 +23,7 @@ collision_layer = 0
 polygon = PackedVector2Array(0, 0, 323.35782, -133.9392, 331.42554, -112.503815, 338.07404, -90.58666, 343.27484, -68.28162, 347.0057, -45.684166, 349.25064, -22.891094, 350, 0, 349.25064, 22.891094, 347.0057, 45.684166, 343.27484, 68.28162, 338.07404, 90.58666, 331.42554, 112.503815, 323.35782, 133.9392)
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1571123754]
-collision_mask = 5
+collision_mask = 7
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

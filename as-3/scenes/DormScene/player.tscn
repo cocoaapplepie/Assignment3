@@ -115,6 +115,7 @@ shape = SubResource("RectangleShape2D_yujjy")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1333721347]
 position = Vector2(0, -10)
+zoom = Vector2(1.5, 1.5)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1114864774]
 libraries/ = SubResource("AnimationLibrary_dqkch")

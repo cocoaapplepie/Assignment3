@@ -2,17 +2,20 @@
 
 [ext_resource type="Script" uid="uid://bq0oyqg15jnh7" path="res://scripts/DormLevel/monitor.gd" id="1_712wi"]
 [ext_resource type="PackedScene" uid="uid://cxhymer6slsrt" path="res://scenes/DormScene/light_detector.tscn" id="2_712wi"]
-[ext_resource type="Texture2D" uid="uid://c01icj642rj1n" path="res://assets/DormLevel/CrystalBall.png" id="2_jmjyn"]
+[ext_resource type="Texture2D" uid="uid://b0nxe13g38qdw" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Terrain/Tile (1).png" id="2_jmjyn"]
 
 [node name="Monitor" type="Node2D" unique_id=1175314538]
 script = ExtResource("1_712wi")
 min_angle = 75.0
 max_angle = 175.0
-metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1962541139]
-scale = Vector2(0.1, 0.1)
+texture_filter = 1
+position = Vector2(28, 74)
+scale = Vector2(2, 2)
 texture = ExtResource("2_jmjyn")
+region_enabled = true
+region_rect = Rect2(585.9723, 306.54642, 78.38086, 110.79367)
 
 [node name="LightDetector" parent="." unique_id=887422165 instance=ExtResource("2_712wi")]
 rotation = 2.268928
@@ -22,8 +25,14 @@ color = Color(0.98039216, 0.9372549, 0.7137255, 0.39215687)
 polygon = PackedVector2Array(0, 0, 446.1502, -58.736782, 447.32535, -48.990093, 448.28763, -39.220085, 449.03653, -29.431406, 449.57172, -19.628723, 449.8929, -9.816698, 450, 0, 449.8929, 9.816698, 449.57172, 19.628723, 449.03653, 29.431406, 448.28763, 39.220085, 447.32535, 48.990093, 446.1502, 58.736782)
 angle_degrees = 15.0
 radius = 450.0
+arc_segments = 12
+occluder_mask = null
+sync_collision_polygon = null
 
 [node name="CollisionPolygon2D" parent="LightDetector/Area2D" parent_id_path=PackedInt32Array(887422165, 520726924) index="0" unique_id=2066550925]
 polygon = PackedVector2Array(0, 0, 446.1502, -58.736782, 447.32535, -48.990093, 448.28763, -39.220085, 449.03653, -29.431406, 449.57172, -19.628723, 449.8929, -9.816698, 450, 0, 449.8929, 9.816698, 449.57172, 19.628723, 449.03653, 29.431406, 448.28763, 39.220085, 447.32535, 48.990093, 446.1502, 58.736782)
+
+[node name="RayCast2D" parent="LightDetector" index="2" unique_id=1571123754]
+texture_filter = 1
 
 [editable path="LightDetector"]
