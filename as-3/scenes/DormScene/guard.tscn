@@ -18,6 +18,9 @@ texture = ExtResource("2_xtveq")
 [node name="LightDetector" parent="." unique_id=887422165 instance=ExtResource("3_gn8tx")]
 position = Vector2(26, -3)
 
+[node name="LightSprite" parent="LightDetector" index="0" unique_id=1154930303]
+modulate = Color(0.98039216, 0.9372549, 0.54901963, 0.8)
+
 [node name="CollisionPolygon2D" parent="LightDetector/Area2D" parent_id_path=PackedInt32Array(887422165, 520726924) index="0" unique_id=2066550925]
 polygon = PackedVector2Array(0, 0, 508.13373, -210.47589, 520.8116, -176.79172, 531.2592, -142.35048, 539.4319, -107.299675, 545.2947, -71.7894, 548.8224, -35.971718, 550, 0, 548.8224, 35.971718, 545.2947, 71.7894, 539.4319, 107.299675, 531.2592, 142.35048, 520.8116, 176.79172, 508.13373, 210.47589)
 

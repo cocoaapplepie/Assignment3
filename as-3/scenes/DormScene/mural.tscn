@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bjelxrwebk26a" path="res://scripts/DormLevel/mural.gd" id="1_qkh4n"]
 [ext_resource type="Texture2D" uid="uid://cgthssd8bsns0" path="res://assets/DormLevel/Cute Royal Castle Platformer – 2D Pixel Art Asset Pack/Terrain/Tile (1).png" id="2_7pdti"]
+[ext_resource type="Texture2D" uid="uid://d0lhxvak1ua68" path="res://assets/DormLevel/kenney_light-masks-1.0/Default/cone_a_blur.png" id="3_7pdti"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_f3t16"]
+blend_mode = 1
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yujjy"]
 size = Vector2(136.5, 302)
@@ -9,7 +13,6 @@ size = Vector2(136.5, 302)
 [node name="Mural" type="Area2D" unique_id=2068459544]
 collision_layer = 8
 script = ExtResource("1_qkh4n")
-metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1604568423]
 texture_filter = 1
@@ -17,6 +20,14 @@ scale = Vector2(2, 2)
 texture = ExtResource("2_7pdti")
 region_enabled = true
 region_rect = Rect2(492.60962, 319.94928, 73.53381, 155.41187)
+
+[node name="GlowSprite" type="Sprite2D" parent="." unique_id=1653949450]
+modulate = Color(1, 1, 1, 0.50200003)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_f3t16")
+position = Vector2(-0.49999645, -13)
+scale = Vector2(0.9472656, 0.6445313)
+texture = ExtResource("3_7pdti")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1920043568]
 shape = SubResource("RectangleShape2D_yujjy")

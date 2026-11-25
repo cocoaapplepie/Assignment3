@@ -221,7 +221,6 @@ blend_mode = 1
 
 [node name="MuralLight" parent="." unique_id=2068459544 instance=ExtResource("7_e0ql0")]
 position = Vector2(126, -322)
-speaker_name = "LIGHT"
 
 [node name="MuralWind" parent="." unique_id=2104519396 instance=ExtResource("7_e0ql0")]
 position = Vector2(363, -322)
@@ -309,7 +308,7 @@ position = Vector2(804, -328)
 max_angle = 100.0
 
 [node name="Candle1" parent="." unique_id=1161291145 instance=ExtResource("13_24ple")]
-position = Vector2(245, -166)
+position = Vector2(1152, -166)
 
 [node name="MovingPlatform" type="AnimatableBody2D" parent="." unique_id=676839991]
 position = Vector2(-575, -339)

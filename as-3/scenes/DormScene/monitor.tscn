@@ -23,6 +23,9 @@ rotation = 2.268928
 scale = Vector2(0.7, 0.7)
 detection_mask = 7
 
+[node name="LightSprite" parent="LightDetector" index="0" unique_id=1154930303]
+modulate = Color(0.98039216, 0.9372549, 0.54901963, 0.8)
+
 [node name="CollisionPolygon2D" parent="LightDetector/Area2D" parent_id_path=PackedInt32Array(887422165, 520726924) index="0" unique_id=2066550925]
 scale = Vector2(0.6, 0.6)
 polygon = PackedVector2Array(0, 0, 540, -200, 540, 200)
