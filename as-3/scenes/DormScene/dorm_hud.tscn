@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bc332m1jqaule"]
+
+[ext_resource type="Script" uid="uid://ca38q605ewx5f" path="res://scripts/DormLevel/dorm_hud.gd" id="1_7j1bx"]
+
+[node name="Dorm_HUD" type="CanvasLayer" unique_id=891134352]
+script = ExtResource("1_7j1bx")
+
+[node name="PromptLabel" type="Label" parent="." unique_id=1018448563]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="DialogPanel" type="PanelContainer" parent="." unique_id=1873372925]
+offset_right = 74.0
+offset_bottom = 77.0
+
+[node name="MarginContainer" type="MarginContainer" parent="DialogPanel" unique_id=1753860487]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DialogPanel/MarginContainer" unique_id=1038784731]
+layout_mode = 2
+
+[node name="SpeakerLabel" type="Label" parent="DialogPanel/MarginContainer/VBoxContainer" unique_id=21209729]
+layout_mode = 2
+
+[node name="BodyLabel" type="Label" parent="DialogPanel/MarginContainer/VBoxContainer" unique_id=50645494]
+layout_mode = 2
+
+[node name="HintLabel" type="Label" parent="DialogPanel/MarginContainer/VBoxContainer" unique_id=1216257696]
+layout_mode = 2

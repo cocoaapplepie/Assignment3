@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cncd4h8bqh77e"]
+
+[ext_resource type="Script" uid="uid://c152vpkn60iso" path="res://scripts/DormLevel/candle_light_detector.gd" id="2_578ua"]
+[ext_resource type="Texture2D" uid="uid://b1wcdfthpqdw4" path="res://assets/DormLevel/Dark Castle Interior – 2D Pixel Art Platformer Asset Pack/Terrain/Terrain (24x24) (4).png" id="2_j2cpw"]
+[ext_resource type="Texture2D" uid="uid://b00hfksuo13ap" path="res://assets/DormLevel/shape_a.png" id="3_j2cpw"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_vjahr"]
+blend_mode = 1
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yujjy"]
+radius = 56.0
+height = 112.0
+
+[node name="Candle1" type="Node2D" unique_id=1161291145]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1563321125]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("2_j2cpw")
+region_enabled = true
+region_rect = Rect2(528.30695, 179.70209, 23.976624, 12.607437)
+
+[node name="Light" type="Node2D" parent="." unique_id=990592717]
+script = ExtResource("2_578ua")
+detection_mask = 7
+
+[node name="LightSprite" type="Sprite2D" parent="Light" unique_id=614794025]
+modulate = Color(0.9804042, 0.9371796, 0.71387357, 0.70000005)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_vjahr")
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_j2cpw")
+
+[node name="Area2D" type="Area2D" parent="Light" unique_id=1809649651]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Light/Area2D" unique_id=1036772782]
+shape = SubResource("CapsuleShape2D_yujjy")
+
+[node name="RayCast2D" type="RayCast2D" parent="Light" unique_id=197362150]
+texture_filter = 1
+collision_mask = 7
+
+[connection signal="body_entered" from="Light/Area2D" to="Light" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Light/Area2D" to="Light" method="_on_area_2d_body_exited"]

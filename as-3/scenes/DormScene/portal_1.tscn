@@ -16,5 +16,4 @@ region_enabled = true
 region_rect = Rect2(36.311546, 503.79092, 23.49582, 39.8851)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=308005485]
-position = Vector2(-0.5, 11)
 shape = SubResource("RectangleShape2D_vjahr")

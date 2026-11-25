@@ -1,26 +1,29 @@
 [gd_scene format=3 uid="uid://cxhymer6slsrt"]
 
 [ext_resource type="Script" uid="uid://cm34unsikjef6" path="res://scripts/DormLevel/light_detector.gd" id="1_i0lkl"]
-[ext_resource type="Script" uid="uid://bx7c3vwgd0lgl" path="res://scripts/DormLevel/polygon_2d.gd" id="1_uefvo"]
+[ext_resource type="Texture2D" uid="uid://dllpt1c1wg7qn" path="res://assets/DormLevel/kenney_light-masks-1.0/Default/cone_e_blur.png" id="2_6jfd4"]
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_i0lkl"]
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_a5kbj"]
 blend_mode = 1
 
 [node name="LightDetector" type="Node2D" unique_id=887422165]
 script = ExtResource("1_i0lkl")
-metadata/_edit_group_ = true
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1180013607]
-material = SubResource("CanvasItemMaterial_i0lkl")
-color = Color(0.98039216, 0.9372549, 0.7137255, 0.5882353)
-polygon = PackedVector2Array(0, 0, 323.35782, -133.9392, 331.42554, -112.503815, 338.07404, -90.58666, 343.27484, -68.28162, 347.0057, -45.684166, 349.25064, -22.891094, 350, 0, 349.25064, 22.891094, 347.0057, 45.684166, 343.27484, 68.28162, 338.07404, 90.58666, 331.42554, 112.503815, 323.35782, 133.9392)
-script = ExtResource("1_uefvo")
+[node name="LightSprite" type="Sprite2D" parent="." unique_id=1154930303]
+modulate = Color(0.9804042, 0.9371796, 0.71387357, 0.70000005)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_a5kbj")
+position = Vector2(179, -1)
+rotation = 1.5707964
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_6jfd4")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=520726924]
 collision_layer = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=2066550925]
-polygon = PackedVector2Array(0, 0, 323.35782, -133.9392, 331.42554, -112.503815, 338.07404, -90.58666, 343.27484, -68.28162, 347.0057, -45.684166, 349.25064, -22.891094, 350, 0, 349.25064, 22.891094, 347.0057, 45.684166, 343.27484, 68.28162, 338.07404, 90.58666, 331.42554, 112.503815, 323.35782, 133.9392)
+scale = Vector2(0.8, 0.8)
+polygon = PackedVector2Array(425, -158, 425, 158, 0, 0)
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1571123754]
 collision_mask = 7

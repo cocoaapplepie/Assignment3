@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cjpowxw8dmdt8"]
 
-[ext_resource type="Script" uid="uid://cdhlwr2h7u2g8" path="res://script_library/player.gd" id="1_te5hk"]
-[ext_resource type="Texture2D" uid="uid://bdh2coild2s5j" path="res://icon.svg" id="2_7plit"]
-[ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://asset_library/PixelifySans-Regular.ttf" id="3_e12q2"]
+[ext_resource type="Script" uid="uid://cdhlwr2h7u2g8" path="res://scripts/LibraryScript/player.gd" id="1_te5hk"]
+[ext_resource type="Texture2D" uid="uid://dosfgk1p2bq7f" path="res://icon.svg" id="2_7plit"]
+[ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://assets/LibraryLevel/PixelifySans-Regular.ttf" id="3_e12q2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l3ike"]
 size = Vector2(127, 128)
