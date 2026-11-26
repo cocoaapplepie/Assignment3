@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://dr4uw2n5s7biu"]
+
+[ext_resource type="Texture2D" uid="uid://cvmx1dbqul47k" path="res://assets/DormLevel/Cute Royal Castle Platformer – 2D Pixel Art Asset Pack/Backgroud/1 (7).png" id="1_7av8o"]
+[ext_resource type="Texture2D" uid="uid://5pkr54k2amg1" path="res://assets/DormLevel/Cute Royal Castle Platformer – 2D Pixel Art Asset Pack/Backgroud/1 (6).png" id="2_kwpp0"]
+[ext_resource type="Texture2D" uid="uid://7x3ry3hnvgdo" path="res://assets/DormLevel/Cute Royal Castle Platformer – 2D Pixel Art Asset Pack/Backgroud/1 (4).png" id="3_yx3cr"]
+[ext_resource type="Script" uid="uid://loxj5n8h444h" path="res://scripts/DormLevel/moon_light_detector.gd" id="4_kq1hg"]
+[ext_resource type="Texture2D" uid="uid://curec1vfyveml" path="res://assets/DormLevel/kenney_light-masks-1.0/Default/moon.png" id="4_u6ebj"]
+[ext_resource type="Texture2D" uid="uid://xjdj5ekkph4w" path="res://assets/DormLevel/kenney_light-masks-1.0/Default/shape_b.png" id="5_bs8jb"]
+[ext_resource type="Texture2D" uid="uid://ds18eu5mrgns7" path="res://assets/DormLevel/Dark Castle Platformer – 2D Pixel Art Asset Pack/Backgroud/1 (5).png" id="6_bs8jb"]
+[ext_resource type="Script" uid="uid://ba7er1ln5v4o3" path="res://scripts/DormLevel/cloud_layer.gd" id="6_ih02h"]
+[ext_resource type="Texture2D" uid="uid://b1wcdfthpqdw4" path="res://assets/DormLevel/Dark Castle Interior – 2D Pixel Art Platformer Asset Pack/Terrain/Terrain (24x24) (4).png" id="9_1o7ir"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_yujjy"]
+blend_mode = 1
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_dklao"]
+points = PackedVector2Array(180.5, -51.5, 272.5, -52, 254.5, -58.5, 245, -67.5, 236, -64, 225.5, -70, 215.5, -64, 207.5, -64, 196, -61)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_yujjy"]
+points = PackedVector2Array(-506, -82, -297, -81, -354, -112, -376, -106, -394, -124, -430, -104, -444, -115, -462, -97)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_bs8jb"]
+points = PackedVector2Array(-95, -136, -107, -138, -131, -130, -163, -113, 16, -112, -37, -142, -55, -137, -81, -149)
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_vjahr"]
+points = PackedVector2Array(25, -55, 228, -53, 200, -68, 185, -68, 177, -84, 149, -80, 132, -96, 97, -77, 80, -86)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yujjy"]
+radius = 55.0
+height = 324.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1o7ir"]
+radius = 18.0
+height = 254.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wulrh"]
+radius = 18.0
+height = 248.0
+
+[node name="Moonlight" type="Node2D" unique_id=1710370640]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=362480457]
+texture_filter = 1
+scale = Vector2(1.6875, 1.6875)
+texture = ExtResource("1_7av8o")
+region_rect = Rect2(0, 0, 576, 192)
+
+[node name="Mountain" type="Sprite2D" parent="." unique_id=17681153]
+texture_filter = 1
+scale = Vector2(1.6861978, 1.6861981)
+texture = ExtResource("2_kwpp0")
+region_rect = Rect2(0, 0, 576, 192)
+
+[node name="Forest" type="Sprite2D" parent="." unique_id=1708933420]
+texture_filter = 1
+scale = Vector2(1.6856772, 1.6856772)
+texture = ExtResource("3_yx3cr")
+region_rect = Rect2(0, 0, 576, 192)
+
+[node name="Moon" type="Node2D" parent="." unique_id=83955342 node_paths=PackedStringArray("cloud_layer", "window_open_area")]
+position = Vector2(-345, 80)
+script = ExtResource("4_kq1hg")
+min_alpha = 1.0
+pulse_speed = 3.0
+full_hide_threshold = 1.0
+cloud_layer = NodePath("../Clouds/CloudLayer")
+window_open_area = NodePath("../WindowOpenArea")
+detection_mask = 5
+metadata/_edit_group_ = true
+
+[node name="MoonSprite" type="Sprite2D" parent="Moon" unique_id=1258209719]
+position = Vector2(317.99997, -111)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("4_u6ebj")
+
+[node name="MoonLight" type="Sprite2D" parent="Moon" unique_id=2016892244]
+modulate = Color(0.9804042, 0.9371796, 0.5506951, 0.8)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_yujjy")
+position = Vector2(319, -109)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("5_bs8jb")
+
+[node name="RayCast2D" type="RayCast2D" parent="Moon" unique_id=186813904]
+position = Vector2(320, -109)
+target_position = Vector2(0, 150)
+
+[node name="Clouds" type="Node2D" parent="." unique_id=1092417932]
+position = Vector2(-30, 30)
+metadata/_edit_group_ = true
+
+[node name="CloudLayer" type="AnimatableBody2D" parent="Clouds" unique_id=307345158]
+scale = Vector2(0.95, 0.95)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("6_ih02h")
+move_speed = 50.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Clouds/CloudLayer" unique_id=1646555914]
+texture_filter = 1
+position = Vector2(0, 20)
+scale = Vector2(2, 2)
+texture = ExtResource("6_bs8jb")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Clouds/CloudLayer" unique_id=856249927]
+position = Vector2(0, 20)
+scale = Vector2(2, 2)
+shape = SubResource("ConvexPolygonShape2D_dklao")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Clouds/CloudLayer" unique_id=838994909]
+shape = SubResource("ConvexPolygonShape2D_yujjy")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Clouds/CloudLayer" unique_id=887667552]
+shape = SubResource("ConvexPolygonShape2D_bs8jb")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Clouds/CloudLayer" unique_id=2025410852]
+shape = SubResource("ConvexPolygonShape2D_vjahr")
+
+[node name="Wall" type="Sprite2D" parent="." unique_id=484292952]
+position = Vector2(284, 4)
+scale = Vector2(2.3108108, 2.3108108)
+texture = ExtResource("9_1o7ir")
+region_enabled = true
+region_rect = Rect2(59.350403, 118.682465, 245.26276, 148.33768)
+
+[node name="Wall2" type="Sprite2D" parent="." unique_id=59168684]
+position = Vector2(-187, 4)
+scale = Vector2(2.331, 2.331)
+texture = ExtResource("9_1o7ir")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(59.350403, 118.682465, 245.26276, 148.33768)
+
+[node name="WindowOpenArea" type="Area2D" parent="." unique_id=1650127827]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WindowOpenArea" unique_id=1713922583]
+position = Vector2(-29, 3)
+shape = SubResource("CapsuleShape2D_yujjy")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="WindowOpenArea" unique_id=1714087087]
+position = Vector2(-148, -11)
+shape = SubResource("CapsuleShape2D_1o7ir")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="WindowOpenArea" unique_id=271948331]
+position = Vector2(91, -2)
+shape = SubResource("CapsuleShape2D_wulrh")

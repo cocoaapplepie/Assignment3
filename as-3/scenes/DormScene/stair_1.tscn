@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://ctv4ull754p82"]
+
+[ext_resource type="Texture2D" uid="uid://b0nxe13g38qdw" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Terrain/Tile (1).png" id="1_4d6h3"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_vknd1"]
+points = PackedVector2Array(45, -40, 45, 56, -56, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yujjy"]
+size = Vector2(117, 96)
+
+[node name="Stair1" type="StaticBody2D" unique_id=1895219514]
+collision_layer = 2
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1904853186]
+texture_filter = 1
+position = Vector2(-21, 3)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_4d6h3")
+region_enabled = true
+region_rect = Rect2(524.28674, 154.49142, 87.740234, 69.879776)
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1409846083]
+position = Vector2(101, 8.25)
+scale = Vector2(1.2842104, 1.0257732)
+texture = ExtResource("1_4d6h3")
+region_enabled = true
+region_rect = Rect2(0, 159.32846, 95.03696, 97.208374)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1151476254]
+shape = SubResource("ConvexPolygonShape2D_vknd1")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=810676162]
+position = Vector2(103.5, 8)
+shape = SubResource("RectangleShape2D_yujjy")

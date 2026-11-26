@@ -7,7 +7,7 @@
 [node name="Monitor2" type="Node2D" unique_id=1175314538]
 script = ExtResource("1_jy3un")
 min_angle = 5.0
-max_angle = 95.0
+max_angle = 105.0
 rotate_speed = 20.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1962541139]
@@ -19,7 +19,7 @@ region_enabled = true
 region_rect = Rect2(458.47226, 307.04642, 78.38086, 110.79367)
 
 [node name="LightDetector" parent="." unique_id=887422165 instance=ExtResource("3_6w1wt")]
-rotation = 1.134464
+rotation = 1.8325957
 scale = Vector2(0.7, 0.7)
 detection_mask = 7
 

@@ -13,6 +13,7 @@ size = Vector2(136.5, 302)
 [node name="Mural" type="Area2D" unique_id=2068459544]
 collision_layer = 8
 script = ExtResource("1_qkh4n")
+metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1604568423]
 texture_filter = 1

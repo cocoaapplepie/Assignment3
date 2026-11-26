@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bsecxa0160off"]
+
+[ext_resource type="Texture2D" uid="uid://b0nxe13g38qdw" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Terrain/Tile (1).png" id="1_hpie5"]
+[ext_resource type="Script" uid="uid://bmx0tijf8qppc" path="res://scripts/DormLevel/chain.gd" id="1_yug22"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yujjy"]
+height = 152.0
+
+[node name="Chain" type="Area2D" unique_id=1440562198]
+collision_layer = 8
+script = ExtResource("1_yug22")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1540914971]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = ExtResource("1_hpie5")
+region_enabled = true
+region_rect = Rect2(963.80505, 222.63342, 24.19165, 78.7587)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=472795195]
+shape = SubResource("CapsuleShape2D_yujjy")
