@@ -73,47 +73,37 @@ top_color = Color(0.4748057, 0.45294863, 0.53052276, 1)
 
 [node name="BluePlaneCeiling" parent="BluePlanes" unique_id=1495855590 instance=ExtResource("4_blue_plane")]
 position = Vector2(620, 690)
-size = Vector2(200, 20)
 
 [node name="BluePlaneCeiling4" parent="BluePlanes" unique_id=1863783929 instance=ExtResource("4_blue_plane")]
 position = Vector2(1161, 292)
 rotation = -0.7853982
-size = Vector2(200, 20)
 
 [node name="BluePlaneCeiling5" parent="BluePlanes" unique_id=1376489186 instance=ExtResource("4_blue_plane")]
 position = Vector2(144, 469)
 rotation = -1.5707964
-size = Vector2(200, 20)
 
 [node name="BluePlaneCeiling2" parent="BluePlanes" unique_id=118253513 instance=ExtResource("4_blue_plane")]
 position = Vector2(617, 510)
-size = Vector2(200, 20)
 
 [node name="BluePlaneCeiling3" parent="BluePlanes" unique_id=904942533 instance=ExtResource("4_blue_plane")]
 position = Vector2(419, 360)
-size = Vector2(200, 20)
 
 [node name="BluePlaneWall" parent="BluePlanes" unique_id=2117386031 instance=ExtResource("4_blue_plane")]
 position = Vector2(1593, 689)
 rotation = -1.5707964
-size = Vector2(200, 20)
 
 [node name="BluePlaneDiagonal" parent="BluePlanes" unique_id=1711751523 instance=ExtResource("4_blue_plane")]
 position = Vector2(1336, 428.99997)
 rotation = 0.7853982
-size = Vector2(240, 18)
 
 [node name="BluePlaneReturnA" parent="BluePlanes" unique_id=674667787 instance=ExtResource("4_blue_plane")]
 position = Vector2(1636, 450)
-size = Vector2(120, 16)
 
 [node name="BluePlaneReturnA3" parent="BluePlanes" unique_id=375587004 instance=ExtResource("4_blue_plane")]
 position = Vector2(2163, 454)
-size = Vector2(120, 16)
 
 [node name="BluePlaneReturnB" parent="BluePlanes" unique_id=737496021 instance=ExtResource("4_blue_plane")]
 position = Vector2(2003, 687)
-size = Vector2(120, 16)
 
 [node name="DynamicPlatforms" type="Node2D" parent="." unique_id=1818887013]
 
