@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://scenes/CorridorScene/KillWall.tscn" id="12_kill_wall"]
 [ext_resource type="Script" uid="uid://bpn8f46wkfgmi" path="res://scripts/game_state.gd" id="13_m0xki"]
 [ext_resource type="Texture2D" uid="uid://d2u8ald6hhmb6" path="res://assets/CorridorLevel/stuff_13.png" id="14_opqd1"]
+[ext_resource type="Texture2D" uid="uid://d0h64fg14alty" path="res://assets/CorridorLevel/exit_gate.png" id="14_yjfa5"]
 [ext_resource type="Texture2D" uid="uid://gjl2vkba3hsw" path="res://assets/CorridorLevel/stuff_14.png" id="16_gips2"]
 [ext_resource type="PackedScene" uid="uid://btk3x3fn6ocdf" path="res://scenes/CorridorScene/EnemyPatrol.tscn" id="17_d520w"]
 
@@ -229,6 +230,11 @@ size = Vector2(100, 1100)
 [node name="RightBoundary" parent="KillWalls" unique_id=731481563 instance=ExtResource("12_kill_wall")]
 position = Vector2(2450, 450)
 size = Vector2(100, 1100)
+
+[node name="EntranceGate" type="Sprite2D" parent="." unique_id=340942907]
+position = Vector2(137.00006, 777.00006)
+scale = Vector2(0.34113687, 0.3413897)
+texture = ExtResource("14_yjfa5")
 
 [node name="SpawnFromDorm" type="Marker2D" parent="." unique_id=917532559]
 position = Vector2(140, 780)
