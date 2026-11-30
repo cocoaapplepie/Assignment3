@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bvudm3xqewciu"]
 
-[ext_resource type="Script" uid="uid://dtgx10uwewhbu" path="res://script_library/obstacle_1.gd" id="1_eq40i"]
-[ext_resource type="Texture2D" uid="uid://wgm64cqo1n4s" path="res://asset_library/bookpile.png" id="2_mi0lh"]
+[ext_resource type="Script" uid="uid://dtgx10uwewhbu" path="res://scripts/LibraryScript/obstacle_1.gd" id="1_eq40i"]
+[ext_resource type="Texture2D" uid="uid://wgm64cqo1n4s" path="res://assets/LibraryLevel/bookpile.png" id="2_mi0lh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wn3v7"]
 size = Vector2(113, 183)

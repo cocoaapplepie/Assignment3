@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bq80giy303ry4"]
 
-[ext_resource type="Script" uid="uid://dfytg0xc32anl" path="res://script_library/obstacle_3.gd" id="1_k3b6p"]
+[ext_resource type="Script" uid="uid://dd8ffq4knxgoy" path="res://script_library/obstacle_6.gd" id="1_k3b6p"]
 [ext_resource type="Texture2D" uid="uid://h33pex3e2ij2" path="res://asset_library/Full Asset 1.png" id="2_7yw6r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l3ike"]
@@ -21,3 +21,4 @@ region_rect = Rect2(157.91978, 313.05487, 129.47005, 168.46048)
 shape = SubResource("RectangleShape2D_l3ike")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

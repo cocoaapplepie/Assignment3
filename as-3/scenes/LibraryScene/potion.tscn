@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cgdn5jvlbx3lb"]
+
+[ext_resource type="Script" uid="uid://dh671rlg6ggxa" path="res://script_library/potion.gd" id="1_3b6wm"]
+[ext_resource type="Texture2D" uid="uid://bkqxyy7peb3kb" path="res://asset_library/potion.png" id="1_q013b"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l3ike"]
+radius = 19.026299
+
+[node name="Potion" type="Area2D" unique_id=431267061 groups=["potions"]]
+script = ExtResource("1_3b6wm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=741907226]
+texture_filter = 1
+position = Vector2(6.198883e-06, 4.7683716e-07)
+scale = Vector2(2.1333334, 2.1333334)
+texture = ExtResource("1_q013b")
+region_enabled = true
+region_rect = Rect2(31.94603, 97.405525, 32.457245, 30.481598)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1608638404]
+position = Vector2(-1, 5)
+shape = SubResource("CircleShape2D_l3ike")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

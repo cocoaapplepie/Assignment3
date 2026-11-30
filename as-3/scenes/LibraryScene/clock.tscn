@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://dxayfdyxw72c8"]
+
+[ext_resource type="Texture2D" uid="uid://b717jp8ha3ktq" path="res://asset_library/clock1.png" id="1_dqwtp"]
+[ext_resource type="Texture2D" uid="uid://dvg3ckdvmqq8c" path="res://asset_library/pointer.png" id="2_ep31l"]
+[ext_resource type="Script" uid="uid://ioxm4clx635q" path="res://script_library/pointer.gd" id="2_iyc60"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l3ike"]
+size = Vector2(35.000004, 342.00003)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o7pdq"]
+size = Vector2(105.000015, 36.000004)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wn3v7"]
+size = Vector2(341, 29)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h5tmg"]
+size = Vector2(35, 94.5)
+
+[node name="Clock" type="Node2D" unique_id=1321481274]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1321332009]
+texture_filter = 1
+position = Vector2(-1.0000362, -1.0000772)
+scale = Vector2(2.55, 2.55)
+texture = ExtResource("1_dqwtp")
+
+[node name="Pointer" type="Area2D" parent="." unique_id=1677026848]
+script = ExtResource("2_iyc60")
+
+[node name="Sprite2D" type="Sprite2D" parent="Pointer" unique_id=1969523865]
+texture_filter = 1
+position = Vector2(0.9999695, 1.0000305)
+scale = Vector2(3.4624999, 3.4624999)
+texture = ExtResource("2_ep31l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pointer" unique_id=1554354434]
+position = Vector2(3.4999995, -136)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_l3ike")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Pointer" unique_id=655987698]
+position = Vector2(5, -259)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_o7pdq")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Pointer" unique_id=502210155]
+position = Vector2(-116.5, -18.5)
+shape = SubResource("RectangleShape2D_wn3v7")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Pointer" unique_id=749306859]
+position = Vector2(-237.5, -19.25)
+shape = SubResource("RectangleShape2D_h5tmg")
+
+[connection signal="body_entered" from="Pointer" to="Pointer" method="_on_body_entered"]
