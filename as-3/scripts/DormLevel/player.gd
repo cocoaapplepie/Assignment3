@@ -16,12 +16,18 @@ var current_hp: int = 100
 var is_on_ladder: bool = false
 var fall_start_y: float = 0.0
 var is_falling: bool = false
+var respawn_position: Vector2 = Vector2.ZERO
+var _is_respawning: bool = false
 
 func _ready() -> void:
 	current_hp = max_hp
+	respawn_position = global_position # 初始出生点作为默认重生点
 	add_to_group("player") # 加入玩家组，方便灯光和守卫识别
 
 func _physics_process(delta: float) -> void:
+	if _is_respawning:
+		return
+
 	# 1. 梯子攀爬逻辑（魔法藤蔓/悬浮阶梯）
 	if is_on_ladder:
 		var y_dir = Input.get_axis("move_up", "move_down")
@@ -59,6 +65,19 @@ func _physics_process(delta: float) -> void:
 	_update_animations()
 	move_and_slide()
 
+## 传送方法：供椅子等传送点调用，并自动更新上一次传送点为重生点
+func teleport(dest_global_pos: Vector2) -> void:
+	global_position = dest_global_pos
+	respawn_position = dest_global_pos
+	velocity = Vector2.ZERO
+	is_falling = false
+	fall_start_y = dest_global_pos.y
+	is_on_ladder = false
+
+## 外部也可单独调用此方法设置新的重生点
+func set_respawn_point(pos: Vector2) -> void:
+	respawn_position = pos
+
 # 结算跨层跌落伤害
 func _check_fall_damage() -> void:
 	var fall_distance = global_position.y - fall_start_y
@@ -70,15 +89,28 @@ func _check_fall_damage() -> void:
 		take_damage(max_hp / 2)
 
 func take_damage(amount: int) -> void:
+	if _is_respawning:
+		return
 	current_hp -= amount
 	# 这里可以添加屏幕震动或角色闪烁红光的特效
 	if current_hp <= 0:
 		die()
 
 func die() -> void:
-	print("玩家被抓获或死亡，重新开始关卡")
-	# 延迟一小会儿重载当前场景，或者传送回入口存档点
-	get_tree().call_deferred("reload_current_scene")
+	if _is_respawning:
+		return
+	_is_respawning = true
+	print("玩家被抓获或死亡，在最近一次传送点重生：", respawn_position)
+	call_deferred("_respawn_at_last_checkpoint")
+
+func _respawn_at_last_checkpoint() -> void:
+	global_position = respawn_position
+	velocity = Vector2.ZERO
+	current_hp = max_hp
+	is_on_ladder = false
+	is_falling = false
+	fall_start_y = global_position.y
+	_is_respawning = false
 
 func _update_animations() -> void:
 	if velocity.x > 0:

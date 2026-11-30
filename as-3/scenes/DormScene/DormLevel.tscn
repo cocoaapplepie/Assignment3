@@ -564,7 +564,7 @@ jump_off_side_force = 100.0
 
 [node name="Player" parent="." unique_id=931642991 instance=ExtResource("1_ucj8v")]
 z_index = 1
-position = Vector2(81.00003, 550)
+position = Vector2(-1, -172)
 one_floor_height = 500.0
 two_floor_height = 1000.0
 
