@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://ds18eu5mrgns7" path="res://assets/DormLevel/Dark Castle Platformer – 2D Pixel Art Asset Pack/Backgroud/1 (5).png" id="6_bs8jb"]
 [ext_resource type="Script" uid="uid://ba7er1ln5v4o3" path="res://scripts/DormLevel/cloud_layer.gd" id="6_ih02h"]
 [ext_resource type="Texture2D" uid="uid://b1wcdfthpqdw4" path="res://assets/DormLevel/Dark Castle Interior – 2D Pixel Art Platformer Asset Pack/Terrain/Terrain (24x24) (4).png" id="9_1o7ir"]
+[ext_resource type="Texture2D" uid="uid://cvwce2qb7i7h" path="res://assets/DormLevel/Dark Castle Interior – 2D Pixel Art Platformer Asset Pack/Test Map 2-1.png" id="9_wulrh"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_yujjy"]
 blend_mode = 1
@@ -40,24 +41,28 @@ height = 248.0
 [node name="Moonlight" type="Node2D" unique_id=1710370640]
 
 [node name="Background" type="Sprite2D" parent="." unique_id=362480457]
+z_index = -2
 texture_filter = 1
 scale = Vector2(1.6875, 1.6875)
 texture = ExtResource("1_7av8o")
 region_rect = Rect2(0, 0, 576, 192)
 
 [node name="Mountain" type="Sprite2D" parent="." unique_id=17681153]
+z_index = -2
 texture_filter = 1
 scale = Vector2(1.6861978, 1.6861981)
 texture = ExtResource("2_kwpp0")
 region_rect = Rect2(0, 0, 576, 192)
 
 [node name="Forest" type="Sprite2D" parent="." unique_id=1708933420]
+z_index = -2
 texture_filter = 1
 scale = Vector2(1.6856772, 1.6856772)
 texture = ExtResource("3_yx3cr")
 region_rect = Rect2(0, 0, 576, 192)
 
 [node name="Moon" type="Node2D" parent="." unique_id=83955342 node_paths=PackedStringArray("cloud_layer", "window_open_area")]
+z_index = -2
 position = Vector2(-345, 80)
 script = ExtResource("4_kq1hg")
 min_alpha = 1.0
@@ -86,6 +91,7 @@ position = Vector2(320, -109)
 target_position = Vector2(0, 150)
 
 [node name="Clouds" type="Node2D" parent="." unique_id=1092417932]
+z_index = -2
 position = Vector2(-30, 30)
 metadata/_edit_group_ = true
 
@@ -115,6 +121,62 @@ shape = SubResource("ConvexPolygonShape2D_bs8jb")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Clouds/CloudLayer" unique_id=2025410852]
 shape = SubResource("ConvexPolygonShape2D_vjahr")
+
+[node name="Wall6" type="Sprite2D" parent="." unique_id=1090455718]
+z_index = -1
+position = Vector2(548.474, -109.5)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("9_wulrh")
+region_enabled = true
+region_rect = Rect2(813.9203, 153.5, 108.64075, 121.096405)
+
+[node name="Wall4" type="Sprite2D" parent="." unique_id=1080003543]
+z_index = -1
+position = Vector2(-522.5, -90)
+scale = Vector2(1.8981477, 1.2772895)
+texture = ExtResource("9_wulrh")
+region_enabled = true
+region_rect = Rect2(813.9203, 153.5, 108.64075, 121.096405)
+
+[node name="Wall5" type="Sprite2D" parent="." unique_id=866113430]
+z_index = -1
+position = Vector2(-720, -90)
+scale = Vector2(1.898, 1.277)
+texture = ExtResource("9_wulrh")
+region_enabled = true
+region_rect = Rect2(813.9203, 153.5, 108.64075, 121.096405)
+
+[node name="Wall8" type="Sprite2D" parent="." unique_id=1427836139]
+z_index = -1
+position = Vector2(-916, -90)
+scale = Vector2(1.898, 1.277)
+texture = ExtResource("9_wulrh")
+region_enabled = true
+region_rect = Rect2(813.9203, 153.5, 108.64075, 121.096405)
+
+[node name="Wall3" type="Sprite2D" parent="." unique_id=1142357051]
+z_index = -1
+position = Vector2(-527, 75.86695)
+scale = Vector2(1.8117719, 1.4898026)
+texture = ExtResource("9_wulrh")
+region_enabled = true
+region_rect = Rect2(813.9203, 153.5, 108.64075, 121.096405)
+
+[node name="Wall7" type="Sprite2D" parent="." unique_id=568723336]
+z_index = -1
+position = Vector2(-724, 75.867)
+scale = Vector2(1.812, 1.49)
+texture = ExtResource("9_wulrh")
+region_enabled = true
+region_rect = Rect2(813.9203, 153.5, 108.64075, 121.096405)
+
+[node name="Wall9" type="Sprite2D" parent="." unique_id=1219296998]
+z_index = -1
+position = Vector2(-920, 75.867)
+scale = Vector2(1.812, 1.49)
+texture = ExtResource("9_wulrh")
+region_enabled = true
+region_rect = Rect2(813.9203, 153.5, 108.64075, 121.096405)
 
 [node name="Wall" type="Sprite2D" parent="." unique_id=484292952]
 position = Vector2(284, 4)

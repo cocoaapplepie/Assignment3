@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bejd6bcjqcss3"]
+
+[ext_resource type="Script" uid="uid://cq5xlt3js3bgp" path="res://scripts/DormLevel/moving_platform.gd" id="1_g3x07"]
+[ext_resource type="Texture2D" uid="uid://b0nxe13g38qdw" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Terrain/Tile (1).png" id="1_t1ahi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yujjy"]
+size = Vector2(94, 19)
+
+[node name="MovingPlatform" type="AnimatableBody2D" unique_id=819268801]
+script = ExtResource("1_g3x07")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=232064541]
+texture_filter = 1
+texture = ExtResource("1_t1ahi")
+region_enabled = true
+region_rect = Rect2(415.06134, 0, 98.80206, 20.700981)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1039616822]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_yujjy")

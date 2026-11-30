@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cob25y0qrdxnu"]
+
+[ext_resource type="Texture2D" uid="uid://b1wcdfthpqdw4" path="res://assets/DormLevel/Dark Castle Interior – 2D Pixel Art Platformer Asset Pack/Terrain/Terrain (24x24) (4).png" id="1_qdocm"]
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_yujjy"]
+points = PackedVector2Array(1, -69, -55, -47, -40, 28, 0, 73, 43, 28, 57, -46)
+
+[node name="Armor" type="StaticBody2D" unique_id=1620266442]
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1650635496]
+scale = Vector2(3, 3)
+texture = ExtResource("1_qdocm")
+region_enabled = true
+region_rect = Rect2(769.0035, 264.21222, 44.80072, 47.78778)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1199176925]
+shape = SubResource("ConvexPolygonShape2D_yujjy")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1922116517]
+position = Vector2(123, 44)
+scale = Vector2(3, 3)
+texture = ExtResource("1_qdocm")
+region_enabled = true
+region_rect = Rect2(793.4722, 239.5728, 20.699707, 24.432175)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="." unique_id=1158232259]
+position = Vector2(122, 46)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("ConvexPolygonShape2D_yujjy")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1599512498]
+position = Vector2(-122, 44)
+scale = Vector2(3, 3)
+texture = ExtResource("1_qdocm")
+region_enabled = true
+region_rect = Rect2(793.4722, 239.5728, 20.699707, 24.432175)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1523628254]
+position = Vector2(-122, 46)
+scale = Vector2(0.5, 0.5)
+shape = SubResource("ConvexPolygonShape2D_yujjy")

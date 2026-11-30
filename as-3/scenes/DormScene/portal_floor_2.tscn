@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bmv2pfkfdmme7"]
+
+[ext_resource type="Texture2D" uid="uid://b0nxe13g38qdw" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Terrain/Tile (1).png" id="1_h6pvb"]
+[ext_resource type="Script" uid="uid://dfwndrnqxbr4m" path="res://scripts/DormLevel/portal_floor_2.gd" id="1_s5w12"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_22ivm"]
+size = Vector2(63.5, 39)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yujjy"]
+size = Vector2(48, 86)
+
+[node name="PortalFloor2" type="StaticBody2D" unique_id=243101231]
+collision_layer = 2
+script = ExtResource("1_s5w12")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1620137372]
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("1_h6pvb")
+region_enabled = true
+region_rect = Rect2(1066.5552, 202.0011, 83.98401, 117.522125)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=766347405]
+position = Vector2(-10.75, 55)
+shape = SubResource("RectangleShape2D_22ivm")
+
+[node name="TeleportArea" type="Area2D" parent="." unique_id=393223075]
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TeleportArea" unique_id=1237041386]
+position = Vector2(-4, -8)
+shape = SubResource("RectangleShape2D_yujjy")

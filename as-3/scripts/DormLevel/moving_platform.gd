@@ -1,7 +1,7 @@
 extends AnimatableBody2D
 
 @export_group("移动参数")
-@export var move_offset: Vector2 = Vector2(200.0, 0.0) # 移动偏移量（正数向右，负数向左）
+@export var move_offset: Vector2 = Vector2(150.0, 0.0) # 移动偏移量（正数向右，负数向左）
 @export var move_speed: float = 100.0                  # 移动速度（像素/秒）
 @export var wait_time: float = 2.0                     # 到达两端后的停顿时间（秒）
 

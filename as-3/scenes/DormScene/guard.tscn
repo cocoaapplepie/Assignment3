@@ -1,27 +1,170 @@
 [gd_scene format=3 uid="uid://cw0hw338bgej1"]
 
-[ext_resource type="Script" uid="uid://bfc0ndkswqdsu" path="res://scripts/DormLevel/guard.gd" id="1_k0dx2"]
-[ext_resource type="Texture2D" uid="uid://mni7hiuxmlt0" path="res://assets/DormLevel/guard.png" id="2_xtveq"]
-[ext_resource type="PackedScene" uid="uid://cxhymer6slsrt" path="res://scenes/DormScene/light_detector.tscn" id="3_gn8tx"]
+[ext_resource type="Texture2D" uid="uid://b0nxe13g38qdw" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Terrain/Tile (1).png" id="2_xtveq"]
+[ext_resource type="Texture2D" uid="uid://bhhrthc678suj" path="res://assets/DormLevel/kenney_light-masks-1.0/Default/cone_a_noise.png" id="4_ipv4g"]
+
+[sub_resource type="GDScript" id="GDScript_gaa2a"]
+script/source = "extends Node2D
+
+@export_group(\"Guard Breath Light\")
+## 呼吸光最低透明度（建议 > 0，保证始终可见、无不可见时间）
+@export_range(0.05, 1.0, 0.01) var min_alpha: float = 0.45
+## 呼吸光最高透明度
+@export_range(0.05, 1.0, 0.01) var max_alpha: float = 0.95
+## 呼吸频率/速度
+@export var pulse_speed: float = 2.0
+
+@export_group(\"RayCast2D Vertical Beam (Bottom Fixed)\")
+## 呼吸时最短纵向高度（像素）
+@export var min_beam_height: float = 120.0
+## 呼吸时最长纵向高度（像素）
+@export var max_beam_height: float = 260.0
+## 是否让光束高度在 RayCast2D 向上撞到墙壁/天花板时截断
+@export var clip_by_raycast: bool = true
+
+@onready var raycast: RayCast2D = $RayCast2D
+@onready var beam_sprite: Sprite2D = get_node_or_null(\"BeamSprite\") as Sprite2D
+@onready var beam_area: Area2D = get_node_or_null(\"BeamArea\") as Area2D
+
+var _pulse_time: float = 0.0
+var _fixed_origin: Vector2 = Vector2.ZERO
+var _base_beam_sprite_scale_x: float = 1.0
+var _tex_height: float = 64.0
+var _base_area_width: float = 32.0
+var _triggered_death: bool = false
+
+func _ready() -> void:
+	# 1. 以你在编辑器里摆好的 RayCast2D 位置作为绝对固定的底部起点
+	_fixed_origin = raycast.position
+	raycast.enabled = true
+
+	# 2. 把 BeamSprite 的锚点设在贴图底边中心，并钉在 _fixed_origin，之后永不改 position
+	if is_instance_valid(beam_sprite):
+		beam_sprite.visible = true
+		_base_beam_sprite_scale_x = beam_sprite.scale.x
+		beam_sprite.position = _fixed_origin
+		if beam_sprite.texture != null:
+			var tex_size := beam_sprite.texture.get_size()
+			_tex_height = maxf(tex_size.y, 1.0)
+			beam_sprite.centered = false
+			beam_sprite.offset = Vector2(-tex_size.x * 0.5, -tex_size.y)
+
+	# 3. 把 BeamArea 也钉在 _fixed_origin，碰撞框底边在 y = 0，只向上拉高
+	if is_instance_valid(beam_area):
+		beam_area.monitoring = true
+		beam_area.position = _fixed_origin
+		var shape_node := beam_area.get_node_or_null(\"CollisionShape2D\") as CollisionShape2D
+		if is_instance_valid(shape_node) and shape_node.shape is RectangleShape2D:
+			var rect := shape_node.shape as RectangleShape2D
+			_base_area_width = rect.size.x
+			shape_node.position = Vector2(0.0, -rect.size.y * 0.5)
+
+		if not beam_area.body_entered.is_connected(_on_beam_body_entered):
+			beam_area.body_entered.connect(_on_beam_body_entered)
+
+	_update_beam(0.0)
+
+func _physics_process(delta: float) -> void:
+	_update_beam(delta)
+	_check_overlapping_players()
+
+func _update_beam(delta: float) -> void:
+	_pulse_time += delta * pulse_speed
+	var wave: float = (sin(_pulse_time) + 1.0) * 0.5
+
+	# 计算当前呼吸高度
+	var low_h: float = minf(min_beam_height, max_beam_height)
+	var high_h: float = maxf(min_beam_height, max_beam_height)
+	var current_height: float = lerpf(low_h, high_h, wave)
+
+	# RayCast2D 底部固定在 _fixed_origin，只改向上的 target_position
+	raycast.position = _fixed_origin
+	raycast.target_position = Vector2(0.0, -current_height)
+	raycast.force_raycast_update()
+
+	if clip_by_raycast and raycast.is_colliding():
+		var hit_local: Vector2 = raycast.to_local(raycast.get_collision_point())
+		current_height = clampf(-hit_local.y, 0.0, current_height)
+
+	# BeamSprite 底部锁死在 _fixed_origin，只改变纵向拉伸与透明度
+	if is_instance_valid(beam_sprite):
+		beam_sprite.position = _fixed_origin
+		beam_sprite.scale = Vector2(_base_beam_sprite_scale_x, current_height / _tex_height)
+
+		var low_a: float = maxf(minf(min_alpha, max_alpha), 0.05)
+		var high_a: float = maxf(min_alpha, max_alpha)
+		var c: Color = beam_sprite.modulate
+		c.a = lerpf(low_a, high_a, wave)
+		beam_sprite.modulate = c
+
+	# BeamArea 底部同样锁死在 _fixed_origin，矩形只向上延伸
+	if is_instance_valid(beam_area):
+		beam_area.position = _fixed_origin
+		var shape_node := beam_area.get_node_or_null(\"CollisionShape2D\") as CollisionShape2D
+		if is_instance_valid(shape_node) and shape_node.shape is RectangleShape2D:
+			var rect := shape_node.shape as RectangleShape2D
+			rect.size = Vector2(_base_area_width, current_height)
+			shape_node.position = Vector2(0.0, -current_height * 0.5)
+
+func _check_overlapping_players() -> void:
+	if _triggered_death or not is_instance_valid(beam_area):
+		return
+	for body in beam_area.get_overlapping_bodies():
+		if _is_player(body):
+			_kill_player(body)
+			return
+
+func _on_beam_body_entered(body: Node) -> void:
+	if _triggered_death:
+		return
+	if _is_player(body):
+		_kill_player(body)
+
+func _is_player(body: Node) -> bool:
+	if body == null or not is_instance_valid(body):
+		return false
+	return body.is_in_group(\"player\") or body.name.to_lower().contains(\"player\")
+
+func _kill_player(player: Node) -> void:
+	_triggered_death = true
+	print(\"玩家碰到 Guard 光束，触发死亡！\")
+	if player.has_method(\"die\"):
+		player.die()
+"
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_xtveq"]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yujjy"]
+size = Vector2(64, 249)
 
 [node name="Guard" type="Node2D" unique_id=516193150]
-script = ExtResource("1_k0dx2")
-patrol_distance = 450.0
-swing_speed = 1.0
-turn_rotate_speed = 15.0
-metadata/_edit_group_ = true
+script = SubResource("GDScript_gaa2a")
+min_alpha = 0.6000000000000001
+max_alpha = 1.0
+min_beam_height = 220.0
+max_beam_height = 300.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=535795154]
-scale = Vector2(0.2, 0.2)
+scale = Vector2(2, 2)
 texture = ExtResource("2_xtveq")
+region_enabled = true
+region_rect = Rect2(262.80362, 319.87146, 45.6922, 95.99545)
 
-[node name="LightDetector" parent="." unique_id=887422165 instance=ExtResource("3_gn8tx")]
-position = Vector2(26, -3)
+[node name="BeamSprite" type="Sprite2D" parent="." unique_id=175824691]
+modulate = Color(1, 0.95748645, 0.6659348, 0.90000004)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_xtveq")
+position = Vector2(4, -32)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_ipv4g")
 
-[node name="LightSprite" parent="LightDetector" index="0" unique_id=1154930303]
-modulate = Color(0.98039216, 0.9372549, 0.54901963, 0.8)
+[node name="BeamArea" type="Area2D" parent="." unique_id=1246754965]
 
-[node name="CollisionPolygon2D" parent="LightDetector/Area2D" parent_id_path=PackedInt32Array(887422165, 520726924) index="0" unique_id=2066550925]
-polygon = PackedVector2Array(0, 0, 508.13373, -210.47589, 520.8116, -176.79172, 531.2592, -142.35048, 539.4319, -107.299675, 545.2947, -71.7894, 548.8224, -35.971718, 550, 0, 548.8224, 35.971718, 545.2947, 71.7894, 539.4319, 107.299675, 531.2592, 142.35048, 520.8116, 176.79172, 508.13373, 210.47589)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BeamArea" unique_id=1390508915]
+position = Vector2(4, -29)
+shape = SubResource("RectangleShape2D_yujjy")
 
-[editable path="LightDetector"]
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=98476598]
+position = Vector2(0, 96)
+target_position = Vector2(0, -249)

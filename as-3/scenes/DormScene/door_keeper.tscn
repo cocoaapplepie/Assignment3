@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dv51ke4m2hobs"]
+
+[ext_resource type="Texture2D" uid="uid://va033rqws162" path="res://assets/DormLevel/Gothic Library – 2D Pixel Art Asset Pack/Terrain/Tile (1).png" id="1_muot7"]
+
+[node name="DoorKeeper" type="Node2D" unique_id=1838086447]
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1169623040]
+texture_filter = 1
+texture = ExtResource("1_muot7")
+region_enabled = true
+region_rect = Rect2(452.83563, 338.19107, 54.171753, 78.67392)

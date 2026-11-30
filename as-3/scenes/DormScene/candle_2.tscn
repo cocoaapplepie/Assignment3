@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ce6whmie4mnhs"]
+
+[ext_resource type="Texture2D" uid="uid://b1wcdfthpqdw4" path="res://assets/DormLevel/Dark Castle Interior – 2D Pixel Art Platformer Asset Pack/Terrain/Terrain (24x24) (4).png" id="1_msn60"]
+[ext_resource type="PackedScene" uid="uid://b610o7urfu5tr" path="res://scenes/DormScene/light.tscn" id="2_1m5ej"]
+
+[node name="Candle2" type="Node2D" unique_id=1770487363]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1334138089]
+texture_filter = 1
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_msn60")
+region_enabled = true
+region_rect = Rect2(601.06445, 152.64381, 24.479248, 15.621628)
+
+[node name="Light" parent="." unique_id=1053804369 instance=ExtResource("2_1m5ej")]
+position = Vector2(0, -6)
+scale = Vector2(0.5, 0.5)

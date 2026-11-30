@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://cc34idvajkmmi"]
+
+[ext_resource type="Texture2D" uid="uid://dcuhqidewtqgs" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (10)1.png" id="1_1mpro"]
+[ext_resource type="Script" uid="uid://bbt5lq148xcap" path="res://scripts/DormLevel/ghost_fire.gd" id="1_wxg7v"]
+[ext_resource type="Texture2D" uid="uid://bvmxwhcemsfmq" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (10)2.png" id="2_2w5dl"]
+[ext_resource type="Texture2D" uid="uid://c1lne0n7ofj3o" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (10)3.png" id="3_wxg7v"]
+[ext_resource type="Texture2D" uid="uid://c2bd517ghwjti" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (10)4.png" id="4_bslif"]
+[ext_resource type="Texture2D" uid="uid://doej67ujf2k64" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (10)5.png" id="5_uf4sk"]
+[ext_resource type="Texture2D" uid="uid://cfvlqy04il2gj" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (10)6.png" id="6_nn2b0"]
+[ext_resource type="Texture2D" uid="uid://83fw1u30jqa5" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (10)7.png" id="7_k4ioa"]
+[ext_resource type="Texture2D" uid="uid://dn8y4b0ksrpxn" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (10)8.png" id="8_cx0vx"]
+[ext_resource type="Texture2D" uid="uid://bywwqn8je6s4a" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (10)9.png" id="9_ohnqb"]
+[ext_resource type="Texture2D" uid="uid://6s4sbqv7o3qs" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (10)10.png" id="10_cdde0"]
+[ext_resource type="Texture2D" uid="uid://b5io5bj6opab4" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (10)11.png" id="11_5gc4t"]
+[ext_resource type="Texture2D" uid="uid://cvmo1rqh8ncxq" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (10)12.png" id="12_257wv"]
+[ext_resource type="Texture2D" uid="uid://u7tc6ubm5n5" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (10)13.png" id="13_8db7c"]
+[ext_resource type="Texture2D" uid="uid://bb8hnw5p6qb6h" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (10)14.png" id="14_8h2kr"]
+[ext_resource type="Texture2D" uid="uid://d1dqksfns6tx5" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (10)15.png" id="15_i4eeq"]
+[ext_resource type="Texture2D" uid="uid://c54e5int8x0v1" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (10)16.png" id="16_1jd8s"]
+[ext_resource type="Texture2D" uid="uid://4yxshdphnrbk" path="res://assets/DormLevel/kenney_light-masks-1.0/Default/shape_c.png" id="17_2w5dl"]
+[ext_resource type="PackedScene" uid="uid://b610o7urfu5tr" path="res://scenes/DormScene/light.tscn" id="18_wxg7v"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yujjy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_1mpro")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_2w5dl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wxg7v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_bslif")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_uf4sk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_nn2b0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_k4ioa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_cx0vx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ohnqb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_cdde0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_5gc4t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_257wv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_8db7c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_8h2kr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_i4eeq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_1jd8s")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bslif"]
+radius = 50.039986
+
+[node name="GhostFire" type="Node2D" unique_id=1302246740]
+texture_filter = 1
+script = ExtResource("1_wxg7v")
+
+[node name="FireAnim" type="AnimatedSprite2D" parent="." unique_id=1455277811]
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_yujjy")
+frame = 8
+frame_progress = 0.59814507
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1216844186]
+
+[node name="Light" parent="." unique_id=1053804369 instance=ExtResource("18_wxg7v")]
+position = Vector2(0, 9)
+
+[node name="LightSprite" parent="Light" index="0" unique_id=95340440]
+modulate = Color(0.7586608, 1.3227625, 1.7189995, 1)
+texture = ExtResource("17_2w5dl")
+
+[node name="CollisionShape2D" parent="Light/Area2D" parent_id_path=PackedInt32Array(1053804369, 146885249) index="0" unique_id=903483298]
+visible = false
+shape = SubResource("CircleShape2D_bslif")
+
+[editable path="Light"]
