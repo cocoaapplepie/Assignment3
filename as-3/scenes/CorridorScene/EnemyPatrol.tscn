@@ -1,6 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://btk3x3fn6ocdf"]
 
 [ext_resource type="Script" uid="uid://df2vnc4cm0irq" path="res://scripts/enemy_patrol.gd" id="1_enemy"]
+[ext_resource type="Texture2D" uid="uid://bcshtt88ikkqm" path="res://assets/CorridorLevel/ghost.png" id="2_1bnln"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 12.0
@@ -8,26 +9,27 @@ radius = 12.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_hit"]
 radius = 15.0
 
-[node name="EnemyPatrol" type="CharacterBody2D"]
-collision_layer = 1
-collision_mask = 1
+[node name="EnemyPatrol" type="CharacterBody2D" unique_id=673868711]
 script = ExtResource("1_enemy")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=131821470]
 shape = SubResource("CircleShape2D_body")
 
-[node name="EdgeRay" type="RayCast2D" parent="."]
+[node name="EdgeRay" type="RayCast2D" parent="." unique_id=173955757]
 target_position = Vector2(0, 26)
-collision_mask = 1
 
-[node name="WallRay" type="RayCast2D" parent="."]
+[node name="WallRay" type="RayCast2D" parent="." unique_id=1352023291]
 target_position = Vector2(20, 0)
-collision_mask = 1
 
-[node name="HitBox" type="Area2D" parent="."]
+[node name="HitBox" type="Area2D" parent="." unique_id=187306087]
 collision_layer = 0
-collision_mask = 1
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1160963444]
 shape = SubResource("CircleShape2D_hit")
+
+[node name="PatrolGhost" type="Sprite2D" parent="." unique_id=2058489924]
+scale = Vector2(2.1538463, 2.0000002)
+texture = ExtResource("2_1bnln")
+region_enabled = true
+region_rect = Rect2(73.16215, 135.8668, 13.840645, 15.307526)

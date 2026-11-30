@@ -1,11 +1,5 @@
 extends Node2D
-## 关卡装配脚本（只负责"把组件串起来"）：
-##   - 把玩家放到 SpawnPoint
-##   - 相机平滑跟随玩家（相机不随重力旋转，保持世界坐标视角）
-##   - 死亡 → 回出生点 + 重置全部钥匙进度
-##   - 通关提示
-## 所有可摆放对象（平面/平台/钥匙/危险物/画框/门禁）都是独立场景实例，
-## 位置与旋转完全由编辑器场景树决定，这里不写任何硬编码坐标。
+
 @onready var game_state: Node = get_tree().get_first_node_in_group("game_state")
 @export var respawn_delay := 0.30
 
@@ -77,12 +71,7 @@ func _do_respawn() -> void:
 		_player.teleport(_spawn.global_position)
 	else:
 		_player.global_position = _spawn.global_position
-	# 死亡重置全部钥匙收集进度（强制完整通关）
-	for key_node in _keys:
-		if is_instance_valid(key_node) and key_node.has_method("reset_key"):
-			key_node.reset_key()
-	if is_instance_valid(game_state):
-		game_state.reset_progress()
+	# 死亡不再重置钥匙进度：已收集的钥匙保持已收集
 	if _camera != null:
 		_camera.global_position = _player.global_position
 

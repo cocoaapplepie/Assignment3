@@ -94,11 +94,5 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 		game_state.kill_player()
 
 func _draw() -> void:
-	var body_col := Color(0.62, 0.28, 0.72)
-	draw_circle(Vector2.ZERO, 12.0, body_col)
-	draw_circle(Vector2.ZERO, 12.0, body_col.darkened(0.35))
-	draw_circle(Vector2.ZERO, 10.0, body_col)
-	# 朝向指示（本地 +X 为正方向，整体旋转跟随重力）
-	draw_circle(Vector2(5, -2), 2.6, Color(1.0, 0.95, 0.55))
-	draw_circle(Vector2(5, 4), 2.6, Color(1.0, 0.95, 0.55))
-	draw_line(Vector2(11, 0), Vector2(17, 0), Color(1.0, 0.80, 0.35), 2.0)
+	pass
+	

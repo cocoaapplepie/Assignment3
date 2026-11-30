@@ -59,10 +59,4 @@ func reset_key() -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	# 钥匙：圆环握把 + 杆 + 齿
-	draw_circle(Vector2(0, -10), 8.0, Color(gold, 0.25))
-	draw_arc(Vector2(0, -10), 6.5, 0.0, TAU, 20, gold, 3.0)
-	draw_line(Vector2(0, -4), Vector2(0, 14), gold, 3.0)
-	draw_line(Vector2(0, 9), Vector2(6, 9), gold, 3.0)
-	draw_line(Vector2(0, 3), Vector2(5, 3), gold, 3.0)
-	draw_circle(Vector2(0, -10), 2.2, gold.lightened(0.35))
+	pass

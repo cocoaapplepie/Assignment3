@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cggwfbt1setr7" path="res://assets/CorridorLevel/BG_corridor.png" id="3_xyj84"]
 [ext_resource type="PackedScene" uid="uid://druh8lp222am" path="res://scenes/CorridorScene/BluePlane.tscn" id="4_blue_plane"]
 [ext_resource type="PackedScene" uid="uid://brt2404jvuwrf" path="res://scenes/CorridorScene/WhiteXPlatform.tscn" id="5_platform"]
-[ext_resource type="PackedScene" path="res://scenes/CorridorScene/Key.tscn" id="6_key"]
+[ext_resource type="PackedScene" uid="uid://cb5hq3n8hp2um" path="res://scenes/CorridorScene/Key.tscn" id="6_key"]
 [ext_resource type="PackedScene" uid="uid://dmd8xkl7jpxnt" path="res://scenes/CorridorScene/Hazard.tscn" id="7_hazard"]
 [ext_resource type="PackedScene" uid="uid://ld7djhstdemv" path="res://scenes/CorridorScene/Painting.tscn" id="8_painting"]
 [ext_resource type="PackedScene" uid="uid://cp3csm510tve4" path="res://scenes/CorridorScene/ExitGate.tscn" id="9_gate"]
@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://bpn8f46wkfgmi" path="res://scripts/game_state.gd" id="13_m0xki"]
 [ext_resource type="Texture2D" uid="uid://d2u8ald6hhmb6" path="res://assets/CorridorLevel/stuff_13.png" id="14_opqd1"]
 [ext_resource type="Texture2D" uid="uid://gjl2vkba3hsw" path="res://assets/CorridorLevel/stuff_14.png" id="16_gips2"]
+[ext_resource type="PackedScene" uid="uid://btk3x3fn6ocdf" path="res://scenes/CorridorScene/EnemyPatrol.tscn" id="17_d520w"]
 
 [node name="Level" type="Node2D" unique_id=1487999791]
 script = ExtResource("1_level")
@@ -26,6 +27,11 @@ position = Vector2(623, 274)
 texture = ExtResource("3_xyj84")
 
 [node name="Background2" type="Sprite2D" parent="." unique_id=397135341]
+z_index = -100
+position = Vector2(1873, 274)
+texture = ExtResource("3_xyj84")
+
+[node name="Background3" type="Sprite2D" parent="." unique_id=1495537388]
 z_index = -100
 position = Vector2(1873, 274)
 texture = ExtResource("3_xyj84")
@@ -47,11 +53,35 @@ size = Vector2(160, 20)
 [node name="Ledge2" parent="Solidity" unique_id=6655781 instance=ExtResource("11_stone")]
 position = Vector2(876, 362)
 size = Vector2(140, 20)
+stone_color = Color(0.24759829, 0.26565087, 0.31693438, 1)
+top_color = Color(0.4748057, 0.45294863, 0.53052276, 1)
+
+[node name="Ledge3" parent="Solidity" unique_id=928974983 instance=ExtResource("11_stone")]
+position = Vector2(1085, 532)
+size = Vector2(140, 20)
+stone_color = Color(0.24759829, 0.26565087, 0.31693438, 1)
+top_color = Color(0.4748057, 0.45294863, 0.53052276, 1)
+
+[node name="Ledge4" parent="Solidity" unique_id=1426701105 instance=ExtResource("11_stone")]
+position = Vector2(1869, 366)
+size = Vector2(140, 20)
+stone_color = Color(0.24759829, 0.26565087, 0.31693438, 1)
+top_color = Color(0.4748057, 0.45294863, 0.53052276, 1)
 
 [node name="BluePlanes" type="Node2D" parent="." unique_id=1695216562]
 
 [node name="BluePlaneCeiling" parent="BluePlanes" unique_id=1495855590 instance=ExtResource("4_blue_plane")]
 position = Vector2(620, 690)
+size = Vector2(200, 20)
+
+[node name="BluePlaneCeiling4" parent="BluePlanes" unique_id=1863783929 instance=ExtResource("4_blue_plane")]
+position = Vector2(1161, 292)
+rotation = -0.7853982
+size = Vector2(200, 20)
+
+[node name="BluePlaneCeiling5" parent="BluePlanes" unique_id=1376489186 instance=ExtResource("4_blue_plane")]
+position = Vector2(144, 469)
+rotation = -1.5707964
 size = Vector2(200, 20)
 
 [node name="BluePlaneCeiling2" parent="BluePlanes" unique_id=118253513 instance=ExtResource("4_blue_plane")]
@@ -73,11 +103,7 @@ rotation = 0.7853982
 size = Vector2(240, 18)
 
 [node name="BluePlaneReturnA" parent="BluePlanes" unique_id=674667787 instance=ExtResource("4_blue_plane")]
-position = Vector2(1720, 452)
-size = Vector2(120, 16)
-
-[node name="BluePlaneReturnA2" parent="BluePlanes" unique_id=370187645 instance=ExtResource("4_blue_plane")]
-position = Vector2(1868, 330)
+position = Vector2(1636, 450)
 size = Vector2(120, 16)
 
 [node name="BluePlaneReturnA3" parent="BluePlanes" unique_id=375587004 instance=ExtResource("4_blue_plane")]
@@ -221,3 +247,15 @@ limit_bottom = 902
 
 [node name="GameState" type="Node" parent="." unique_id=120585171 groups=["game_state"]]
 script = ExtResource("13_m0xki")
+
+[node name="EnemyPatrol" parent="." unique_id=688506975 instance=ExtResource("17_d520w")]
+position = Vector2(1571, 423)
+
+[node name="EnemyPatrol2" parent="." unique_id=673868711 instance=ExtResource("17_d520w")]
+position = Vector2(2061, 837)
+
+[node name="EnemyPatrol3" parent="." unique_id=75716030 instance=ExtResource("17_d520w")]
+position = Vector2(1966, 662)
+
+[node name="EnemyPatrol4" parent="." unique_id=1654415631 instance=ExtResource("17_d520w")]
+position = Vector2(591, 665)

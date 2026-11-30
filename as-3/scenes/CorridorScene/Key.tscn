@@ -1,15 +1,21 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cb5hq3n8hp2um"]
 
 [ext_resource type="Script" uid="uid://cdyfjy4blbeeh" path="res://scripts/key.gd" id="1_key"]
+[ext_resource type="Texture2D" uid="uid://b5ypg473n73vk" path="res://assets/LibraryLevel/key.png" id="2_kp4gi"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_key"]
 radius = 22.0
 
-[node name="Key" type="Area2D"]
+[node name="Key" type="Area2D" unique_id=1870129204]
 collision_layer = 0
-collision_mask = 1
 monitorable = false
 script = ExtResource("1_key")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=725450795]
 shape = SubResource("CircleShape2D_key")
+
+[node name="Key" type="Sprite2D" parent="." unique_id=1368770649]
+modulate = Color(1, 0.62352943, 0.3019608, 1)
+position = Vector2(-1.9073486e-06, 3.8146973e-06)
+scale = Vector2(0.112847224, 0.10625)
+texture = ExtResource("2_kp4gi")
