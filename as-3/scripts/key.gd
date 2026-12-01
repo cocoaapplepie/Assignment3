@@ -1,6 +1,4 @@
 extends Area2D
-## 钥匙。@export auto_pickup = true 时靠近自动拾取，false 时按交互键拾取。
-## 收集后隐藏并计数；关卡死亡重置时由 level.gd 调用 reset_key() 重新出现。
 
 @onready var game_state: Node = get_tree().get_first_node_in_group("game_state")
 @export var auto_pickup := true

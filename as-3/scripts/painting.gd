@@ -1,7 +1,4 @@
 extends Area2D
-## 魔法学院会说话的画框。
-## 靠近显示交互提示，按 E 弹出对话框；台词可以按"已收集钥匙数"切换。
-## 全部用 Area2D + 自绘 + HUD 实现，不依赖 Dialogic 等外部插件。
 
 @onready var game_state: Node = get_tree().get_first_node_in_group("game_state")
 @export var frame_size := Vector2(120.0, 150.0):

@@ -1,15 +1,4 @@
 extends CharacterBody2D
-## 巡逻小怪（独立可复用场景，默认不放入主场景）。
-##
-## 沿"平台切线"巡逻：切线由 gravity_dir 推导，规则与玩家一致
-##   tangent = Vector2(gravity_dir.y, -gravity_dir.x)
-## 所以把 gravity_dir 设成 (0,1) 就是沿水平地面巡逻，
-## 设成 (1,0) / (-1,0) 就是贴着竖墙上下巡逻，斜平台也成立。
-##
-## 巡边用 RayCast2D 自动检测，不需要手动摆放端点：
-##   EdgeRay：朝"脚下"（gravity_dir）探测前方是否还有地面；
-##   WallRay：朝前进方向探测是否撞墙。
-## 两者任一触发就按配置转身 / 停下。
 
 enum PatrolAxis { AUTO, HORIZONTAL, VERTICAL }
 @onready var game_state: Node = get_tree().get_first_node_in_group("game_state")

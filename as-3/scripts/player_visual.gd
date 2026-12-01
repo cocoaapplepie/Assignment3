@@ -1,6 +1,4 @@
 extends Node2D
-## 玩家占位美术：小巫师。绘制在本地坐标系中，本地 +Y 指向角色脚底。
-## 该节点由 player.gd 负责旋转，使"脚底"始终朝向当前重力方向。
 
 @export var robe_color := Color(0.25, 0.36, 0.80)
 @export var hat_color := Color(0.16, 0.20, 0.52)

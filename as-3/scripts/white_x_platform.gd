@@ -1,10 +1,5 @@
 extends StaticBody2D
-## 白色格纹「不稳定板」。
-##
-## 循环：存在 exist_time 秒 → 闪烁 blink_time 秒（预警）→ 消失 gone_time 秒 → 重新出现。
-## 消失时禁用碰撞体，玩家可以直接穿过。
-## 格纹用 _draw() 程序化绘制，并按节点缩放反向补偿，保证平台放大缩小时
-## 格子保持固定世界尺寸、平铺而不拉伸。
+
 @onready var sprite: Sprite2D = get_node_or_null("Sprite")
 @export var size := Vector2(96.0, 16.0):
 	set(value):

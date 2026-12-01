@@ -1,15 +1,4 @@
 extends Node2D
-## 魔杖「位移落点」虚线预览。
-##
-## 纯视觉节点：只做绘制，绝不修改玩家的速度或位置。
-## 挂在 Player 下（世界坐标），因此会跟随玩家；没有挂到 CanvasLayer/HUD 下。
-##
-## 虚线用 _draw() + draw_dashed_line 绘制（需求中的方案 B）：
-## Line2D 的 LINE_TEXTURE_TILE 平铺虚线在本项目（Godot 4.7 + 程序生成纹理）
-## 下实测无法稳定显示，改用 _draw 方案后可以获得稳定的虚线、逐段配色和外发光。
-##
-## 落点由 player.landing_position() 计算（与真正吸附使用同一个函数），
-## 保证"虚线指哪，人就落到哪"。
 
 @export var dash_width := 4.0
 @export var dash_length := 9.0

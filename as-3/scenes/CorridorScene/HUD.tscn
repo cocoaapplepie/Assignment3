@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d0ddbcithwq1q"]
 
 [ext_resource type="Script" uid="uid://3yk2fisbif5a" path="res://scripts/hud.gd" id="1_hud"]
+[ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://assets/LibraryLevel/PixelifySans-Regular.ttf" id="2_qqt81"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialog"]
 content_margin_left = 18.0
@@ -55,6 +56,7 @@ offset_bottom = 52.0
 theme_override_colors/font_color = Color(1, 0.93, 0.72, 1)
 theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.1, 1)
 theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("2_qqt81")
 theme_override_font_sizes/font_size = 28
 text = "Key 0/3"
 
@@ -67,6 +69,7 @@ offset_bottom = 84.0
 theme_override_colors/font_color = Color(0.72, 0.9, 1, 1)
 theme_override_colors/font_outline_color = Color(0.04, 0.05, 0.1, 1)
 theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_qqt81")
 theme_override_font_sizes/font_size = 18
 text = "Gravity: Dow      [Left Mouse Button] Hold to aim · Release to cast"
 
@@ -85,6 +88,7 @@ grow_vertical = 0
 theme_override_colors/font_color = Color(1, 0.96, 0.78, 1)
 theme_override_colors/font_outline_color = Color(0.03, 0.03, 0.08, 1)
 theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("2_qqt81")
 theme_override_font_sizes/font_size = 22
 horizontal_alignment = 1
 
@@ -109,6 +113,7 @@ theme_override_constants/separation = 8
 [node name="SpeakerLabel" type="Label" parent="Root/DialogPanel/VBox" unique_id=120207060]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.86, 0.45, 1)
+theme_override_fonts/font = ExtResource("2_qqt81")
 theme_override_font_sizes/font_size = 20
 text = "The Talking Portrait"
 
@@ -116,6 +121,7 @@ text = "The Talking Portrait"
 custom_minimum_size = Vector2(620, 96)
 layout_mode = 2
 mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("2_qqt81")
 bbcode_enabled = true
 scroll_active = false
 
@@ -138,6 +144,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_complete")
 [node name="Label" type="Label" parent="Root/CompletePanel" unique_id=421549379]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.72, 1, 0.82, 1)
+theme_override_fonts/font = ExtResource("2_qqt81")
 theme_override_font_sizes/font_size = 26
 text = "The trial is complete!
 The three keys have broken the seal."

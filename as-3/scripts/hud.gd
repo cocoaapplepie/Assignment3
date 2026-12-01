@@ -1,6 +1,4 @@
 extends CanvasLayer
-## HUD：钥匙计数、交互提示、画框对话框、通关提示。
-## 完全通过 GameState 信号驱动，可实例化到任何关卡。
 
 var _dialog_lock := 0.0
 

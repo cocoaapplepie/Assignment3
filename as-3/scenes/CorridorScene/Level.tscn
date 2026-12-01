@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://d0ddbcithwq1q" path="res://scenes/CorridorScene/HUD.tscn" id="10_hud"]
 [ext_resource type="Texture2D" uid="uid://ctvq154haafim" path="res://assets/CorridorLevel/stuff_11.png" id="11_opqd1"]
 [ext_resource type="PackedScene" uid="uid://dp5cjl6wy8xth" path="res://scenes/CorridorScene/StoneBlock.tscn" id="11_stone"]
-[ext_resource type="PackedScene" path="res://scenes/CorridorScene/KillWall.tscn" id="12_kill_wall"]
+[ext_resource type="PackedScene" uid="uid://cl5vaxqirh3i7" path="res://scenes/CorridorScene/KillWall.tscn" id="12_kill_wall"]
 [ext_resource type="Script" uid="uid://bpn8f46wkfgmi" path="res://scripts/game_state.gd" id="13_m0xki"]
 [ext_resource type="Texture2D" uid="uid://d2u8ald6hhmb6" path="res://assets/CorridorLevel/stuff_13.png" id="14_opqd1"]
 [ext_resource type="Texture2D" uid="uid://d0h64fg14alty" path="res://assets/CorridorLevel/exit_gate.png" id="14_yjfa5"]
@@ -42,14 +42,14 @@ texture = ExtResource("3_xyj84")
 [node name="FloorA" parent="Solidity" unique_id=2091683336 instance=ExtResource("11_stone")]
 position = Vector2(760, 860)
 size = Vector2(1520, 60)
+stone_color = Color(0.24705882, 0.26666668, 0.31764707, 1)
+top_color = Color(0.4745098, 0.45490196, 0.5294118, 1)
 
 [node name="FloorB" parent="Solidity" unique_id=397795676 instance=ExtResource("11_stone")]
 position = Vector2(2080, 860)
 size = Vector2(640, 60)
-
-[node name="Ledge1" parent="Solidity" unique_id=1145251270 instance=ExtResource("11_stone")]
-position = Vector2(2217, 1043)
-size = Vector2(160, 20)
+stone_color = Color(0.24705882, 0.26666668, 0.31764707, 1)
+top_color = Color(0.4745098, 0.45490196, 0.5294118, 1)
 
 [node name="Ledge2" parent="Solidity" unique_id=6655781 instance=ExtResource("11_stone")]
 position = Vector2(876, 362)
@@ -207,6 +207,7 @@ size = Vector2(120, 150)
 [node name="TopBoundary" parent="KillWalls" unique_id=604929997 instance=ExtResource("12_kill_wall")]
 position = Vector2(1230, 30)
 size = Vector2(2660, 90)
+wall_color = Color(0.22352941, 0.08235294, 0.12941177, 1)
 
 [node name="BottomBoundary" parent="KillWalls" unique_id=2132262524 instance=ExtResource("12_kill_wall")]
 position = Vector2(1230, 1010)
@@ -216,6 +217,7 @@ show_runes = false
 [node name="LeftBoundary" parent="KillWalls" unique_id=1443991034 instance=ExtResource("12_kill_wall")]
 position = Vector2(-20, 450)
 size = Vector2(100, 1100)
+wall_color = Color(0.22421795, 0.08072669, 0.12910873, 1)
 
 [node name="RightBoundary" parent="KillWalls" unique_id=731481563 instance=ExtResource("12_kill_wall")]
 position = Vector2(2450, 450)

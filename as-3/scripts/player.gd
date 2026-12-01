@@ -1,28 +1,4 @@
 extends CharacterBody2D
-## 玩家：马里奥式左右移动 + 跳跃，外加「定向重力」魔杖。
-##
-## 魔杖交互是一个显式状态机（见 WandState）：
-##   IDLE   —— 未按左键：虚线隐藏，不发射。
-##   AIMING —— 按住左键：每帧刷新虚线预览，绝不产生位移。
-##   松开左键 —— 用"松开瞬间"的鼠标位置重新射线判定：有效则吸附 + 切换重力，无效则失败反馈；
-##              无论如何立即回到 IDLE 并隐藏虚线。
-## 禁止"按下即位移"：按下只进入 AIMING。
-##
-## —— gravity_dir 的维护（核心）——
-## gravity_dir 是当前世界的重力方向单位向量，默认 (0, 1)（屏幕向下）。
-## 每帧把重力加速度沿 gravity_dir 累加进 velocity。
-## up_direction 始终等于 -gravity_dir，于是 is_on_floor()/is_on_ceiling()
-## 判定的是"脚踩在哪一面"，角色贴到天花板或竖墙后语义依然正确。
-## 跳跃方向 = -gravity_dir（背离当前地面）。
-##
-## —— 切向移动 ——
-## tangent = Vector2(gravity_dir.y, -gravity_dir.x) 是当前地面的切线。
-## 左右输入沿 tangent 移动：竖墙上按左右就是沿墙上下移动，逻辑自洽。
-## 视觉节点按 gravity_dir 旋转，相机在世界坐标下不旋转。
-##
-## —— 碰撞体选择 ——
-## 用 CircleShape2D（半径 collision_radius）。圆形旋转后不发生形状变化，
-## 因此重力切到竖墙/斜向时不会像胶囊体那样卡在转角。
 
 signal gravity_changed(new_dir: Vector2)
 

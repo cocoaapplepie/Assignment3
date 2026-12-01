@@ -1,7 +1,4 @@
 extends Node
-## 全局状态与事件总线。
-## 所有组件场景（钥匙 / 出口 / 画框 / HUD / 关卡）只通过这里的信号通信，
-## 因此每个组件都能独立实例化、独立工作，不需要知道主场景脚本的存在。
 
 signal keys_changed(collected: int, total: int)
 signal player_died
