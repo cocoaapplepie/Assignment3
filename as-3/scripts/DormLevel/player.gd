@@ -12,6 +12,10 @@ extends CharacterBody2D
 @export var one_floor_height: float = 100.0  # 跨1层楼的像素高度阈值（根据你的地图调整）
 @export var two_floor_height: float = 200.0  # 跨2层楼的像素高度阈值
 
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var anim_player: AnimationPlayer = $AnimationPlayer
+@onready var collision_shape: CollisionShape2D = $CollisionShape2D
+
 var current_hp: int = 100
 var is_on_ladder: bool = false
 var fall_start_y: float = 0.0
@@ -67,6 +71,8 @@ func _physics_process(delta: float) -> void:
 
 ## 传送方法：供椅子等传送点调用，并自动更新上一次传送点为重生点
 func teleport(dest_global_pos: Vector2) -> void:
+	if _is_respawning:
+		return
 	global_position = dest_global_pos
 	respawn_position = dest_global_pos
 	velocity = Vector2.ZERO
@@ -100,34 +106,54 @@ func die() -> void:
 	if _is_respawning:
 		return
 	_is_respawning = true
-	print("玩家被抓获或死亡，在最近一次传送点重生：", respawn_position)
-	call_deferred("_respawn_at_last_checkpoint")
+	velocity = Vector2.ZERO
+	is_on_ladder = false
+	is_falling = false
+	print("玩家死亡，播放消失动画并在最近一次传送点重生：", respawn_position)
+	_play_die_and_respawn()
 
-func _respawn_at_last_checkpoint() -> void:
+func _play_die_and_respawn() -> void:
+	# 禁用碰撞，防止消失动画期间再次被判定受击
+	if is_instance_valid(collision_shape):
+		collision_shape.set_deferred("disabled", true)
+
+	if is_instance_valid(anim_player) and anim_player.has_animation("die"):
+		anim_player.play("die")
+		await anim_player.animation_finished
+	else:
+		await get_tree().create_timer(0.4).timeout
+
+	# 动画播完后瞬移回上一次传送点并恢复状态
 	global_position = respawn_position
 	velocity = Vector2.ZERO
 	current_hp = max_hp
-	is_on_ladder = false
-	is_falling = false
 	fall_start_y = global_position.y
+
+	if is_instance_valid(collision_shape):
+		collision_shape.set_deferred("disabled", false)
+	if is_instance_valid(anim_player) and anim_player.has_animation("idle"):
+		anim_player.play("idle")
+
 	_is_respawning = false
 
 func _update_animations() -> void:
+	if _is_respawning:
+		return
+
 	if velocity.x > 0:
-		$Sprite2D.flip_h = false
+		sprite.flip_h = false
 	elif velocity.x < 0:
-		$Sprite2D.flip_h = true
+		sprite.flip_h = true
 		
 	if is_on_ladder:
-		# 如果你有攀爬动画就播放 climb
-		$AnimationPlayer.play("idle")
+		anim_player.play("idle")
 	elif not is_on_floor():
 		if velocity.y < 0:
-			$AnimationPlayer.play("jump")
+			anim_player.play("jump")
 		else:
-			$AnimationPlayer.play("fall")
+			anim_player.play("fall")
 	else:
 		if abs(velocity.x) > 10.0:
-			$AnimationPlayer.play("move")
+			anim_player.play("move")
 		else:
-			$AnimationPlayer.play("idle")
+			anim_player.play("idle")

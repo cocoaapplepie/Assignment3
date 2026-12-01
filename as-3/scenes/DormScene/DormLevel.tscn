@@ -375,7 +375,7 @@ scale = Vector2(0.85, 0.85)
 target_marker = NodePath("../FloorOnePortal")
 
 [node name="FloorOnePortal" type="Marker2D" parent="." unique_id=1737989311]
-position = Vector2(2438, 122)
+position = Vector2(2446, 57)
 
 [node name="PortalFloor2" parent="." unique_id=243101231 node_paths=PackedStringArray("target_marker") instance=ExtResource("11_tyexg")]
 position = Vector2(28, 212)
@@ -386,7 +386,7 @@ position = Vector2(173, 64)
 shape = SubResource("RectangleShape2D_yujjy")
 
 [node name="FloorTwoPortal" type="Marker2D" parent="." unique_id=1628014805]
-position = Vector2(83, 550)
+position = Vector2(86, 533)
 
 [node name="Trap" type="Node" parent="." unique_id=1500103408]
 
@@ -488,6 +488,9 @@ position = Vector2(1847, 830)
 [node name="GhostFire10" parent="Trap" unique_id=1402858108 instance=ExtResource("20_18c4w")]
 position = Vector2(1975, 830)
 
+[node name="GhostFire12" parent="Trap" unique_id=1011285550 instance=ExtResource("20_18c4w")]
+position = Vector2(2544, 829)
+
 [node name="GhostFire4" parent="Trap" unique_id=1352473311 instance=ExtResource("20_18c4w")]
 position = Vector2(1055, 832)
 
@@ -504,8 +507,15 @@ position = Vector2(1488, 803)
 [node name="GhostFire2" parent="Trap" unique_id=874297784 instance=ExtResource("20_18c4w")]
 position = Vector2(-390, 733)
 
+[node name="GhostFire11" parent="Trap" unique_id=179173832 instance=ExtResource("20_18c4w")]
+position = Vector2(2681, 713)
+
 [node name="DoorKeeper" parent="Trap" unique_id=1838086447 instance=ExtResource("27_22ivm")]
 position = Vector2(-391, 847)
+scale = Vector2(2, 2)
+
+[node name="DoorKeeper5" parent="Trap" unique_id=1164112484 instance=ExtResource("27_22ivm")]
+position = Vector2(2683, 847)
 scale = Vector2(2, 2)
 
 [node name="DoorKeeper2" parent="Trap" unique_id=1391993550 instance=ExtResource("27_22ivm")]
@@ -545,7 +555,6 @@ position = Vector2(607, 769.00006)
 scale = Vector2(0.54, 0.54)
 
 [node name="Portal1" parent="." unique_id=1478664647 instance=ExtResource("6_n162c")]
-visible = false
 position = Vector2(2108, 836)
 scale = Vector2(3, 3)
 target_scene_path = "uid://cmruu60gmua3j"
@@ -564,7 +573,8 @@ jump_off_side_force = 100.0
 
 [node name="Player" parent="." unique_id=931642991 instance=ExtResource("1_ucj8v")]
 z_index = 1
-position = Vector2(-1, -172)
+position = Vector2(9.999999, -239.00002)
+scale = Vector2(2.3, 2.3)
 one_floor_height = 500.0
 two_floor_height = 1000.0
 
@@ -619,6 +629,7 @@ scale = Vector2(1.2, 1)
 [editable path="MuralEarth"]
 [editable path="Trap/Guard2"]
 [editable path="Trap/DoorKeeper"]
+[editable path="Trap/DoorKeeper5"]
 [editable path="Trap/DoorKeeper2"]
 [editable path="Trap/DoorKeeper3"]
 [editable path="Trap/DoorKeeper4"]
