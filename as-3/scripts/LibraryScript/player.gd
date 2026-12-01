@@ -3,6 +3,7 @@ extends CharacterBody2D
 @export var walk_speed = 150.0  # 平地走路速度
 @export var speed = 300.0       # 骑扫帚飞行速度
 @export var move = 200.0        # 上下移动速度
+@export var control_guide: Control
 
 # 定义三个状态：走路去拿扫帚 -> 骑上扫帚等空格 -> 正式飞行
 enum State { WALK_TO_BROOM, WAIT_FOR_SPACE, FLYING, DYING}
@@ -16,9 +17,12 @@ var can_phase: bool = false
 
 func _ready() -> void:
 	respawn_position = global_position
-	# 开局先走路，隐藏按空格提示
 	start_label.hide()
-
+	if control_guide:
+		control_guide.hide() # 确保平地走路阶段不显示
+	anim_sprite.animation = "walk"
+	anim_sprite.stop()
+	
 func _physics_process(delta: float) -> void:
 	match current_state:
 		State.DYING:
@@ -74,6 +78,8 @@ func mount_broom() -> void:
 		anim_sprite.flip_h = false # 防止玩家倒着走撞到扫帚，强制改回朝右飞行
 		anim_sprite.play("fly")
 		start_label.show()
+		if control_guide:
+			control_guide.show()
 		get_tree().call_group("resettable", "reset_and_pause")
 
 # 穿透药水相关函数（保留原有功能）

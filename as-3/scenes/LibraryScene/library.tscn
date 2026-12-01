@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://dxayfdyxw72c8" path="res://scenes/LibraryScene/clock.tscn" id="17_nvjqp"]
 [ext_resource type="PackedScene" uid="uid://cagugqq4sr47k" path="res://scenes/LibraryScene/obstacle_9.tscn" id="19_gfhv8"]
 [ext_resource type="PackedScene" uid="uid://cgdn5jvlbx3lb" path="res://scenes/LibraryScene/potion.tscn" id="20_qory3"]
+[ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://assets/LibraryLevel/PixelifySans-Regular.ttf" id="25_ckjtr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h5tmg"]
 size = Vector2(200, 295.5)
@@ -63,6 +64,17 @@ func _process(delta: float) -> void:
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l3ike"]
 size = Vector2(55, 664)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l3ike"]
+bg_color = Color(0.71, 0.68443996, 0.6461, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="Library" type="Node2D" unique_id=999200595]
 
@@ -163,8 +175,9 @@ position = Vector2(13954, 387)
 [node name="Obstacle18" parent="." unique_id=1472735874 instance=ExtResource("11_mhmyr")]
 position = Vector2(17048, 333)
 
-[node name="Player" parent="." unique_id=685727195 instance=ExtResource("3_qf4tj")]
+[node name="Player" parent="." unique_id=685727195 node_paths=PackedStringArray("control_guide") instance=ExtResource("3_qf4tj")]
 position = Vector2(150, 353)
+control_guide = NodePath("../CanvasLayer/ControlGuide")
 
 [node name="BroomPickup" type="Area2D" parent="." unique_id=513653262]
 position = Vector2(603, 349)
@@ -398,6 +411,49 @@ position = Vector2(16458, 335)
 
 [node name="Obstacle19" parent="." unique_id=700422144 instance=ExtResource("7_d6jfu")]
 position = Vector2(17799, 376)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=709798360]
+
+[node name="ControlGuide" type="HBoxContainer" parent="CanvasLayer" unique_id=637002874]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 290.0
+offset_bottom = 75.0
+
+[node name="Label" type="Label" parent="CanvasLayer/ControlGuide" unique_id=806686280]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("25_ckjtr")
+theme_override_font_sizes/font_size = 22
+text = "Control Direction with"
+
+[node name="KeyIcons" type="VBoxContainer" parent="CanvasLayer/ControlGuide" unique_id=93380049]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/ControlGuide/KeyIcons" unique_id=1191699991]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_l3ike")
+
+[node name="Label" type="Label" parent="CanvasLayer/ControlGuide/KeyIcons/PanelContainer" unique_id=724265246]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18, 0.18, 0.18, 1)
+theme_override_fonts/font = ExtResource("25_ckjtr")
+text = "↑"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PanelContainer2" type="PanelContainer" parent="CanvasLayer/ControlGuide/KeyIcons" unique_id=1975600616]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_l3ike")
+
+[node name="Label" type="Label" parent="CanvasLayer/ControlGuide/KeyIcons/PanelContainer2" unique_id=967899370]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18, 0.18, 0.18, 1)
+theme_override_fonts/font = ExtResource("25_ckjtr")
+text = "↓"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="body_entered" from="EndRestrict" to="EndRestrict" method="_on_body_entered"]
 [connection signal="body_entered" from="BroomPickup" to="BroomPickup" method="_on_body_entered"]
