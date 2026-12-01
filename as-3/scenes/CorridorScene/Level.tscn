@@ -72,14 +72,13 @@ top_color = Color(0.4748057, 0.45294863, 0.53052276, 1)
 [node name="BluePlanes" type="Node2D" parent="." unique_id=1695216562]
 
 [node name="BluePlaneCeiling" parent="BluePlanes" unique_id=1495855590 instance=ExtResource("4_blue_plane")]
-position = Vector2(620, 690)
+position = Vector2(678, 715)
 
 [node name="BluePlaneCeiling4" parent="BluePlanes" unique_id=1863783929 instance=ExtResource("4_blue_plane")]
-position = Vector2(1161, 292)
-rotation = -0.7853982
+position = Vector2(1104, 289)
 
 [node name="BluePlaneCeiling5" parent="BluePlanes" unique_id=1376489186 instance=ExtResource("4_blue_plane")]
-position = Vector2(144, 469)
+position = Vector2(190, 365)
 rotation = -1.5707964
 
 [node name="BluePlaneCeiling2" parent="BluePlanes" unique_id=118253513 instance=ExtResource("4_blue_plane")]
@@ -94,10 +93,9 @@ rotation = -1.5707964
 
 [node name="BluePlaneDiagonal" parent="BluePlanes" unique_id=1711751523 instance=ExtResource("4_blue_plane")]
 position = Vector2(1336, 428.99997)
-rotation = 0.7853982
 
 [node name="BluePlaneReturnA" parent="BluePlanes" unique_id=674667787 instance=ExtResource("4_blue_plane")]
-position = Vector2(1636, 450)
+position = Vector2(1638, 488)
 
 [node name="BluePlaneReturnA3" parent="BluePlanes" unique_id=375587004 instance=ExtResource("4_blue_plane")]
 position = Vector2(2163, 454)
@@ -136,15 +134,6 @@ position = Vector2(2196, 801)
 
 [node name="Hazards" type="Node2D" parent="." unique_id=948786165]
 
-[node name="SpikeRow" parent="Hazards" unique_id=1269337433 instance=ExtResource("7_hazard")]
-position = Vector2(480, 824)
-size = Vector2(72, 28)
-
-[node name="SpikeRow2" parent="Hazards" unique_id=475568395 instance=ExtResource("7_hazard")]
-position = Vector2(454, 381)
-rotation = 3.1415927
-size = Vector2(72, 28)
-
 [node name="SpikeRow3" parent="Hazards" unique_id=652722650 instance=ExtResource("7_hazard")]
 position = Vector2(910, 380)
 rotation = 3.1415927
@@ -174,16 +163,15 @@ scale = Vector2(3.287037, 3.5169494)
 texture = ExtResource("14_opqd1")
 
 [node name="Painting2" parent="Paintings" unique_id=242220899 instance=ExtResource("8_painting")]
-position = Vector2(1277, 591.00006)
-rotation = -2.3561945
+position = Vector2(1337, 257)
+rotation = 3.1415927
 speaker = "The Talking Portrait · The Crow"
 lines = PackedStringArray("The white checkered boards aren\'t very sturdy, so you have to time your steps carefully when stepping on them.")
 unlock_keys = 2
 lines_after_unlock = PackedStringArray("Two keys... The door is on the far right.", "The slanted blue plane will pull you along at an angle; try walking along it.")
 
 [node name="Paint2" type="Sprite2D" parent="Paintings" unique_id=2065496233]
-position = Vector2(1279.0001, 589.00006)
-rotation = 0.7853982
+position = Vector2(1337.0001, 273)
 scale = Vector2(3.412719, 3.7134771)
 texture = ExtResource("16_gips2")
 
@@ -247,13 +235,10 @@ limit_bottom = 902
 script = ExtResource("13_m0xki")
 
 [node name="EnemyPatrol" parent="." unique_id=688506975 instance=ExtResource("17_d520w")]
-position = Vector2(1571, 423)
+position = Vector2(1572, 462)
 
 [node name="EnemyPatrol2" parent="." unique_id=673868711 instance=ExtResource("17_d520w")]
 position = Vector2(2061, 837)
 
 [node name="EnemyPatrol3" parent="." unique_id=75716030 instance=ExtResource("17_d520w")]
 position = Vector2(1966, 662)
-
-[node name="EnemyPatrol4" parent="." unique_id=1654415631 instance=ExtResource("17_d520w")]
-position = Vector2(591, 665)

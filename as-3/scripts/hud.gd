@@ -3,9 +3,10 @@ extends CanvasLayer
 var _dialog_lock := 0.0
 
 @onready var game_state: Node = get_tree().get_first_node_in_group("game_state")
-@onready var key_label: Label = $Root/KeyLabel
-@onready var gravity_label: Label = $Root/GravityLabel
-@onready var prompt_label: Label = $Root/PromptLabel
+@onready var key_label: Label = $Root/KeyUI/KeyLabel
+@onready var gravity_label: Label = $Root/GravityUI/GravityLabel
+@onready var prompt_label: Label = $Root/PromptUI/PromptLabel
+@onready var prompt_icon: TextureRect = $Root/PromptUI/PromptIcon
 @onready var dialog_panel: PanelContainer = $Root/DialogPanel
 @onready var speaker_label: Label = $Root/DialogPanel/VBox/SpeakerLabel
 @onready var body_label: RichTextLabel = $Root/DialogPanel/VBox/BodyLabel
@@ -47,7 +48,11 @@ func _on_gravity_changed(dir: Vector2) -> void:
 
 func _on_prompt_changed(text: String) -> void:
 	prompt_label.text = text
-	prompt_label.visible = text != ""
+	var show := text != ""
+	prompt_label.visible = show
+	if prompt_icon != null:
+		# 门未开的提示不显示图标
+		prompt_icon.visible = show and not text.begins_with("Seal Not Broken")
 
 func _on_dialog_requested(speaker: String, lines: PackedStringArray) -> void:
 	speaker_label.text = speaker
