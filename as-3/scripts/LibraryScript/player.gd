@@ -48,6 +48,7 @@ func _physics_process(delta: float) -> void:
 			if Input.is_action_just_pressed("ui_accept"):
 				current_state = State.FLYING
 				start_label.hide()
+				get_tree().call_group("resettable", "resume_moving")
 				
 		State.FLYING:
 			# 3. 正式飞行阶段，根据上下方向切换三种姿态
@@ -73,6 +74,7 @@ func mount_broom() -> void:
 		anim_sprite.flip_h = false # 防止玩家倒着走撞到扫帚，强制改回朝右飞行
 		anim_sprite.play("fly")
 		start_label.show()
+		get_tree().call_group("resettable", "reset_and_pause")
 
 # 穿透药水相关函数（保留原有功能）
 func activate_phase() -> void:
@@ -111,4 +113,6 @@ func die() -> void:
 	start_label.show()
 	
 	# 刷新场景里的穿透药水
+	deactivate_phase()
 	get_tree().call_group("potions", "reset_potion")
+	get_tree().call_group("resettable", "reset_and_pause")

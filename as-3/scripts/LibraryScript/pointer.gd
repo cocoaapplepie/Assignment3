@@ -1,12 +1,25 @@
 extends Area2D
 
-# 旋转速度（弧度/秒）。在 Godot 2D 中，正数为顺时针，负数为逆时针
 @export var rotation_speed: float = 1.0
 
+var initial_rotation: float
+var is_active: bool = true
+
+func _ready() -> void:
+	add_to_group("resettable")
+	initial_rotation = rotation
 
 func _physics_process(delta: float) -> void:
-	# 匀速顺时针旋转
+	if not is_active:
+		return
 	rotation += rotation_speed * delta
+
+func reset_and_pause() -> void:
+	rotation = initial_rotation
+	is_active = false
+
+func resume_moving() -> void:
+	is_active = true
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("die"):

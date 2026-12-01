@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c0np5ftswy7qw"]
 
-[ext_resource type="Texture2D" uid="uid://calfv5cce1k1s" path="res://asset_library/Full Asset 2.png" id="1_h8lfe"]
+[ext_resource type="Script" uid="uid://dfytg0xc32anl" path="res://scripts/LibraryScript/obstacle_3.gd" id="1_82j26"]
+[ext_resource type="Texture2D" uid="uid://calfv5cce1k1s" path="res://assets/LibraryLevel/Full Asset 2.png" id="1_h8lfe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h8lfe"]
 size = Vector2(246, 201)
@@ -9,6 +10,7 @@ size = Vector2(246, 201)
 size = Vector2(150.08884, 97.59395)
 
 [node name="Obstacle_8" type="Area2D" unique_id=635243016]
+script = ExtResource("1_82j26")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1550733782]
 texture_filter = 1
@@ -31,3 +33,5 @@ shape = SubResource("RectangleShape2D_l3ike")
 position = Vector2(53, -93)
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_l3ike")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

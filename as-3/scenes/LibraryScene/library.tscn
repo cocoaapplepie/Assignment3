@@ -237,7 +237,7 @@ region_rect = Rect2(722.0407, 562.9435, 272.27106, 165.44824)
 position = Vector2(1250, 559)
 
 [node name="Obstacle15" parent="." unique_id=740987168 instance=ExtResource("6_nq808")]
-position = Vector2(1643, 175)
+position = Vector2(1638, 1)
 
 [node name="Obstacle3" parent="." unique_id=230044298 instance=ExtResource("7_d6jfu")]
 position = Vector2(2141, 537)
@@ -255,7 +255,7 @@ position = Vector2(5176, 492)
 position = Vector2(6596, 472)
 
 [node name="Obstacle9" parent="." unique_id=638546778 instance=ExtResource("6_nq808")]
-position = Vector2(5954, 178)
+position = Vector2(5954, 2)
 
 [node name="Portal" parent="." unique_id=1799007248 node_paths=PackedStringArray("target_portal") instance=ExtResource("10_wocei")]
 position = Vector2(7190, 131)
@@ -382,7 +382,7 @@ position = Vector2(9896, 526)
 position = Vector2(10239, 315)
 
 [node name="Obstacle16" parent="." unique_id=318746862 instance=ExtResource("6_nq808")]
-position = Vector2(12297, 167)
+position = Vector2(12293, -1)
 
 [node name="Obstacle_8" parent="." unique_id=635243016 instance=ExtResource("16_kmqoa")]
 position = Vector2(13094, 493)
@@ -391,7 +391,7 @@ position = Vector2(13094, 493)
 position = Vector2(15539, 585)
 
 [node name="Obstacle17" parent="." unique_id=1466987860 instance=ExtResource("6_nq808")]
-position = Vector2(15533, 158)
+position = Vector2(15533, 4)
 
 [node name="Potion" parent="." unique_id=431267061 instance=ExtResource("20_qory3")]
 position = Vector2(16458, 335)
@@ -399,6 +399,7 @@ position = Vector2(16458, 335)
 [node name="Obstacle19" parent="." unique_id=700422144 instance=ExtResource("7_d6jfu")]
 position = Vector2(17799, 376)
 
+[connection signal="body_entered" from="EndRestrict" to="EndRestrict" method="_on_body_entered"]
 [connection signal="body_entered" from="BroomPickup" to="BroomPickup" method="_on_body_entered"]
 [connection signal="body_entered" from="DoorMechanism/Key" to="DoorMechanism" method="_on_key_body_entered"]
 [connection signal="body_entered" from="DoorMechanism2/Key" to="DoorMechanism2" method="_on_key_body_entered"]

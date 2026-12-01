@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cagugqq4sr47k"]
 
-[ext_resource type="Texture2D" uid="uid://h33pex3e2ij2" path="res://asset_library/Full Asset 1.png" id="1_h6iib"]
+[ext_resource type="Texture2D" uid="uid://h33pex3e2ij2" path="res://assets/LibraryLevel/Full Asset 1.png" id="1_h6iib"]
+[ext_resource type="Script" uid="uid://dfytg0xc32anl" path="res://scripts/LibraryScript/obstacle_3.gd" id="1_vp7bb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h8lfe"]
 size = Vector2(1164, 59)
@@ -31,6 +32,7 @@ size = Vector2(92, 62)
 radius = 31.06445
 
 [node name="Obstacle_8" type="Area2D" unique_id=635243016]
+script = ExtResource("1_vp7bb")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1550733782]
 texture_filter = 1
@@ -76,3 +78,5 @@ shape = SubResource("RectangleShape2D_pbojm")
 [node name="CollisionShape2D9" type="CollisionShape2D" parent="." unique_id=1644376231]
 position = Vector2(478, -37)
 shape = SubResource("CircleShape2D_l3ike")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

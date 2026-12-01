@@ -1,11 +1,20 @@
 [gd_scene format=3 uid="uid://bqoxmu0vbct35"]
 
-[ext_resource type="Texture2D" uid="uid://b5ypg473n73vk" path="res://asset_library/key.png" id="1_qsc58"]
+[ext_resource type="Texture2D" uid="uid://bbap6hmmb1ehi" path="res://assets/LibraryLevel/aura.png" id="1_jtely"]
+[ext_resource type="Texture2D" uid="uid://b5ypg473n73vk" path="res://assets/LibraryLevel/key.png" id="1_qsc58"]
+[ext_resource type="Script" uid="uid://0ne4j5ao8m2k" path="res://scripts/LibraryScript/key.gd" id="1_xjm42"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l3ike"]
 size = Vector2(30.840536, 73.408875)
 
 [node name="Key" type="Area2D" unique_id=1436166344]
+script = ExtResource("1_xjm42")
+
+[node name="aura" type="Sprite2D" parent="." unique_id=1951602547]
+modulate = Color(1, 1, 1, 0.6509804)
+position = Vector2(1.4305115e-06, 4.2915344e-06)
+scale = Vector2(0.69000006, 0.69000006)
+texture = ExtResource("1_jtely")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=903915293]
 position = Vector2(0.4999981, -0.55555916)

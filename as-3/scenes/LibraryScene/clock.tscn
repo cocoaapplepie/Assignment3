@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dxayfdyxw72c8"]
 
-[ext_resource type="Texture2D" uid="uid://b717jp8ha3ktq" path="res://asset_library/clock1.png" id="1_dqwtp"]
-[ext_resource type="Texture2D" uid="uid://dvg3ckdvmqq8c" path="res://asset_library/pointer.png" id="2_ep31l"]
-[ext_resource type="Script" uid="uid://ioxm4clx635q" path="res://script_library/pointer.gd" id="2_iyc60"]
+[ext_resource type="Texture2D" uid="uid://b717jp8ha3ktq" path="res://assets/LibraryLevel/clock1.png" id="1_dqwtp"]
+[ext_resource type="Texture2D" uid="uid://dvg3ckdvmqq8c" path="res://assets/LibraryLevel/pointer.png" id="2_ep31l"]
+[ext_resource type="Script" uid="uid://ioxm4clx635q" path="res://scripts/LibraryScript/pointer.gd" id="2_iyc60"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l3ike"]
 size = Vector2(35.000004, 342.00003)
@@ -25,6 +25,7 @@ scale = Vector2(2.55, 2.55)
 texture = ExtResource("1_dqwtp")
 
 [node name="Pointer" type="Area2D" parent="." unique_id=1677026848]
+rotation = 0.61086524
 script = ExtResource("2_iyc60")
 
 [node name="Sprite2D" type="Sprite2D" parent="Pointer" unique_id=1969523865]

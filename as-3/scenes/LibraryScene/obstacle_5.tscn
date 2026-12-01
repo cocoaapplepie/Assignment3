@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c0oxqbk5utgbr"]
 
-[ext_resource type="Script" uid="uid://dfytg0xc32anl" path="res://script_library/obstacle_3.gd" id="1_rdeuv"]
-[ext_resource type="Texture2D" uid="uid://calfv5cce1k1s" path="res://asset_library/Full Asset 2.png" id="2_kr3rm"]
+[ext_resource type="Script" uid="uid://bcmjdxlc8evp6" path="res://scripts/LibraryScript/obstacle_5.gd" id="1_8dyhe"]
+[ext_resource type="Texture2D" uid="uid://calfv5cce1k1s" path="res://assets/LibraryLevel/Full Asset 2.png" id="2_kr3rm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l3ike"]
 size = Vector2(42, 349)
@@ -11,22 +11,22 @@ radius = 111.0
 height = 382.0
 
 [node name="Obstacle3" type="Area2D" unique_id=740987168]
-script = ExtResource("1_rdeuv")
+script = ExtResource("1_8dyhe")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1327661631]
 texture_filter = 1
-position = Vector2(0.9342308, 1.0000114)
+position = Vector2(1.9230003, 174.99998)
 scale = Vector2(4.263735, 4.2637362)
 texture = ExtResource("2_kr3rm")
 region_enabled = true
 region_rect = Rect2(607.3637, 610.09094, 98.18182, 91.36365)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=215511392]
-position = Vector2(-2, 0.5)
+position = Vector2(-1.0112305, 174.49998)
 shape = SubResource("RectangleShape2D_l3ike")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=1972468458]
-position = Vector2(-3, 21)
+position = Vector2(-2.0112305, 194.99998)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_o7pdq")
 

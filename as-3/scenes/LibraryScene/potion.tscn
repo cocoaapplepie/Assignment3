@@ -1,13 +1,19 @@
 [gd_scene format=3 uid="uid://cgdn5jvlbx3lb"]
 
-[ext_resource type="Script" uid="uid://dh671rlg6ggxa" path="res://script_library/potion.gd" id="1_3b6wm"]
-[ext_resource type="Texture2D" uid="uid://bkqxyy7peb3kb" path="res://asset_library/potion.png" id="1_q013b"]
+[ext_resource type="Script" uid="uid://dh671rlg6ggxa" path="res://scripts/LibraryScript/potion.gd" id="1_3b6wm"]
+[ext_resource type="Texture2D" uid="uid://bkqxyy7peb3kb" path="res://assets/LibraryLevel/potion.png" id="1_q013b"]
+[ext_resource type="Texture2D" uid="uid://bbap6hmmb1ehi" path="res://assets/LibraryLevel/aura.png" id="2_qp034"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_l3ike"]
 radius = 19.026299
 
 [node name="Potion" type="Area2D" unique_id=431267061 groups=["potions"]]
 script = ExtResource("1_3b6wm")
+
+[node name="Glow" type="Sprite2D" parent="." unique_id=1200636060]
+modulate = Color(1, 1, 1, 0.73333335)
+scale = Vector2(0.63, 0.63)
+texture = ExtResource("2_qp034")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=741907226]
 texture_filter = 1

@@ -1,21 +1,38 @@
 extends Area2D
 
 @export var speed = 200
-@export var top_limit = 60       
-@export var bottom_limit = 588   
+@export var top_limit = 60
+@export var bottom_limit = 588
 
-func _process(delta: float) -> void:
-	# 1. 向当前方向移动
+var initial_position: Vector2
+var initial_speed: float
+var is_active: bool = true
+
+func _ready() -> void:
+	add_to_group("resettable")
+	initial_position = position
+	initial_speed = speed
+
+func _physics_process(delta: float) -> void:
+	if not is_active:
+		return
+		
 	position.y += speed * delta
 	
-	# 2. 边界检测与反弹
 	if position.y <= top_limit:
-		position.y = top_limit      
-		speed = abs(speed)          
+		position.y = top_limit
+		speed = abs(speed)
 	elif position.y >= bottom_limit:
-		position.y = bottom_limit   
-		speed = -abs(speed)         
+		position.y = bottom_limit
+		speed = -abs(speed)
 
+func reset_and_pause() -> void:
+	position = initial_position
+	speed = initial_speed
+	is_active = false
+
+func resume_moving() -> void:
+	is_active = true
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
