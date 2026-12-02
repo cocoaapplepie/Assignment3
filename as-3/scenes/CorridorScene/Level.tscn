@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bqyxnb3d2ar06"]
 
 [ext_resource type="Script" uid="uid://dnp6kpq7rgavs" path="res://scripts/level.gd" id="1_level"]
+[ext_resource type="PackedScene" uid="uid://bw10d30ptxbco" path="res://scenes/CorridorScene/level_complete.tscn" id="2_0nns1"]
 [ext_resource type="PackedScene" uid="uid://capvloxm0j8mu" path="res://scenes/CorridorScene/Player.tscn" id="3_player"]
 [ext_resource type="Texture2D" uid="uid://cggwfbt1setr7" path="res://assets/CorridorLevel/BG_corridor.png" id="3_xyj84"]
 [ext_resource type="PackedScene" uid="uid://druh8lp222am" path="res://scenes/CorridorScene/BluePlane.tscn" id="4_blue_plane"]
@@ -21,6 +22,7 @@
 [ext_resource type="Script" uid="uid://baa5qs3i63gng" path="res://scripts/CorridorLevel/tutorial_gate.gd" id="19_0mwhn"]
 [ext_resource type="Script" uid="uid://y5ty023iq2sk" path="res://scripts/CorridorLevel/gravity_hint.gd" id="21_0nns1"]
 [ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://assets/LibraryLevel/PixelifySans-Regular.ttf" id="21_ayqv6"]
+[ext_resource type="AudioStream" uid="uid://bi8thddx0xk60" path="res://assets/CorridorLevel/audio/CorridorBgm.mp3" id="23_4vpsc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0nns1"]
 size = Vector2(36.5, 204)
@@ -33,6 +35,8 @@ size = Vector2(242, 112)
 
 [node name="Level" type="Node2D" unique_id=1487999791]
 script = ExtResource("1_level")
+level_complete_scene = ExtResource("2_0nns1")
+complete_delay = 1.0
 
 [node name="Background" type="Sprite2D" parent="." unique_id=629402145]
 z_index = -100
@@ -291,3 +295,9 @@ theme_override_font_sizes/font_size = 16
 text = "Gravit Shift"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="BGM" type="AudioStreamPlayer" parent="." unique_id=1127039230]
+stream = ExtResource("23_4vpsc")
+volume_db = -6.0
+autoplay = true
+parameters/looping = true

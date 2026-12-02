@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bw10d30ptxbco"]
+
+[ext_resource type="Script" uid="uid://cijigpf53lrb7" path="res://scripts/CorridorLevel/level_complete.gd" id="1_6u4gx"]
+[ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://assets/LibraryLevel/PixelifySans-Regular.ttf" id="2_rt7tf"]
+
+[node name="LevelComplete" type="Control" unique_id=1415696607]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6u4gx")
+level1_scene = "uid://68ymd6gslvnn"
+level2_scene = "uid://cmruu60gmua3j"
+level3_scene = "uid://bqyxnb3d2ar06"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1899004249]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.78431374)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1808377985]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1102897210]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=113848460]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("2_rt7tf")
+theme_override_font_sizes/font_size = 24
+text = "Congratulations on completing the level!"
+
+[node name="BtnLevel1" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1888628404]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_rt7tf")
+theme_override_font_sizes/font_size = 18
+text = "Restart Level 1: Dorm"
+
+[node name="BtnLevel2" type="Button" parent="CenterContainer/VBoxContainer" unique_id=92627526]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_rt7tf")
+theme_override_font_sizes/font_size = 18
+text = "Restart Level 2: Library"
+
+[node name="BtnLevel3" type="Button" parent="CenterContainer/VBoxContainer" unique_id=215759100]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_rt7tf")
+theme_override_font_sizes/font_size = 18
+text = "Restart Level 3: Corridor"

@@ -64,7 +64,8 @@ func _on_dialog_closed() -> void:
 	dialog_panel.visible = false
 
 func _on_level_completed() -> void:
-	complete_panel.visible = true
+	# complete_panel.visible = true
+	pass
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not dialog_panel.visible or _dialog_lock > 0.0:

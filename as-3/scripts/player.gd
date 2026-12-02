@@ -34,6 +34,11 @@ enum WandState { IDLE, AIMING }
 @onready var preview: Node2D = get_node_or_null("WandPreview")
 @onready var _shape: CollisionShape2D = $CollisionShape2D
 
+#角色音效
+@onready var sfx_jump: AudioStreamPlayer = get_node_or_null("SFX_Jump")
+@onready var sfx_hurt: AudioStreamPlayer = get_node_or_null("SFX_Hurt")
+@onready var sfx_aim: AudioStreamPlayer = get_node_or_null("SFX_Aim")
+
 var gravity_dir: Vector2 = Vector2.DOWN
 var facing := 1
 var wand_state: int = WandState.IDLE
@@ -108,43 +113,26 @@ func cast_wand(dir: Vector2) -> Dictionary:
 	var space := get_world_2d().direct_space_state
 	var from := global_position
 	var to := from + dir.normalized() * wand_range
+	var params := PhysicsRayQueryParameters2D.create(from, to, wand_collision_mask)
+	params.exclude = [get_rid()]
+	params.collide_with_areas = false
+	params.collide_with_bodies = true
+	var result := space.intersect_ray(params)
+	if result.is_empty():
+		return {"hit": false, "valid": false, "silent": false, "point": to, "normal": Vector2.ZERO, "collider": null}
 
-	var exclude: Array[RID] = [get_rid()]
-	var final_result: Dictionary = {}
+	var collider: Object = result.get("collider")
+	var valid := collider != null and is_instance_valid(collider) and (collider as Node).is_in_group("blue_plane")
+	# 在 wand_ignore 组里（比如教程门）：命中但静默，不画红 × / 文字
+	var silent := collider != null and is_instance_valid(collider) and (collider as Node).is_in_group("wand_ignore")
 
-	# 最多迭代几次，防止所有可命中物都在 wand_ignore 组里导致死循环
-	for i in 8:
-		var params := PhysicsRayQueryParameters2D.create(from, to, wand_collision_mask)
-		params.exclude = exclude
-		params.collide_with_areas = false
-		params.collide_with_bodies = true
-		var result := space.intersect_ray(params)
-		if result.is_empty():
-			final_result = {}
-			break
-
-		var collider: Object = result.get("collider")
-		if collider != null and is_instance_valid(collider) and (collider as Node).is_in_group("wand_ignore"):
-			if collider is CollisionObject2D:
-				exclude.append((collider as CollisionObject2D).get_rid())
-			else:
-				break
-			continue
-
-		final_result = result
-		break
-
-	if final_result.is_empty():
-		return {"hit": false, "valid": false, "point": to, "normal": Vector2.ZERO, "collider": null}
-
-	var hit_collider: Object = final_result.get("collider")
-	var valid := hit_collider != null and is_instance_valid(hit_collider) and (hit_collider as Node).is_in_group("blue_plane")
 	return {
 		"hit": true,
 		"valid": valid,
-		"point": final_result.get("position", to),
-		"normal": final_result.get("normal", Vector2.ZERO),
-		"collider": hit_collider,
+		"silent": silent,
+		"point": result.get("position", to),
+		"normal": result.get("normal", Vector2.ZERO),
+		"collider": collider,
 	}
 
 # ------------------------------------------------------------------ 魔杖：状态机
@@ -156,11 +144,13 @@ func _hide_preview() -> void:
 func _cancel_aim() -> void:
 	wand_state = WandState.IDLE
 	_hide_preview()
+	_stop_sfx(sfx_aim)
 
 func _start_aim() -> void:
 	if not can_aim():
 		return
 	wand_state = WandState.AIMING
+	_play_sfx(sfx_aim)
 	_refresh_preview()
 
 ## AIMING 期间每帧刷新虚线（不产生任何物理副作用）
@@ -180,12 +170,14 @@ func _refresh_preview() -> void:
 		# 已经站在该平面上时不再显示落点标记，避免标记与角色重叠
 		has_landing = landing.distance_to(global_position) > collision_radius * 2.5
 	preview.visible = true
-	preview.update_path(global_position, cast.hit, cast.valid, cast.point, has_landing, landing, limit_point)
-	
+	preview.update_path(global_position, cast.hit, cast.valid, cast.silent, cast.point, has_landing, landing, limit_point)
+
 ## 松开左键：用松开瞬间的鼠标位置重新判定，有效才执行位移。
 func _release_wand() -> void:
 	wand_state = WandState.IDLE
 	_hide_preview()  # 松开后虚线立即消失，不在位移动画期间残留
+	_stop_sfx(sfx_aim)
+	
 	if is_aim_blocked() or _snapping:
 		return
 	var dir := aim_direction()
@@ -265,6 +257,7 @@ func overlaps_kill_wall(at_position: Vector2) -> bool:
 ## 死亡反馈：角色短暂闪烁（配合 KillWall 的红闪）
 func _on_player_died() -> void:
 	_cancel_aim()
+	_play_sfx(sfx_hurt)
 	if not is_instance_valid(visual):
 		return
 	if _blink_tween != null and _blink_tween.is_valid():
@@ -341,6 +334,7 @@ func _physics_process(delta: float) -> void:
 		_buffer = 0.0
 		_coyote = 0.0
 		jumped = true
+		_play_sfx(sfx_jump)
 
 	if not jumped:
 		along = minf(along + gravity_strength * delta, terminal_speed)
@@ -394,6 +388,16 @@ func _play_anim(name: StringName, force: bool = false) -> void:
 		return
 	if force or anim.animation != name:
 		anim.play(name)
+
+func _play_sfx(p: AudioStreamPlayer) -> void:
+	if p == null or p.stream == null:
+		return
+	p.play()
+	
+func _stop_sfx(p: AudioStreamPlayer) -> void:
+	if p == null:
+		return
+	p.stop()
 
 func _update_animation(side_speed: float) -> void:
 	if anim == null:

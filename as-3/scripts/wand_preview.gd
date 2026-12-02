@@ -13,7 +13,7 @@ extends Node2D
 @export var invalid_marker_color := Color(1.0, 0.28, 0.28, 0.98)
 @export var invalid_marker_size := 10.0
 @export var invalid_marker_line_width := 3.0
-@export_multiline var invalid_warning_text := "Cannot teleport\n(NOT blue platform)"
+@export_multiline var invalid_warning_text := ""
 @export var invalid_warning_alignment := HORIZONTAL_ALIGNMENT_CENTER
 @export var invalid_warning_font_size := 14
 @export var invalid_warning_offset := Vector2(16, 4)
@@ -28,16 +28,18 @@ var _has_valid := false
 var _flash := 0.0
 var _fail := 0.0
 var _hit_valid := false
+var _hit_silent := false
 
 func _ready() -> void:
 	z_index = 5
 	visible = false
 
 ## 每帧由 player.gd 调用：origin=玩家世界坐标，limit_point=射程末端（世界坐标）
-func update_path(origin: Vector2, hit: bool, hit_valid: bool, hit_point: Vector2, has_landing: bool, landing: Vector2, limit_point: Vector2) -> void:
+func update_path(origin: Vector2, hit: bool, hit_valid: bool, hit_silent: bool, hit_point: Vector2, has_landing: bool, landing: Vector2, limit_point: Vector2) -> void:
 	_origin = origin
 	_hit = hit
 	_hit_valid = hit_valid
+	_hit_silent = hit_silent
 	_hit_point = hit_point
 	_has_valid = has_landing
 	_landing = landing
@@ -91,7 +93,7 @@ func _draw() -> void:
 	draw_dashed_line(from, to, col, dash_width, dash_length, true, true)
 	
 	# 命中非蓝色平台：在命中点画红 × 和警告文字
-	if _hit and not _hit_valid:
+	if _hit and not _hit_valid and not _hit_silent:
 		_draw_invalid_target(to_local(_hit_point))
 	if not _has_valid:
 		return
