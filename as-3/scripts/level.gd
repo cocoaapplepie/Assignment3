@@ -3,6 +3,16 @@ extends Node2D
 @onready var game_state: Node = get_tree().get_first_node_in_group("game_state")
 @export var respawn_delay := 0.30
 
+@export_group("Camera Zoom")
+## 教程阶段的小视野（zoom 越大，视野越小）
+@export var tutorial_camera_zoom := Vector2(2.0, 2.0)
+## 教程结束后的正常视野
+@export var default_camera_zoom := Vector2(1.0, 1.0)
+## 放大回正常视野的过渡时长
+@export var camera_zoom_duration := 0.6
+
+var _tutorial_camera_done := false
+
 var _spawn: Marker2D
 var _player: Node2D
 var _keys: Array[Node] = []
@@ -15,6 +25,10 @@ var _completed := false
 func _ready() -> void:
 	_spawn = get_node_or_null("SpawnFromDorm") as Marker2D
 	_camera = get_node_or_null("Camera2D") as Camera2D
+	
+	if _camera != null:
+		_camera.zoom = tutorial_camera_zoom
+	_connect_tutorial_gate.call_deferred()
 
 	_keys.clear()
 	for node in get_tree().get_nodes_in_group("keys"):
@@ -39,6 +53,23 @@ func _bind_player() -> void:
 		_camera.global_position = _player.global_position
 		_camera.rotation = 0.0
 
+func _connect_tutorial_gate() -> void:
+	var gate := get_tree().get_first_node_in_group("tutorial_gate")
+	if gate == null:
+		return
+	if gate.has_signal("tutorial_completed"):
+		if not gate.is_connected("tutorial_completed", _on_tutorial_completed):
+			gate.connect("tutorial_completed", _on_tutorial_completed)
+
+func _on_tutorial_completed() -> void:
+	if _tutorial_camera_done:
+		return
+	_tutorial_camera_done = true
+	if _camera == null:
+		return
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(_camera, "zoom", default_camera_zoom, camera_zoom_duration)
 
 func _process(delta: float) -> void:
 	if _camera != null and _player != null and not _pending_respawn:
