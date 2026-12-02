@@ -108,21 +108,43 @@ func cast_wand(dir: Vector2) -> Dictionary:
 	var space := get_world_2d().direct_space_state
 	var from := global_position
 	var to := from + dir.normalized() * wand_range
-	var params := PhysicsRayQueryParameters2D.create(from, to, wand_collision_mask)
-	params.exclude = [get_rid()]
-	params.collide_with_areas = false
-	params.collide_with_bodies = true
-	var result := space.intersect_ray(params)
-	if result.is_empty():
+
+	var exclude: Array[RID] = [get_rid()]
+	var final_result: Dictionary = {}
+
+	# 最多迭代几次，防止所有可命中物都在 wand_ignore 组里导致死循环
+	for i in 8:
+		var params := PhysicsRayQueryParameters2D.create(from, to, wand_collision_mask)
+		params.exclude = exclude
+		params.collide_with_areas = false
+		params.collide_with_bodies = true
+		var result := space.intersect_ray(params)
+		if result.is_empty():
+			final_result = {}
+			break
+
+		var collider: Object = result.get("collider")
+		if collider != null and is_instance_valid(collider) and (collider as Node).is_in_group("wand_ignore"):
+			if collider is CollisionObject2D:
+				exclude.append((collider as CollisionObject2D).get_rid())
+			else:
+				break
+			continue
+
+		final_result = result
+		break
+
+	if final_result.is_empty():
 		return {"hit": false, "valid": false, "point": to, "normal": Vector2.ZERO, "collider": null}
-	var collider: Object = result.get("collider")
-	var valid := collider != null and is_instance_valid(collider) and (collider as Node).is_in_group("blue_plane")
+
+	var hit_collider: Object = final_result.get("collider")
+	var valid := hit_collider != null and is_instance_valid(hit_collider) and (hit_collider as Node).is_in_group("blue_plane")
 	return {
 		"hit": true,
 		"valid": valid,
-		"point": result.get("position", to),
-		"normal": result.get("normal", Vector2.ZERO),
-		"collider": collider,
+		"point": final_result.get("position", to),
+		"normal": final_result.get("normal", Vector2.ZERO),
+		"collider": hit_collider,
 	}
 
 # ------------------------------------------------------------------ 魔杖：状态机
@@ -158,8 +180,8 @@ func _refresh_preview() -> void:
 		# 已经站在该平面上时不再显示落点标记，避免标记与角色重叠
 		has_landing = landing.distance_to(global_position) > collision_radius * 2.5
 	preview.visible = true
-	preview.update_path(global_position, cast.hit, cast.point, has_landing, landing, limit_point)
-
+	preview.update_path(global_position, cast.hit, cast.valid, cast.point, has_landing, landing, limit_point)
+	
 ## 松开左键：用松开瞬间的鼠标位置重新判定，有效才执行位移。
 func _release_wand() -> void:
 	wand_state = WandState.IDLE

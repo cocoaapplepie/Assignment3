@@ -9,6 +9,16 @@ extends Node2D
 @export var marker_radius := 9.0
 @export var glow_alpha := 0.16
 
+@export_group("Invalid Target")
+@export var invalid_marker_color := Color(1.0, 0.28, 0.28, 0.98)
+@export var invalid_marker_size := 10.0
+@export var invalid_marker_line_width := 3.0
+@export_multiline var invalid_warning_text := "Cannot teleport\n(NOT blue platform)"
+@export var invalid_warning_alignment := HORIZONTAL_ALIGNMENT_CENTER
+@export var invalid_warning_font_size := 14
+@export var invalid_warning_offset := Vector2(16, 4)
+@export var invalid_warning_font: Font
+
 var _origin := Vector2.ZERO
 var _limit := Vector2.ZERO
 var _hit := false
@@ -17,15 +27,17 @@ var _landing := Vector2.ZERO
 var _has_valid := false
 var _flash := 0.0
 var _fail := 0.0
+var _hit_valid := false
 
 func _ready() -> void:
 	z_index = 5
 	visible = false
 
 ## 每帧由 player.gd 调用：origin=玩家世界坐标，limit_point=射程末端（世界坐标）
-func update_path(origin: Vector2, hit: bool, hit_point: Vector2, has_landing: bool, landing: Vector2, limit_point: Vector2) -> void:
+func update_path(origin: Vector2, hit: bool, hit_valid: bool, hit_point: Vector2, has_landing: bool, landing: Vector2, limit_point: Vector2) -> void:
 	_origin = origin
 	_hit = hit
+	_hit_valid = hit_valid
 	_hit_point = hit_point
 	_has_valid = has_landing
 	_landing = landing
@@ -77,7 +89,10 @@ func _draw() -> void:
 
 	# 主虚线（玩家 → 命中点 / 射程末端）
 	draw_dashed_line(from, to, col, dash_width, dash_length, true, true)
-
+	
+	# 命中非蓝色平台：在命中点画红 × 和警告文字
+	if _hit and not _hit_valid:
+		_draw_invalid_target(to_local(_hit_point))
 	if not _has_valid:
 		return
 
@@ -102,3 +117,20 @@ func _draw() -> void:
 	if _flash > 0.0:
 		var fr := r * (1.0 + 2.2 * (1.0 - _flash))
 		draw_arc(p, fr, 0.0, TAU, 32, Color(1.0, 1.0, 0.85, 0.55 * _flash), 3.0, true)
+
+func _draw_invalid_target(p: Vector2) -> void:
+	var r := invalid_marker_size
+	var c := invalid_marker_color
+
+	# 红 ×
+	draw_line(p + Vector2(-r, -r), p + Vector2(r, r), c, invalid_marker_line_width, true)
+	draw_line(p + Vector2(r, -r), p + Vector2(-r, r), c, invalid_marker_line_width, true)
+
+	# 警告文字
+	var font: Font = invalid_warning_font if invalid_warning_font != null else ThemeDB.fallback_font
+	if font == null:
+		return
+	var text_pos := p + invalid_warning_offset
+	var outline := Color(0.0, 0.0, 0.0, 0.85)
+	draw_multiline_string_outline(font, text_pos, invalid_warning_text, invalid_warning_alignment, -1, invalid_warning_font_size, -1, 4, outline)
+	draw_multiline_string(font, text_pos, invalid_warning_text, invalid_warning_alignment, -1, invalid_warning_font_size, -1, c)

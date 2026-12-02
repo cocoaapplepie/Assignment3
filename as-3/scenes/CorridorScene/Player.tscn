@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cocs878nflgxp" path="res://scripts/player.gd" id="1_p25v8"]
 [ext_resource type="Texture2D" uid="uid://bot6qc61c5ena" path="res://assets/CorridorLevel/Player.png" id="2_jkhg7"]
 [ext_resource type="Script" uid="uid://ccnjq35oxjmtw" path="res://scripts/wand_preview.gd" id="3_y03ok"]
+[ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://assets/LibraryLevel/PixelifySans-Regular.ttf" id="4_jkhg7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qu4a1"]
 atlas = ExtResource("2_jkhg7")
@@ -166,6 +167,7 @@ frame_progress = 0.14030053
 [node name="WandPreview" type="Node2D" parent="." unique_id=141361981]
 z_index = 5
 script = ExtResource("3_y03ok")
+invalid_warning_font = ExtResource("4_jkhg7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1309786597]
 shape = SubResource("CapsuleShape2D_opqd1")

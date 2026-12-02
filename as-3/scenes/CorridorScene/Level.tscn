@@ -160,7 +160,7 @@ scale = Vector2(2, 2)
 [node name="Painting1" parent="Paintings" unique_id=862888458 instance=ExtResource("8_painting")]
 position = Vector2(300, 690)
 speaker = "The Talking Portrait · The Dog"
-lines = PackedStringArray("Young man, hold down the left mouse button to aim at the blue plane; when you release the button, the object will snap into place.", "Wherever the dotted line points, that\'s where you\'ll land.")
+lines = PackedStringArray("Hold down the left mouse button to aim at the blue plane.", "When release the button, you will snap into place.", "Please try the platform on the right.\n")
 unlock_keys = 1
 lines_after_unlock = PackedStringArray("Great job—you\'ve already got the first key.", "The blue plane guides you along the wall—don\'t be afraid.")
 
@@ -253,7 +253,7 @@ position = Vector2(1966, 662)
 [node name="TutorialGate" type="Node2D" parent="." unique_id=332597123]
 script = ExtResource("19_0mwhn")
 
-[node name="Gate" type="StaticBody2D" parent="TutorialGate" unique_id=898225415]
+[node name="Gate" type="StaticBody2D" parent="TutorialGate" unique_id=898225415 groups=["wand_ignore"]]
 position = Vector2(588, 763)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TutorialGate/Gate" unique_id=1121298185]
@@ -279,16 +279,15 @@ position = Vector2(-42, 104)
 shape = SubResource("RectangleShape2D_ayqv6")
 
 [node name="GravityShiftLabel" type="Label" parent="FirstBluePlatform" unique_id=965885350]
-visible = false
-offset_left = -59.0
+offset_left = -80.0
 offset_top = 15.0
-offset_right = 54.0
-offset_bottom = 41.0
+offset_right = 80.0
+offset_bottom = 35.0
 theme_override_colors/font_color = Color(0.72156864, 0.9019608, 1, 1)
 theme_override_colors/font_outline_color = Color(0.039215688, 0.050980393, 0.101960786, 1)
 theme_override_constants/outline_size = 5
 theme_override_fonts/font = ExtResource("21_ayqv6")
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 16
 text = "Gravit Shift"
 horizontal_alignment = 1
 vertical_alignment = 1
