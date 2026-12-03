@@ -5,6 +5,7 @@ extends Area2D
 
 @onready var collision: CollisionShape2D = $CollisionShape2D
 @onready var glow: Sprite2D = $Glow
+@onready var magic_SFX: AudioStreamPlayer = $magic
 
 var initial_position: Vector2
 var initial_speed: float
@@ -44,6 +45,7 @@ func _physics_process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("activate_phase"):
+		magic_SFX.play()
 		body.activate_phase()
 		# hide() 会连同子节点 Glow 一起隐藏
 		hide()

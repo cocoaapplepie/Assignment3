@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://bop8ypdak8iay" path="res://scenes/LibraryScene/obstacle_7.tscn" id="15_ofbup"]
 [ext_resource type="PackedScene" uid="uid://c0np5ftswy7qw" path="res://scenes/LibraryScene/obstacle_8.tscn" id="16_kmqoa"]
 [ext_resource type="PackedScene" uid="uid://dxayfdyxw72c8" path="res://scenes/LibraryScene/clock.tscn" id="17_nvjqp"]
+[ext_resource type="AudioStream" uid="uid://cbwjvita52ixn" path="res://assets/LibraryLevel/portal.mp3" id="17_rbm20"]
 [ext_resource type="PackedScene" uid="uid://cagugqq4sr47k" path="res://scenes/LibraryScene/obstacle_9.tscn" id="19_gfhv8"]
 [ext_resource type="AudioStream" uid="uid://catcog8xit0ig" path="res://assets/LibraryLevel/door_open.mp3" id="19_i8asf"]
 [ext_resource type="PackedScene" uid="uid://cgdn5jvlbx3lb" path="res://scenes/LibraryScene/potion.tscn" id="20_qory3"]
@@ -279,6 +280,13 @@ position = Vector2(5954, 2)
 position = Vector2(7190, 131)
 target_portal = NodePath("../Portal2")
 
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Portal" unique_id=1933206542]
+stream = ExtResource("17_rbm20")
+volume_db = 10.0
+autoplay = true
+max_distance = 800.0
+attenuation = 1.0717736
+
 [node name="Portal2" parent="." unique_id=202832805 instance=ExtResource("10_wocei")]
 position = Vector2(7785, 567)
 
@@ -397,6 +405,13 @@ position = Vector2(9046, 336)
 [node name="Portal3" parent="." unique_id=1141122000 node_paths=PackedStringArray("target_portal") instance=ExtResource("10_wocei")]
 position = Vector2(9666, 572)
 target_portal = NodePath("../Portal4")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Portal3" unique_id=746501432]
+stream = ExtResource("17_rbm20")
+volume_db = 10.0
+autoplay = true
+max_distance = 800.0
+attenuation = 1.0717736
 
 [node name="Portal4" parent="." unique_id=1404377143 instance=ExtResource("10_wocei")]
 position = Vector2(10411, 134)

@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bh7um57al01rc"]
 
-[ext_resource type="Script" uid="uid://bsjnerdnbwc28" path="res://script_library/portal.gd" id="1_2mu2i"]
-[ext_resource type="Texture2D" uid="uid://cwyjpdkawcr66" path="res://asset_library/Dimensional_Portal.png" id="2_w5vuq"]
+[ext_resource type="Script" uid="uid://bsjnerdnbwc28" path="res://scripts/LibraryScript/portal.gd" id="1_2mu2i"]
+[ext_resource type="Texture2D" uid="uid://cwyjpdkawcr66" path="res://assets/LibraryLevel/Dimensional_Portal.png" id="2_w5vuq"]
+[ext_resource type="AudioStream" uid="uid://b266pgfgft6qa" path="res://assets/LibraryLevel/teleport.mp3" id="4_foqus"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cfsmh"]
 atlas = ExtResource("2_w5vuq")
@@ -71,5 +72,9 @@ frame_progress = 0.84327334
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1293601998]
 position = Vector2(1, 1)
 shape = SubResource("CapsuleShape2D_pno75")
+
+[node name="teleport" type="AudioStreamPlayer" parent="." unique_id=731343313]
+stream = ExtResource("4_foqus")
+volume_db = 1.0
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

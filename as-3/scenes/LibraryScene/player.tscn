@@ -138,4 +138,4 @@ volume_db = 4.0
 
 [node name="RideSFX" type="AudioStreamPlayer" parent="." unique_id=1910587119]
 stream = ExtResource("7_kjdj8")
-volume_db = 2.0
+volume_db = 8.0
