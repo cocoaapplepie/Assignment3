@@ -122,6 +122,7 @@ top_level = true
 scale = Vector2(3, 3)
 collision_mask = 6
 script = ExtResource("1_g2els")
+climb_speed = 200.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=165418235]
 texture_filter = 1

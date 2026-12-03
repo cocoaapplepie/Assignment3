@@ -773,7 +773,7 @@ jump_off_side_force = 100.0
 
 [node name="Player" parent="." unique_id=931642991 instance=ExtResource("1_ucj8v")]
 z_index = 1
-position = Vector2(2444.0002, 59)
+position = Vector2(44, -287)
 scale = Vector2(2.3, 2.3)
 speed = 380.0
 
