@@ -8,12 +8,22 @@ extends StaticBody2D
 @export var use_player_teleport: bool = true
 ## 传送冷却时间（秒），防止落点紧挨目标点时反复触发
 @export var cooldown: float = 0.35
-## 站上椅子时的交互提示文本
-@export var prompt_text: String = "Press [E] to go downstairs"
+
+@export_group("Floating Prompt Label")
+## 拖入你手动添加的 Label（留空则自动查找子节点 PromptLabel，或 trigger_area 下的 PromptLabel）
+@export var prompt_label: Label
+## 浮动提示文本（默认单个 "E"）
+@export var prompt_text: String = "E"
+## 上下浮动幅度（像素，设为 0 则不浮动）
+@export var float_amplitude: float = 5.0
+## 上下浮动速度（每秒周期数）
+@export var float_speed: float = 2.5
 
 var _player_in_range: bool = false
 var _player_body: Node = null
 var _cooling_down: bool = false
+var _float_time: float = 0.0
+var _base_prompt_pos: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	if trigger_area == null:
@@ -21,6 +31,8 @@ func _ready() -> void:
 			if child is Area2D:
 				trigger_area = child as Area2D
 				break
+
+	_setup_prompt_label()
 
 	if is_instance_valid(trigger_area):
 		if not trigger_area.body_entered.is_connected(_on_body_entered):
@@ -30,14 +42,19 @@ func _ready() -> void:
 	else:
 		push_warning("ChairPortal: 未找到触发用的 Area2D 子节点")
 
+func _process(delta: float) -> void:
+	if float_amplitude <= 0.0:
+		return
+	if not _player_in_range or _cooling_down or not is_instance_valid(prompt_label) or not prompt_label.visible:
+		return
+
+	_float_time += delta * float_speed * TAU
+	prompt_label.position = _base_prompt_pos + Vector2(0.0, sin(_float_time) * float_amplitude)
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not _player_in_range or _cooling_down:
 		return
 	if not event.is_action_pressed("interact"):
-		return
-
-	var gs := _get_game_state()
-	if gs != null and gs.get("dialog_open") == true:
 		return
 
 	if _player_body == null or not is_instance_valid(_player_body):
@@ -47,11 +64,36 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	_cooling_down = true
-	if gs != null and gs.has_method("clear_prompt"):
-		gs.clear_prompt(self)
+	_hide_prompt()
 
 	call_deferred("_teleport_player", _player_body, target_marker.global_position)
 	get_viewport().set_input_as_handled()
+
+func _setup_prompt_label() -> void:
+	if prompt_label == null:
+		prompt_label = get_node_or_null("PromptLabel") as Label
+	if prompt_label == null and is_instance_valid(trigger_area):
+		prompt_label = trigger_area.get_node_or_null("PromptLabel") as Label
+
+	if is_instance_valid(prompt_label):
+		_base_prompt_pos = prompt_label.position
+		if not prompt_text.is_empty():
+			prompt_label.text = prompt_text
+		prompt_label.visible = false
+
+func _show_prompt() -> void:
+	if not is_instance_valid(prompt_label):
+		return
+	if not prompt_text.is_empty():
+		prompt_label.text = prompt_text
+	_float_time = 0.0
+	prompt_label.position = _base_prompt_pos
+	prompt_label.visible = true
+
+func _hide_prompt() -> void:
+	if is_instance_valid(prompt_label):
+		prompt_label.visible = false
+		prompt_label.position = _base_prompt_pos
 
 func _on_body_entered(body: Node) -> void:
 	if not _is_player(body):
@@ -59,10 +101,8 @@ func _on_body_entered(body: Node) -> void:
 	_player_in_range = true
 	_player_body = body
 
-	var gs := _get_game_state()
-	if gs != null and not _cooling_down and gs.get("dialog_open") != true:
-		if gs.has_method("set_prompt"):
-			gs.set_prompt(self, prompt_text)
+	if not _cooling_down:
+		_show_prompt()
 
 func _on_body_exited(body: Node) -> void:
 	if not _is_player(body):
@@ -71,9 +111,7 @@ func _on_body_exited(body: Node) -> void:
 		_player_in_range = false
 		_player_body = null
 
-	var gs := _get_game_state()
-	if gs != null and gs.has_method("clear_prompt"):
-		gs.clear_prompt(self)
+	_hide_prompt()
 
 func _is_player(body: Node) -> bool:
 	if body == null or not is_instance_valid(body):
@@ -102,9 +140,4 @@ func _start_cooldown_timer() -> void:
 	await tree.create_timer(cooldown).timeout
 	_cooling_down = false
 	if _player_in_range and _player_body != null and is_instance_valid(_player_body):
-		var gs := _get_game_state()
-		if gs != null and gs.get("dialog_open") != true and gs.has_method("set_prompt"):
-			gs.set_prompt(self, prompt_text)
-
-func _get_game_state() -> Node:
-	return get_tree().get_first_node_in_group("game_state")
+		_show_prompt()

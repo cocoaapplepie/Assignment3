@@ -2,14 +2,23 @@
 
 [ext_resource type="Texture2D" uid="uid://b0nxe13g38qdw" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Terrain/Tile (1).png" id="1_hpie5"]
 [ext_resource type="Script" uid="uid://bmx0tijf8qppc" path="res://scripts/DormLevel/chain.gd" id="1_yug22"]
+[ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://assets/LibraryLevel/PixelifySans-Regular.ttf" id="3_sgvrl"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yujjy"]
 radius = 8.0
 height = 142.0
 
-[node name="Chain" type="Area2D" unique_id=1440562198]
+[node name="Chain" type="Area2D" unique_id=1440562198 node_paths=PackedStringArray("prompt_label")]
 collision_layer = 8
 script = ExtResource("1_yug22")
+move_distance = 220.0
+grab_y_offset = 110.0
+manual_prompt_mode = true
+prompt_label = NodePath("PromptLabel")
+prompt_offset = Vector2(0, 0)
+prompt_font_size = 12
+float_amplitude = 3.0
+float_speed = 1.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1540914971]
 texture_filter = 1
@@ -20,3 +29,22 @@ region_rect = Rect2(963.80505, 222.63342, 24.19165, 78.7587)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=472795195]
 shape = SubResource("CapsuleShape2D_yujjy")
+
+[node name="PromptLabel" type="Label" parent="." unique_id=774427298]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -23.0
+offset_right = 45.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("3_sgvrl")
+theme_override_font_sizes/font_size = 10
+text = "Hold [E] to grab"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true

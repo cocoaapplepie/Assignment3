@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://bt6025wymrn61" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (3)14.png" id="14_x38vo"]
 [ext_resource type="Texture2D" uid="uid://co7j4iubb5lfw" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (3)15.png" id="15_46165"]
 [ext_resource type="Texture2D" uid="uid://drnqv5om4t7qk" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (3)16.png" id="16_vtlkw"]
+[ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://assets/LibraryLevel/PixelifySans-Regular.ttf" id="18_av1aj"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_yujjy"]
 animations = [{
@@ -78,10 +79,13 @@ animations = [{
 radius = 16.0
 height = 74.0
 
-[node name="TreasureChest" type="Area2D" unique_id=1974058326]
+[node name="TreasureChest" type="Area2D" unique_id=1974058326 node_paths=PackedStringArray("prompt_label", "dialogue_label")]
 collision_layer = 8
 script = ExtResource("1_7tbiv")
-dialogue_text = "Ascend the throne."
+prompt_label = NodePath("PromptLabel")
+dialogue_label = NodePath("DialogueLabel")
+float_amplitude = 3.0
+float_speed = 1.5
 metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=771018710]
@@ -93,3 +97,43 @@ frame_progress = 0.7288508
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1724120667]
 shape = SubResource("CapsuleShape2D_yujjy")
+
+[node name="PromptLabel" type="Label" parent="." unique_id=524715289]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = -62.0
+offset_right = 45.0
+offset_bottom = -39.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("18_av1aj")
+theme_override_font_sizes/font_size = 10
+text = "Press [E]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DialogueLabel" type="Label" parent="." unique_id=1290439867]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -47.5
+offset_top = -62.5
+offset_right = 47.5
+offset_bottom = -39.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("18_av1aj")
+theme_override_font_sizes/font_size = 10
+text = "Ascend the throne."
+horizontal_alignment = 1
+vertical_alignment = 1

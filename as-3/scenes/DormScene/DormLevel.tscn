@@ -485,26 +485,42 @@ region_rect = Rect2(0, -6.03006, 265.00684, 16.03006)
 color = Color(0.35343763, 0.35343757, 0.3534376, 1)
 blend_mode = 1
 
-[node name="MuralLight" parent="." unique_id=2068459544 instance=ExtResource("7_e0ql0")]
-position = Vector2(509, -322)
+[node name="MuralLight" parent="." unique_id=2068459544 node_paths=PackedStringArray("dialog_box") instance=ExtResource("7_e0ql0")]
+position = Vector2(282, -322)
+float_speed = 0.6
+dialog_box = NodePath("../Dorm_HUD/MuralDialogBox")
 
-[node name="MuralWind" parent="." unique_id=2104519396 instance=ExtResource("7_e0ql0")]
+[node name="PromptLabel" parent="MuralLight" index="3" unique_id=872846634]
+visible = false
+
+[node name="MuralWind" parent="." unique_id=2104519396 node_paths=PackedStringArray("dialog_box") instance=ExtResource("7_e0ql0")]
 position = Vector2(731, -322)
 totem_type = 1
+float_speed = 0.6
+dialog_box = NodePath("../Dorm_HUD/MuralDialogBox")
 
 [node name="Sprite2D" parent="MuralWind" index="0" unique_id=1604568423]
 region_rect = Rect2(678.948, 319.74396, 73.53381, 155.41187)
 
-[node name="MuralEarth" parent="." unique_id=498248869 instance=ExtResource("7_e0ql0")]
-position = Vector2(953, -322)
+[node name="PromptLabel" parent="MuralWind" index="3" unique_id=872846634]
+visible = false
+
+[node name="MuralEarth" parent="." unique_id=498248869 node_paths=PackedStringArray("dialog_box") instance=ExtResource("7_e0ql0")]
+position = Vector2(1182, -322)
 totem_type = 2
+float_speed = 0.6
+dialog_box = NodePath("../Dorm_HUD/MuralDialogBox")
 
 [node name="Sprite2D" parent="MuralEarth" index="0" unique_id=1604568423]
 region_rect = Rect2(588.0939, 319.558, 73.53381, 155.41187)
 
+[node name="PromptLabel" parent="MuralEarth" index="3" unique_id=872846634]
+visible = false
+
 [node name="TreasureChest" parent="." unique_id=1974058326 instance=ExtResource("12_lwjke")]
 position = Vector2(185.00002, 179)
 scale = Vector2(1.3, 1.3)
+float_speed = 0.8
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=1643961790]
 collision_layer = 2
@@ -550,6 +566,7 @@ shape = SubResource("RectangleShape2D_yssde")
 position = Vector2(2223, -212.99997)
 scale = Vector2(0.85, 0.85)
 target_marker = NodePath("../FloorOnePortal")
+prompt_text = "Press [E]"
 
 [node name="FloorOnePortal" type="Marker2D" parent="." unique_id=1737989311]
 position = Vector2(2446, 57)
@@ -591,6 +608,7 @@ texture = ExtResource("15_27xpn")
 region_rect = Rect2(452.2995, 335.87933, 55.045044, 80.93735)
 
 [node name="BeamSprite" parent="Trap/Guard4" index="1" unique_id=175824691]
+modulate = Color(1, 0.9490196, 0.6117647, 0.9019608)
 position = Vector2(0, -32)
 scale = Vector2(0.75, 0.5)
 
@@ -612,6 +630,7 @@ texture = ExtResource("15_27xpn")
 region_rect = Rect2(452.2995, 335.87933, 55.045044, 80.93735)
 
 [node name="BeamSprite" parent="Trap/Guard3" index="1" unique_id=175824691]
+modulate = Color(0.9999998, 0.9453103, 0.58531755, 0.9019608)
 position = Vector2(0, -32)
 scale = Vector2(0.75, 0.5)
 
@@ -756,7 +775,7 @@ scale = Vector2(2, 2)
 target_scene_path = "uid://cmruu60gmua3j"
 
 [node name="Stair1" parent="." unique_id=1895219514 instance=ExtResource("18_fnojv")]
-position = Vector2(2354, 204.00002)
+position = Vector2(2332, 204)
 scale = Vector2(1.5, 1.5)
 
 [node name="Sprite2D2" parent="Stair1" index="1" unique_id=1409846083]
@@ -765,15 +784,12 @@ region_rect = Rect2(0, 159.32846, 52.538994, 97.208374)
 
 [node name="Chain" parent="." unique_id=1440562198 instance=ExtResource("21_pqfox")]
 z_index = 1
-position = Vector2(2175.9998, -3.000001)
+position = Vector2(2205, -3.000001)
 scale = Vector2(1.7, 1.7)
-move_distance = 240.0
-grab_y_offset = 115.0
-jump_off_side_force = 100.0
 
 [node name="Player" parent="." unique_id=931642991 instance=ExtResource("1_ucj8v")]
 z_index = 1
-position = Vector2(44, -287)
+position = Vector2(20, -286)
 scale = Vector2(2.3, 2.3)
 speed = 380.0
 
@@ -825,6 +841,7 @@ scale = Vector2(1.2, 1)
 position = Vector2(1555, 632)
 scale = Vector2(1.2, 1)
 
+[editable path="Dorm_HUD"]
 [editable path="MuralLight"]
 [editable path="MuralWind"]
 [editable path="MuralEarth"]
