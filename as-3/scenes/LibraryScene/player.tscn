@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://cdhlwr2h7u2g8" path="res://scripts/LibraryScript/player.gd" id="1_te5hk"]
 [ext_resource type="Texture2D" uid="uid://dy02daun38als" path="res://assets/LibraryLevel/Player（broom）.png" id="2_te5hk"]
 [ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://assets/LibraryLevel/PixelifySans-Regular.ttf" id="3_e12q2"]
+[ext_resource type="Texture2D" uid="uid://bbap6hmmb1ehi" path="res://assets/LibraryLevel/aura.png" id="4_xpkfl"]
+[ext_resource type="AudioStream" uid="uid://dar4fm417f6b1" path="res://assets/LibraryLevel/hit.mp3" id="5_p6ma2"]
+[ext_resource type="AudioStream" uid="uid://bk8h7servqopr" path="res://assets/LibraryLevel/checkpoint.mp3" id="6_kjdj8"]
+[ext_resource type="AudioStream" uid="uid://ugxxa2njin5c" path="res://assets/LibraryLevel/ride.mp3" id="7_kjdj8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_te5hk"]
 atlas = ExtResource("2_te5hk")
@@ -86,6 +90,9 @@ height = 48.0
 [node name="Player" type="CharacterBody2D" unique_id=685727195]
 script = ExtResource("1_te5hk")
 
+[node name="Halo" type="Sprite2D" parent="." unique_id=331754064]
+texture = ExtResource("4_xpkfl")
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1994363156]
 texture_filter = 1
 position = Vector2(0.49999714, -0.49999523)
@@ -120,3 +127,15 @@ horizontal_alignment = 1
 position = Vector2(-33, 39)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_l3ike")
+
+[node name="DeathSFX" type="AudioStreamPlayer" parent="." unique_id=1665966643]
+stream = ExtResource("5_p6ma2")
+volume_db = 1.5
+
+[node name="CheckpointSFX" type="AudioStreamPlayer" parent="." unique_id=1852131044]
+stream = ExtResource("6_kjdj8")
+volume_db = 4.0
+
+[node name="RideSFX" type="AudioStreamPlayer" parent="." unique_id=1910587119]
+stream = ExtResource("7_kjdj8")
+volume_db = 2.0

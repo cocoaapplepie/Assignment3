@@ -21,7 +21,7 @@ position = Vector2(6.198883e-06, 4.7683716e-07)
 scale = Vector2(2.1333334, 2.1333334)
 texture = ExtResource("1_q013b")
 region_enabled = true
-region_rect = Rect2(31.94603, 97.405525, 32.457245, 30.481598)
+region_rect = Rect2(63.383705, 97.58077, 31.863022, 30.481606)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1608638404]
 position = Vector2(-1, 5)

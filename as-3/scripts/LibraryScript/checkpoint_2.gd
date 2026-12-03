@@ -15,5 +15,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.name == "Player":
 	# 直接把玩家的新复活点设为当前存档点的位置
 		body.respawn_position = global_position
+		if body.has_method("play_checkpoint_effect"):
+			body.play_checkpoint_effect()
 	# 可选：为了防止玩家反复触发，触发一次后可以把存档点自己删掉
 		queue_free()

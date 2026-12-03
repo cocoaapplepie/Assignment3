@@ -1,9 +1,17 @@
 extends CharacterBody2D
 
+@onready var death_sfx: AudioStreamPlayer = $DeathSFX
+@onready var checkpoint_sfx: AudioStreamPlayer = $CheckpointSFX
+@onready var ride_sfx: AudioStreamPlayer = $RideSFX
 @export var walk_speed = 150.0  # 平地走路速度
 @export var speed = 300.0       # 骑扫帚飞行速度
 @export var move = 200.0        # 上下移动速度
 @export var control_guide: Control
+@export var jump_velocity = -420.0  # 起跳初速度（负数向上，可根据手感微调）
+@export var gravity = 980.0         # 行走阶段的重力
+@onready var checkpoint_halo: Sprite2D = $Halo
+var halo_base_scale: Vector2
+var halo_tween: Tween
 
 # 定义三个状态：走路去拿扫帚 -> 骑上扫帚等空格 -> 正式飞行
 enum State { WALK_TO_BROOM, WAIT_FOR_SPACE, FLYING, DYING}
@@ -20,6 +28,9 @@ func _ready() -> void:
 	start_label.hide()
 	if control_guide:
 		control_guide.hide() # 确保平地走路阶段不显示
+	if checkpoint_halo:
+		halo_base_scale = checkpoint_halo.scale
+		checkpoint_halo.hide()
 	anim_sprite.animation = "walk"
 	anim_sprite.stop()
 	
@@ -30,17 +41,27 @@ func _physics_process(delta: float) -> void:
 			velocity = Vector2.ZERO
 			move_and_slide()
 		State.WALK_TO_BROOM:
+			# 1. 不在地面时施加重力下落
+			if not is_on_floor():
+				velocity.y += gravity * delta
+			
+			# 2. 在地面时按空格（ui_accept）起跳
+			if is_on_floor() and Input.is_action_just_pressed("ui_accept"):
+				velocity.y = jump_velocity
+			
+			# 3. 左右移动与动画控制
 			var x_direction = Input.get_axis("move_left", "move_right")
 			velocity.x = walk_speed * x_direction
-			velocity.y = 0
 			
-			if x_direction != 0:
-				anim_sprite.flip_h = x_direction < 0 # 往左走时自动翻转朝向
+			if not is_on_floor():
+				anim_sprite.stop()
+				anim_sprite.frame = 1 # 滞空时定格在跨步帧
+			elif x_direction != 0:
+				anim_sprite.flip_h = x_direction < 0
 				anim_sprite.play("walk")
 			else:
-				# 没按方向键时停在站立帧（如果你后续切了专门的 idle 动画，这里改成 anim_sprite.play("idle") 即可）
 				anim_sprite.stop()
-				anim_sprite.frame = 1
+				anim_sprite.frame = 0
 				
 			move_and_slide()
 			
@@ -72,6 +93,7 @@ func _physics_process(delta: float) -> void:
 
 # 碰到悬浮扫帚时由 BroomPickup 调用
 func mount_broom() -> void:
+	ride_sfx.play()
 	if current_state == State.WALK_TO_BROOM:
 		current_state = State.WAIT_FOR_SPACE
 		respawn_position = global_position
@@ -99,6 +121,7 @@ func die() -> void:
 		
 	current_state = State.DYING
 	velocity = Vector2.ZERO
+	death_sfx.play()
 	
 	# 先取消半透明药水效果，确保闪烁效果清晰可见
 	deactivate_phase()
@@ -122,3 +145,25 @@ func die() -> void:
 	deactivate_phase()
 	get_tree().call_group("potions", "reset_potion")
 	get_tree().call_group("resettable", "reset_and_pause")
+
+func play_checkpoint_effect() -> void:
+	checkpoint_sfx.play()
+	if not checkpoint_halo:
+		return
+		
+	# 防止连续触发时动画冲突
+	if halo_tween:
+		halo_tween.kill()
+		
+	# 重置光晕状态：从基准大小的 0.5 倍开始，完全不透明
+	checkpoint_halo.scale = halo_base_scale * 0.5
+	checkpoint_halo.modulate.a = 1.0
+	checkpoint_halo.show()
+	
+	# 0.65 秒内同时放大到基准大小的 2.5 倍并渐隐至全透明
+	halo_tween = create_tween().set_parallel(true)
+	halo_tween.tween_property(checkpoint_halo, "scale", halo_base_scale * 2.0, 0.65).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	halo_tween.tween_property(checkpoint_halo, "modulate:a", 0.0, 0.65)
+	
+	# 动画播放完毕后自动隐藏
+	halo_tween.chain().tween_callback(checkpoint_halo.hide)

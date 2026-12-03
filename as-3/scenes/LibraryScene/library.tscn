@@ -23,8 +23,10 @@
 [ext_resource type="PackedScene" uid="uid://c0np5ftswy7qw" path="res://scenes/LibraryScene/obstacle_8.tscn" id="16_kmqoa"]
 [ext_resource type="PackedScene" uid="uid://dxayfdyxw72c8" path="res://scenes/LibraryScene/clock.tscn" id="17_nvjqp"]
 [ext_resource type="PackedScene" uid="uid://cagugqq4sr47k" path="res://scenes/LibraryScene/obstacle_9.tscn" id="19_gfhv8"]
+[ext_resource type="AudioStream" uid="uid://catcog8xit0ig" path="res://assets/LibraryLevel/door_open.mp3" id="19_i8asf"]
 [ext_resource type="PackedScene" uid="uid://cgdn5jvlbx3lb" path="res://scenes/LibraryScene/potion.tscn" id="20_qory3"]
 [ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://assets/LibraryLevel/PixelifySans-Regular.ttf" id="25_ckjtr"]
+[ext_resource type="AudioStream" uid="uid://basky7sdauc7o" path="res://assets/LibraryLevel/level2_background.mp3" id="26_o0h4n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h5tmg"]
 size = Vector2(200, 295.5)
@@ -75,6 +77,9 @@ corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ocv7"]
+size = Vector2(689, 236)
 
 [node name="Library" type="Node2D" unique_id=999200595]
 
@@ -318,6 +323,10 @@ region_rect = Rect2(800.3622, 254.54398, 27.798645, 81.89334)
 position = Vector2(1, -154.375)
 shape = SubResource("RectangleShape2D_o7pdq")
 
+[node name="OpenSFX" type="AudioStreamPlayer" parent="DoorMechanism" unique_id=1246522229]
+stream = ExtResource("19_i8asf")
+volume_db = 4.0
+
 [node name="DoorMechanism2" type="Node2D" parent="." unique_id=1332318656]
 position = Vector2(8088, -1)
 script = ExtResource("12_6oxy5")
@@ -363,6 +372,10 @@ script = ExtResource("14_c6fhj")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DoorMechanism2/Checkpoint2" unique_id=1344554743]
 shape = SubResource("RectangleShape2D_wn3v7")
 script = SubResource("GDScript_gfhv8")
+
+[node name="OpenSFX" type="AudioStreamPlayer" parent="DoorMechanism2" unique_id=737651140]
+stream = ExtResource("19_i8asf")
+volume_db = 4.0
 
 [node name="Obstacle2" parent="." unique_id=1501869012 instance=ExtResource("5_eee03")]
 position = Vector2(11080, 600)
@@ -454,6 +467,16 @@ theme_override_fonts/font = ExtResource("25_ckjtr")
 text = "↓"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=819041853]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=824820143]
+position = Vector2(340.5, 530)
+shape = SubResource("RectangleShape2D_1ocv7")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1543073225]
+stream = ExtResource("26_o0h4n")
+autoplay = true
 
 [connection signal="body_entered" from="EndRestrict" to="EndRestrict" method="_on_body_entered"]
 [connection signal="body_entered" from="BroomPickup" to="BroomPickup" method="_on_body_entered"]
