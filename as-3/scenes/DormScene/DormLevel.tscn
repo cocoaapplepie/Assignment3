@@ -1,24 +1,26 @@
 [gd_scene format=3 uid="uid://68ymd6gslvnn"]
 
 [ext_resource type="Script" uid="uid://6jqcfvpkbxd" path="res://scripts/DormLevel/game_state.gd" id="1_8xr78"]
-[ext_resource type="Texture2D" uid="uid://b67v5h60ladm4" path="res://assets/DormLevel/Gothic Library – 2D Pixel Art Asset Pack/Terrain/Tile (4).png" id="1_lgojk"]
 [ext_resource type="PackedScene" uid="uid://bc332m1jqaule" path="res://scenes/DormScene/dorm_hud.tscn" id="1_ptgrm"]
 [ext_resource type="PackedScene" uid="uid://r2mypk4lfdxm" path="res://scenes/DormScene/player.tscn" id="1_ucj8v"]
 [ext_resource type="PackedScene" uid="uid://yo4mewmfrjsq" path="res://scenes/DormScene/ladder.tscn" id="2_sdr0d"]
 [ext_resource type="Texture2D" uid="uid://dyvt2vhhxhrvj" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Terrain/Tile (3).png" id="2_thgrg"]
 [ext_resource type="PackedScene" uid="uid://cw0hw338bgej1" path="res://scenes/DormScene/guard.tscn" id="3_632sb"]
 [ext_resource type="Texture2D" uid="uid://b1wcdfthpqdw4" path="res://assets/DormLevel/Dark Castle Interior – 2D Pixel Art Platformer Asset Pack/Terrain/Terrain (24x24) (4).png" id="3_cdfdn"]
+[ext_resource type="Texture2D" uid="uid://ctn23yqf7c55b" path="res://assets/DormLevel/Dark Castle Platformer – 2D Pixel Art Asset Pack/Terrain/Tile (3).png" id="3_lwjke"]
 [ext_resource type="Texture2D" uid="uid://b6qhtve6ntbuv" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Terrain/Tile (4).png" id="3_yssde"]
+[ext_resource type="Texture2D" uid="uid://4iuc4uk46y0u" path="res://assets/DormLevel/Dark Castle Platformer – 2D Pixel Art Asset Pack/Terrain/Tile (1).png" id="4_27xpn"]
 [ext_resource type="PackedScene" uid="uid://bn6r8i3xih8s2" path="res://scenes/DormScene/monitor.tscn" id="4_a0rbf"]
 [ext_resource type="Texture2D" uid="uid://cmtjlfcbmaht" path="res://assets/DormLevel/Dark Castle Interior – 2D Pixel Art Platformer Asset Pack/Test Map.png" id="4_yssde"]
 [ext_resource type="PackedScene" uid="uid://cj3y2np8iy8xm" path="res://scenes/DormScene/portal_1.tscn" id="6_n162c"]
 [ext_resource type="PackedScene" uid="uid://cmun787dum1w8" path="res://scenes/DormScene/mural.tscn" id="7_e0ql0"]
 [ext_resource type="Texture2D" uid="uid://cvwce2qb7i7h" path="res://assets/DormLevel/Dark Castle Interior – 2D Pixel Art Platformer Asset Pack/Test Map 2-1.png" id="8_nl8nm"]
-[ext_resource type="Texture2D" uid="uid://twtape6h8l28" path="res://assets/DormLevel/Tilesetv3.png" id="9_2dsfa"]
 [ext_resource type="PackedScene" uid="uid://cqh5preq6hai4" path="res://scenes/DormScene/monitor_2.tscn" id="9_bpp5d"]
 [ext_resource type="PackedScene" uid="uid://bmv2pfkfdmme7" path="res://scenes/DormScene/portal_floor_2.tscn" id="11_tyexg"]
+[ext_resource type="PackedScene" uid="uid://bvafued16u4em" path="res://scenes/DormScene/treasure_chest.tscn" id="12_lwjke"]
 [ext_resource type="PackedScene" uid="uid://die16xfxrqxf" path="res://scenes/DormScene/portal_floor_1.tscn" id="12_pp3n3"]
 [ext_resource type="PackedScene" uid="uid://cncd4h8bqh77e" path="res://scenes/DormScene/candle_1.tscn" id="13_24ple"]
+[ext_resource type="Texture2D" uid="uid://va033rqws162" path="res://assets/DormLevel/Gothic Library – 2D Pixel Art Asset Pack/Terrain/Tile (1).png" id="15_27xpn"]
 [ext_resource type="PackedScene" uid="uid://b610o7urfu5tr" path="res://scenes/DormScene/light.tscn" id="16_d4oa5"]
 [ext_resource type="PackedScene" uid="uid://ce6whmie4mnhs" path="res://scenes/DormScene/candle_2.tscn" id="18_ay8mu"]
 [ext_resource type="PackedScene" uid="uid://ctv4ull754p82" path="res://scenes/DormScene/stair_1.tscn" id="18_fnojv"]
@@ -33,14 +35,35 @@
 [ext_resource type="PackedScene" uid="uid://bejd6bcjqcss3" path="res://scenes/DormScene/moving_platform.tscn" id="28_467sw"]
 [ext_resource type="PackedScene" uid="uid://dbxu7oa0xyqi7" path="res://scenes/DormScene/platform.tscn" id="29_wv255"]
 
+[sub_resource type="Gradient" id="Gradient_qm5is"]
+offsets = PackedFloat32Array(0, 0.5690141, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0.90000004, 0.025840001, 0.03876, 0.050708726, 0.6)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_yujjy"]
+gradient = SubResource("Gradient_qm5is")
+
+[sub_resource type="Gradient" id="Gradient_27xpn"]
+offsets = PackedFloat32Array(0, 0.14366198, 1)
+colors = PackedColorArray(0, 0, 0, 0.6, 0, 0, 0, 0.90000004, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_27xpn"]
+gradient = SubResource("Gradient_27xpn")
+
+[sub_resource type="Gradient" id="Gradient_ygehu"]
+offsets = PackedFloat32Array(0, 0.8676056, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.050708726, 0.03876, 0.050708726, 0.90000004, 0.06100855, 0.03876, 0.06100855, 0.6)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_eugn2"]
+gradient = SubResource("Gradient_ygehu")
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_24ple"]
-size = Vector2(2548, 36.5)
+size = Vector2(2528, 36.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bpp5d"]
 size = Vector2(2780.5, 35)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pp3n3"]
-size = Vector2(2576, 38)
+size = Vector2(2576, 39)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xc8ti"]
 size = Vector2(2844.5, 42)
@@ -50,9 +73,6 @@ size = Vector2(30, 1542.75)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yssde"]
 size = Vector2(69, 1531)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yujjy"]
-size = Vector2(40, 26)
 
 [node name="DormLevel" type="Node2D" unique_id=821790003]
 
@@ -66,25 +86,25 @@ script = ExtResource("1_8xr78")
 [node name="BottomLevel" type="Sprite2D" parent="DormBackground" unique_id=1490231895]
 z_index = -10
 texture_filter = 1
-position = Vector2(684.2222, 653.50006)
-scale = Vector2(2.6037033, 2.6037035)
-texture = ExtResource("1_lgojk")
+position = Vector2(504.3916, 708.72504)
+scale = Vector2(2.3, 2.3)
+texture = ExtResource("3_lwjke")
 
 [node name="BottomLevel3" type="Sprite2D" parent="DormBackground" unique_id=318748409]
-z_index = -10
+modulate = Color(0.049776644, 0.049776644, 0.049776636, 1)
 texture_filter = 1
-position = Vector2(783.4485, 1094.2672)
-scale = Vector2(2.8092675, 9.648853)
-texture = ExtResource("1_lgojk")
-region_enabled = true
+position = Vector2(1249.5, 1123.5)
+scale = Vector2(15.675782, 396.99997)
+texture = SubResource("GradientTexture1D_yujjy")
 region_rect = Rect2(0, 239.26718, 960, 30.732819)
 
 [node name="BottomLevel2" type="Sprite2D" parent="DormBackground" unique_id=1742555743]
 z_index = -10
 texture_filter = 1
-position = Vector2(3184.9998, 653.5)
-scale = Vector2(2.604, 2.604)
-texture = ExtResource("1_lgojk")
+position = Vector2(1608.0001, 708.725)
+scale = Vector2(2.3, 2.3)
+texture = ExtResource("3_lwjke")
+region_rect = Rect2(0, 0, 479.06482, 270)
 metadata/_aseprite_wizard_interface_config_ = {
 "animation_section": true,
 "layer_section": true,
@@ -110,13 +130,65 @@ metadata/_aseprite_wizard_interface_config_ = {
 "slice_section": true
 }
 
-[node name="Door" type="Sprite2D" parent="DormBackground/BottomLevel2" unique_id=619256928]
-modulate = Color(0.8750814, 1, 0.88134474, 1)
-position = Vector2(-410.5222, 60.099854)
-scale = Vector2(1.5, 3)
-texture = ExtResource("9_2dsfa")
+[node name="BottomLevel4" type="Sprite2D" parent="DormBackground" unique_id=1443712711]
+z_index = -10
+texture_filter = 1
+position = Vector2(2711.0002, 708.725)
+scale = Vector2(2.3, 2.3)
+texture = ExtResource("3_lwjke")
+region_rect = Rect2(0, 0, 369, 270)
+metadata/_aseprite_wizard_interface_config_ = {
+"animation_section": true,
+"layer_section": true,
+"output_section": true,
+"pending_changes": {
+"convert_fps_field": 60.0,
+"convert_ms_field": 16.0,
+"convert_to_fps": false,
+"embed_tex": true,
+"i_mode": 0,
+"keep_anim_length": false,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"player": "",
+"scale": "1.0",
+"slice": "",
+"source": "",
+"source_uid": -1
+},
+"slice_section": true
+}
+
+[node name="Sprite2D2" type="Sprite2D" parent="DormBackground" unique_id=1202164247]
+position = Vector2(2590.072, 485.00037)
+scale = Vector2(3.3852, 3.3852)
+texture = ExtResource("4_27xpn")
 region_enabled = true
-region_rect = Rect2(121.42572, 722.112, 29.142853, 29.676147)
+region_rect = Rect2(0, 160.5145, 66.23175, 95.20354)
+
+[node name="Sprite2D2" type="Sprite2D" parent="DormBackground/Sprite2D2" unique_id=269676034]
+position = Vector2(0, 87.57861)
+scale = Vector2(0.99999994, 0.8677306)
+texture = ExtResource("4_27xpn")
+region_enabled = true
+region_rect = Rect2(0, 160.5145, 66.23175, 95.20354)
+
+[node name="Sprite2D4" type="Sprite2D" parent="DormBackground/Sprite2D2" unique_id=1762391408]
+position = Vector2(-810.60846, -0.00010681152)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("4_27xpn")
+region_enabled = true
+region_rect = Rect2(29.52208, 160.76468, 66.23175, 95.20354)
+
+[node name="Sprite2D5" type="Sprite2D" parent="DormBackground/Sprite2D2" unique_id=1849810339]
+position = Vector2(-810.60876, 89.38951)
+scale = Vector2(0.99999994, 0.8793588)
+texture = ExtResource("4_27xpn")
+region_enabled = true
+region_rect = Rect2(29.52208, 160.76468, 66.23175, 95.20354)
 
 [node name="TopLevel" type="Sprite2D" parent="DormBackground" unique_id=1683068663]
 z_index = -10
@@ -213,13 +285,104 @@ metadata/_aseprite_wizard_interface_config_ = {
 }
 }
 
-[node name="TopLevel4" type="Sprite2D" parent="DormBackground" unique_id=1432423048]
+[node name="TopLevel5" type="Sprite2D" parent="DormBackground" unique_id=1196117472]
 z_index = -10
 texture_filter = 1
-position = Vector2(3144, -329)
-scale = Vector2(1.765625, 1.765625)
-texture = ExtResource("3_yssde")
-region_rect = Rect2(0, 0, 743.8889, 320)
+position = Vector2(2583, -462.47202)
+scale = Vector2(3.3, 3.3)
+texture = ExtResource("21_tyexg")
+region_enabled = true
+region_rect = Rect2(0.35847473, 168.05357, 63.629578, 82.102646)
+metadata/_aseprite_wizard_interface_config_ = {
+"layer_section": false,
+"pending_changes": {
+"convert_fps_field": 60.0,
+"convert_ms_field": 16.0,
+"convert_to_fps": false,
+"embed_tex": true,
+"i_mode": 0,
+"keep_anim_length": false,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"player": "",
+"scale": "1.0",
+"slice": "",
+"source": "res://assets/DormLevel/Cute Royal Castle Platformer – 2D Pixel Art Asset Pack/Props/Aseprite/Prop (9).aseprite",
+"source_uid": 1015811977903962796
+}
+}
+
+[node name="TopLevel7" type="Sprite2D" parent="DormBackground" unique_id=1326325019]
+z_index = -10
+texture_filter = 1
+position = Vector2(-63.575, -471.35)
+scale = Vector2(3.3, 3.3)
+texture = ExtResource("21_tyexg")
+region_enabled = true
+region_rect = Rect2(83.58319, 168.48285, 11.31337, 82.102646)
+metadata/_aseprite_wizard_interface_config_ = {
+"layer_section": false,
+"pending_changes": {
+"convert_fps_field": 60.0,
+"convert_ms_field": 16.0,
+"convert_to_fps": false,
+"embed_tex": true,
+"i_mode": 0,
+"keep_anim_length": false,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"player": "",
+"scale": "1.0",
+"slice": "",
+"source": "res://assets/DormLevel/Cute Royal Castle Platformer – 2D Pixel Art Asset Pack/Props/Aseprite/Prop (9).aseprite",
+"source_uid": 1015811977903962796
+}
+}
+
+[node name="TopLevel8" type="Sprite2D" parent="DormBackground" unique_id=2026115024]
+z_index = -10
+texture_filter = 1
+position = Vector2(-64, -282)
+scale = Vector2(3.3, 3.3)
+texture = ExtResource("21_tyexg")
+region_enabled = true
+region_rect = Rect2(83.58319, 168.48285, 11.31337, 82.102646)
+metadata/_aseprite_wizard_interface_config_ = {
+"layer_section": false,
+"pending_changes": {
+"convert_fps_field": 60.0,
+"convert_ms_field": 16.0,
+"convert_to_fps": false,
+"embed_tex": true,
+"i_mode": 0,
+"keep_anim_length": false,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"player": "",
+"scale": "1.0",
+"slice": "",
+"source": "res://assets/DormLevel/Cute Royal Castle Platformer – 2D Pixel Art Asset Pack/Props/Aseprite/Prop (9).aseprite",
+"source_uid": 1015811977903962796
+}
+}
+
+[node name="TopLevel6" type="Sprite2D" parent="DormBackground" unique_id=629324633]
+z_index = -10
+texture_filter = 1
+position = Vector2(2584, -282.00003)
+scale = Vector2(3.3, 3.3)
+texture = ExtResource("21_tyexg")
+region_enabled = true
+region_rect = Rect2(0.35847473, 168.05357, 63.629578, 82.102646)
 metadata/_aseprite_wizard_interface_config_ = {
 "layer_section": false,
 "pending_changes": {
@@ -258,65 +421,75 @@ texture = ExtResource("8_nl8nm")
 region_enabled = true
 region_rect = Rect2(812, 153.5, 132, 140)
 
-[node name="Sprite2D4" type="Sprite2D" parent="DormBackground/MidLevel" unique_id=354200320]
-position = Vector2(1535.3475, -0.08432627)
-scale = Vector2(0.99369115, 0.99369085)
+[node name="Sprite2D6" type="Sprite2D" parent="DormBackground/MidLevel" unique_id=1203777427]
+position = Vector2(1132.0304, -91.26526)
+scale = Vector2(0.97207254, 0.86236364)
 texture = ExtResource("8_nl8nm")
 region_enabled = true
-region_rect = Rect2(47.677933, 122.04578, 898.05804, 383.0019)
+region_rect = Rect2(812, 153.5, 132, 140)
 
-[node name="Sprite2D" type="Sprite2D" parent="DormBackground/MidLevel/Sprite2D4" unique_id=1297125938]
+[node name="Sprite2D7" type="Sprite2D" parent="DormBackground/MidLevel" unique_id=495125588]
+position = Vector2(-829.8179, -53.47558)
+scale = Vector2(1.0352417, 1.0711341)
+texture = ExtResource("8_nl8nm")
+region_enabled = true
+region_rect = Rect2(812, 162.15909, 132, 131.34091)
+
+[node name="Sprite2D9" type="Sprite2D" parent="DormBackground/MidLevel" unique_id=1707113336]
+position = Vector2(-817.0102, -127.63415)
+scale = Vector2(0.8591584, 0.9795762)
+texture = ExtResource("8_nl8nm")
+region_enabled = true
+region_rect = Rect2(812, 162.15909, 132, 47.234177)
+
+[node name="Sprite2D8" type="Sprite2D" parent="DormBackground/MidLevel" unique_id=180248646]
+position = Vector2(-810.40204, 79.2531)
+scale = Vector2(1.3736362, 1.2939284)
+texture = ExtResource("8_nl8nm")
+region_enabled = true
+region_rect = Rect2(812, 195.17218, 132, 98.32782)
+
+[node name="Sprite2D4" type="Sprite2D" parent="DormBackground/MidLevel" unique_id=354200320]
+z_index = 10
+position = Vector2(1142.5823, -5.3867226)
+scale = Vector2(1.5124708, 1.5124708)
+texture = ExtResource("3_cdfdn")
+region_enabled = true
+region_rect = Rect2(23.691086, 119.38687, 24.98198, 192.69879)
+
+[node name="Sprite2D5" type="Sprite2D" parent="DormBackground/MidLevel" unique_id=1671862355]
+z_index = 10
+position = Vector2(-1028.8336, -7.925318)
+scale = Vector2(1.7760264, 1.512)
+texture = ExtResource("3_cdfdn")
+region_enabled = true
+region_rect = Rect2(23.691086, 119.38687, 24.98198, 192.69879)
+
+[node name="Sprite2D" type="Sprite2D" parent="DormBackground/MidLevel" unique_id=1677378061]
+z_index = 10
 texture_filter = 1
-position = Vector2(-392.23303, -33.41279)
-scale = Vector2(1.9350712, 1.9350713)
-texture = ExtResource("3_cdfdn")
-region_enabled = true
-region_rect = Rect2(375.38745, 131.50131, 69.85919, 61.600403)
+position = Vector2(1457.8793, 181.09332)
+scale = Vector2(10.393824, 23.51588)
+texture = SubResource("GradientTexture2D_27xpn")
+region_rect = Rect2(0, 0, 10, 10)
 
-[node name="MidLevel2" type="Sprite2D" parent="DormBackground" unique_id=1716653884]
-position = Vector2(-480, 8.000004)
-scale = Vector2(2.1321244, 2.6979167)
-texture = ExtResource("3_cdfdn")
-region_enabled = true
-region_rect = Rect2(71.85452, 0, 193.07132, 96.45289)
-
-[node name="MidLevel2" type="Sprite2D" parent="DormBackground/MidLevel2" unique_id=1645430574]
-position = Vector2(0.2049942, 80.803085)
-scale = Vector2(0.9984791, 1)
-texture = ExtResource("3_cdfdn")
-region_enabled = true
-region_rect = Rect2(71.85452, 0, 193.07132, 96.45289)
-
-[node name="MidLevel3" type="Sprite2D" parent="DormBackground/MidLevel2" unique_id=1846573334]
-position = Vector2(24.388817, 116.50193)
-scale = Vector2(0.9969606, 1.0405407)
-texture = ExtResource("3_cdfdn")
-region_enabled = true
-region_rect = Rect2(407.87613, 47.66224, 144.29654, 24.493507)
-
-[node name="MidLevel4" type="Sprite2D" parent="DormBackground/MidLevel2" unique_id=1294770851]
-position = Vector2(-0.96435, -40.59511)
-scale = Vector2(0.81951565, 0.9160197)
-texture = ExtResource("3_cdfdn")
-region_enabled = true
-region_rect = Rect2(407.01178, 2.548254, 237.85077, 19.850445)
-
-[node name="MidLevel5" type="Sprite2D" parent="DormBackground/MidLevel2" unique_id=855969212]
-position = Vector2(84.63374, 37.48044)
-scale = Vector2(1.1049886, 1.3805525)
-texture = ExtResource("3_cdfdn")
-region_enabled = true
-region_rect = Rect2(287.15515, 0.0057296753, 25.1857, 96.356995)
+[node name="Sprite2D" type="Sprite2D" parent="DormBackground" unique_id=1189321802]
+z_index = 10
+texture_filter = 1
+position = Vector2(-417.2419, 342.5)
+scale = Vector2(2.9003272, 1886.9998)
+texture = SubResource("GradientTexture1D_eugn2")
+region_rect = Rect2(0, -6.03006, 265.00684, 16.03006)
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=18339732]
 color = Color(0.35343763, 0.35343757, 0.3534376, 1)
 blend_mode = 1
 
 [node name="MuralLight" parent="." unique_id=2068459544 instance=ExtResource("7_e0ql0")]
-position = Vector2(44, -322)
+position = Vector2(509, -322)
 
 [node name="MuralWind" parent="." unique_id=2104519396 instance=ExtResource("7_e0ql0")]
-position = Vector2(511, -322)
+position = Vector2(731, -322)
 totem_type = 1
 
 [node name="Sprite2D" parent="MuralWind" index="0" unique_id=1604568423]
@@ -329,12 +502,16 @@ totem_type = 2
 [node name="Sprite2D" parent="MuralEarth" index="0" unique_id=1604568423]
 region_rect = Rect2(588.0939, 319.558, 73.53381, 155.41187)
 
+[node name="TreasureChest" parent="." unique_id=1974058326 instance=ExtResource("12_lwjke")]
+position = Vector2(185.00002, 179)
+scale = Vector2(1.3, 1.3)
+
 [node name="Ground" type="StaticBody2D" parent="." unique_id=1643961790]
 collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="Ground" unique_id=196927183]
-position = Vector2(1234, 307)
+position = Vector2(1224, 307)
 shape = SubResource("RectangleShape2D_24ple")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Ground" unique_id=99104265]
@@ -342,7 +519,7 @@ position = Vector2(1244.75, 940)
 shape = SubResource("RectangleShape2D_bpp5d")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Ground" unique_id=798852261]
-position = Vector2(1222, -128)
+position = Vector2(1222, -128.5)
 shape = SubResource("RectangleShape2D_pp3n3")
 
 [node name="Ceiling" type="StaticBody2D" parent="." unique_id=2108552776]
@@ -366,11 +543,11 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=151653455]
-position = Vector2(-72, 185)
+position = Vector2(-80, 185)
 shape = SubResource("RectangleShape2D_yssde")
 
 [node name="Portal_Floor1" parent="." unique_id=1129550054 node_paths=PackedStringArray("target_marker") instance=ExtResource("12_pp3n3")]
-position = Vector2(2222.9998, -211.99998)
+position = Vector2(2223, -212.99997)
 scale = Vector2(0.85, 0.85)
 target_marker = NodePath("../FloorOnePortal")
 
@@ -381,20 +558,18 @@ position = Vector2(2446, 57)
 position = Vector2(28, 212)
 target_marker = NodePath("../FloorTwoPortal")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="PortalFloor2" unique_id=268021539]
-position = Vector2(173, 64)
-shape = SubResource("RectangleShape2D_yujjy")
-
 [node name="FloorTwoPortal" type="Marker2D" parent="." unique_id=1628014805]
-position = Vector2(86, 533)
+position = Vector2(55, 532)
 
 [node name="Trap" type="Node" parent="." unique_id=1500103408]
 
 [node name="Guard" parent="Trap" unique_id=516193150 instance=ExtResource("3_632sb")]
-position = Vector2(716, 826)
+position = Vector2(737, 826)
+pulse_speed = 1.8
 
 [node name="Guard2" parent="Trap" unique_id=1756390786 instance=ExtResource("3_632sb")]
-position = Vector2(870, 826)
+position = Vector2(924, 825)
+pulse_speed = 1.8
 
 [node name="Sprite2D" parent="Trap/Guard2" index="0" unique_id=535795154]
 region_rect = Rect2(808.8025, 319.82767, 45.6922, 95.99545)
@@ -405,12 +580,54 @@ position = Vector2(-1, -32)
 [node name="BeamArea" parent="Trap/Guard2" index="2" unique_id=1246754965]
 position = Vector2(-5, 2)
 
+[node name="Guard4" parent="Trap" unique_id=352755542 instance=ExtResource("3_632sb")]
+position = Vector2(2016, 821)
+pulse_speed = 1.8
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Trap/Guard4" index="0" unique_id=535795154]
+position = Vector2(0, 17)
+texture = ExtResource("15_27xpn")
+region_rect = Rect2(452.2995, 335.87933, 55.045044, 80.93735)
+
+[node name="BeamSprite" parent="Trap/Guard4" index="1" unique_id=175824691]
+position = Vector2(0, -32)
+scale = Vector2(0.75, 0.5)
+
+[node name="BeamArea" parent="Trap/Guard4" index="2" unique_id=1246754965]
+position = Vector2(-5, 2)
+
+[node name="CollisionShape2D" parent="Trap/Guard4/BeamArea" index="0" unique_id=1390508915]
+position = Vector2(5, -29)
+scale = Vector2(1.5, 1)
+
+[node name="Guard3" parent="Trap" unique_id=2081486244 instance=ExtResource("3_632sb")]
+position = Vector2(1857, 821)
+pulse_speed = 1.8
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" parent="Trap/Guard3" index="0" unique_id=535795154]
+position = Vector2(0, 17)
+texture = ExtResource("15_27xpn")
+region_rect = Rect2(452.2995, 335.87933, 55.045044, 80.93735)
+
+[node name="BeamSprite" parent="Trap/Guard3" index="1" unique_id=175824691]
+position = Vector2(0, -32)
+scale = Vector2(0.75, 0.5)
+
+[node name="BeamArea" parent="Trap/Guard3" index="2" unique_id=1246754965]
+position = Vector2(-5, 2)
+
+[node name="CollisionShape2D" parent="Trap/Guard3/BeamArea" index="0" unique_id=1390508915]
+position = Vector2(5, -29)
+scale = Vector2(1.5, 1)
+
 [node name="Monitor" parent="Trap" unique_id=1175314538 instance=ExtResource("4_a0rbf")]
-position = Vector2(2353, -330)
+position = Vector2(2353, -331)
 min_angle = 70.0
 
 [node name="Monitor2" parent="Trap" unique_id=1690425074 instance=ExtResource("9_bpp5d")]
-position = Vector2(1642, -327)
+position = Vector2(1642, -328)
 min_angle = 0.0
 max_angle = 100.0
 
@@ -432,12 +649,7 @@ max_pulse = 0.85
 pulse_speed = 3.0
 
 [node name="Light4" parent="Trap" unique_id=1479198098 instance=ExtResource("16_d4oa5")]
-position = Vector2(2284, 10)
-scale = Vector2(0.7, 0.7)
-pulse_speed = 2.0
-
-[node name="Light5" parent="Trap" unique_id=1325386120 instance=ExtResource("16_d4oa5")]
-position = Vector2(2680, 22)
+position = Vector2(2284, 6.0000014)
 scale = Vector2(0.7, 0.7)
 pulse_speed = 2.0
 
@@ -446,17 +658,13 @@ position = Vector2(1367.9999, 105.99999)
 scale = Vector2(1.1, 1.1)
 
 [node name="Light3" parent="Trap" unique_id=1034504964 instance=ExtResource("16_d4oa5")]
-position = Vector2(2122, 10)
+position = Vector2(2122, 6)
 scale = Vector2(0.7, 0.7)
 pulse_speed = 2.0
 
 [node name="Light8" parent="Trap" unique_id=576235296 instance=ExtResource("16_d4oa5")]
 texture_filter = 1
 position = Vector2(24, 23)
-
-[node name="Light9" parent="Trap" unique_id=799191440 instance=ExtResource("16_d4oa5")]
-position = Vector2(-108, 269)
-pulse_speed = 2.0
 
 [node name="Candle2" parent="Trap" unique_id=1795238432 instance=ExtResource("13_24ple")]
 position = Vector2(546, 269)
@@ -466,68 +674,56 @@ position = Vector2(308.00003, 8.000001)
 scale = Vector2(1.6, 1.6)
 
 [node name="Chandelier" parent="Trap" unique_id=487382942 instance=ExtResource("19_hkute")]
-position = Vector2(634, 438.00003)
+position = Vector2(557.00006, 477.00003)
 scale = Vector2(1.3, 1.3)
 
 [node name="Chandelier2" parent="Trap" unique_id=1745160997 instance=ExtResource("19_hkute")]
-position = Vector2(1770.0001, 439.00003)
+position = Vector2(1661.0001, 478)
 scale = Vector2(1.3, 1.3)
 
 [node name="GhostFire" parent="Trap" unique_id=1302246740 instance=ExtResource("20_18c4w")]
-position = Vector2(179, 713)
+position = Vector2(185, 698)
 
 [node name="GhostFire3" parent="Trap" unique_id=66571788 instance=ExtResource("20_18c4w")]
-position = Vector2(1235, 830)
+position = Vector2(1180, 819)
 
 [node name="GhostFire9" parent="Trap" unique_id=1330708040 instance=ExtResource("20_18c4w")]
-position = Vector2(1725, 828)
+position = Vector2(1602, 818)
 
 [node name="GhostFire8" parent="Trap" unique_id=420588367 instance=ExtResource("20_18c4w")]
-position = Vector2(1847, 830)
-
-[node name="GhostFire10" parent="Trap" unique_id=1402858108 instance=ExtResource("20_18c4w")]
-position = Vector2(1975, 830)
-
-[node name="GhostFire12" parent="Trap" unique_id=1011285550 instance=ExtResource("20_18c4w")]
-position = Vector2(2544, 829)
+position = Vector2(1729, 818)
 
 [node name="GhostFire4" parent="Trap" unique_id=1352473311 instance=ExtResource("20_18c4w")]
-position = Vector2(1055, 832)
+position = Vector2(1046, 818)
 
 [node name="GhostFire5" parent="Trap" unique_id=1422139688 instance=ExtResource("20_18c4w")]
-position = Vector2(1428, 685)
+position = Vector2(1313, 686)
 
 [node name="GhostFire6" parent="Trap" unique_id=537175994 instance=ExtResource("20_18c4w")]
-position = Vector2(1553, 686)
+position = Vector2(1464, 686)
 
 [node name="GhostFire7" parent="Trap" unique_id=2038357625 instance=ExtResource("20_18c4w")]
 z_index = 1
-position = Vector2(1488, 803)
-
-[node name="GhostFire2" parent="Trap" unique_id=874297784 instance=ExtResource("20_18c4w")]
-position = Vector2(-390, 733)
-
-[node name="GhostFire11" parent="Trap" unique_id=179173832 instance=ExtResource("20_18c4w")]
-position = Vector2(2681, 713)
-
-[node name="DoorKeeper" parent="Trap" unique_id=1838086447 instance=ExtResource("27_22ivm")]
-position = Vector2(-391, 847)
-scale = Vector2(2, 2)
-
-[node name="DoorKeeper5" parent="Trap" unique_id=1164112484 instance=ExtResource("27_22ivm")]
-position = Vector2(2683, 847)
-scale = Vector2(2, 2)
+position = Vector2(374, 698)
 
 [node name="DoorKeeper2" parent="Trap" unique_id=1391993550 instance=ExtResource("27_22ivm")]
-position = Vector2(180, 832.99994)
+position = Vector2(185, 831.9999)
 scale = Vector2(1.7, 1.7)
 
 [node name="Sprite2D" parent="Trap/DoorKeeper2" index="0" unique_id=1169623040]
 texture = ExtResource("21_tyexg")
 region_rect = Rect2(321.0011, 310.5958, 58.0065, 105.46323)
 
+[node name="DoorKeeper5" parent="Trap" unique_id=1838086447 instance=ExtResource("27_22ivm")]
+position = Vector2(374.99994, 831.9999)
+scale = Vector2(1.7, 1.7)
+
+[node name="Sprite2D" parent="Trap/DoorKeeper5" index="0" unique_id=1169623040]
+texture = ExtResource("21_tyexg")
+region_rect = Rect2(321.0011, 310.5958, 58.0065, 105.46323)
+
 [node name="DoorKeeper3" parent="Trap" unique_id=1857539683 instance=ExtResource("27_22ivm")]
-position = Vector2(1418, 823.99994)
+position = Vector2(1299, 822.99994)
 scale = Vector2(1.7, 1.7)
 
 [node name="Sprite2D" parent="Trap/DoorKeeper3" index="0" unique_id=1169623040]
@@ -535,7 +731,7 @@ texture = ExtResource("21_tyexg")
 region_rect = Rect2(383.88647, 300.01962, 67.00659, 116.77402)
 
 [node name="DoorKeeper4" parent="Trap" unique_id=438882348 instance=ExtResource("27_22ivm")]
-position = Vector2(1559.9999, 824.99994)
+position = Vector2(1473.9996, 824.99994)
 scale = Vector2(1.7, 1.7)
 
 [node name="Sprite2D" parent="Trap/DoorKeeper4" index="0" unique_id=1169623040]
@@ -551,69 +747,74 @@ position = Vector2(505, 87)
 
 [node name="Ladder" parent="." unique_id=1705180750 instance=ExtResource("2_sdr0d")]
 z_index = 1
-position = Vector2(607, 769.00006)
+position = Vector2(538, 768.00006)
 scale = Vector2(0.54, 0.54)
 
 [node name="Portal1" parent="." unique_id=1478664647 instance=ExtResource("6_n162c")]
-position = Vector2(2108, 836)
-scale = Vector2(3, 3)
+position = Vector2(2266, 840)
+scale = Vector2(2, 2)
 target_scene_path = "uid://cmruu60gmua3j"
 
 [node name="Stair1" parent="." unique_id=1895219514 instance=ExtResource("18_fnojv")]
 position = Vector2(2354, 204.00002)
 scale = Vector2(1.5, 1.5)
 
+[node name="Sprite2D2" parent="Stair1" index="1" unique_id=1409846083]
+position = Vector2(78.333374, 8.25)
+region_rect = Rect2(0, 159.32846, 52.538994, 97.208374)
+
 [node name="Chain" parent="." unique_id=1440562198 instance=ExtResource("21_pqfox")]
 z_index = 1
-position = Vector2(2175.9998, 3.9999995)
+position = Vector2(2175.9998, -3.000001)
 scale = Vector2(1.7, 1.7)
-move_distance = 280.0
-grab_y_offset = 120.0
+move_distance = 240.0
+grab_y_offset = 115.0
 jump_off_side_force = 100.0
 
 [node name="Player" parent="." unique_id=931642991 instance=ExtResource("1_ucj8v")]
 z_index = 1
-position = Vector2(9.999999, -239.00002)
+position = Vector2(2444.0002, 59)
 scale = Vector2(2.3, 2.3)
-one_floor_height = 500.0
-two_floor_height = 1000.0
+speed = 380.0
 
 [node name="MovingPlatform" parent="." unique_id=819268801 instance=ExtResource("28_467sw")]
-position = Vector2(425, 571)
+position = Vector2(361, 575)
 collision_layer = 2
+move_offset = Vector2(140, 0)
 move_speed = 80.0
 wait_time = 1.0
 
 [node name="MovingPlatform2" parent="." unique_id=371357560 instance=ExtResource("28_467sw")]
-position = Vector2(1706, 571)
+position = Vector2(1671, 571)
 collision_layer = 2
 move_speed = 80.0
 wait_time = 1.0
 
-[node name="MovingPlatform1" parent="." unique_id=1574783540 instance=ExtResource("28_467sw")]
-position = Vector2(1051, 631)
+[node name="MovingPlatform3" parent="." unique_id=1361259 instance=ExtResource("28_467sw")]
+position = Vector2(1894, 632)
 collision_layer = 2
-move_offset = Vector2(180, 0)
+move_offset = Vector2(100, 0)
+move_speed = 80.0
+wait_time = 1.0
+
+[node name="MovingPlatform1" parent="." unique_id=1574783540 instance=ExtResource("28_467sw")]
+position = Vector2(1048, 630)
+collision_layer = 2
+move_offset = Vector2(120, 0)
 wait_time = 1.0
 
 [node name="Platform" parent="." unique_id=196005855 instance=ExtResource("29_wv255")]
-position = Vector2(85, 630)
-
-[node name="Platform7" parent="." unique_id=1231062160 instance=ExtResource("29_wv255")]
-position = Vector2(2018, 630)
-
-[node name="Platform8" parent="." unique_id=304202849 instance=ExtResource("29_wv255")]
-position = Vector2(2201, 630)
+position = Vector2(56, 630)
 
 [node name="Platform2" parent="." unique_id=1492296234 instance=ExtResource("29_wv255")]
-position = Vector2(268, 631)
+position = Vector2(245, 630)
 
 [node name="Platform3" parent="." unique_id=1163779877 instance=ExtResource("29_wv255")]
-position = Vector2(728, 631)
+position = Vector2(660, 630)
 scale = Vector2(1.2, 1)
 
 [node name="Platform4" parent="." unique_id=85571547 instance=ExtResource("29_wv255")]
-position = Vector2(862, 631)
+position = Vector2(794, 630)
 scale = Vector2(1.2, 1)
 
 [node name="Platform5" parent="." unique_id=1918054946 instance=ExtResource("29_wv255")]
@@ -628,8 +829,10 @@ scale = Vector2(1.2, 1)
 [editable path="MuralWind"]
 [editable path="MuralEarth"]
 [editable path="Trap/Guard2"]
-[editable path="Trap/DoorKeeper"]
-[editable path="Trap/DoorKeeper5"]
+[editable path="Trap/Guard4"]
+[editable path="Trap/Guard3"]
 [editable path="Trap/DoorKeeper2"]
+[editable path="Trap/DoorKeeper5"]
 [editable path="Trap/DoorKeeper3"]
 [editable path="Trap/DoorKeeper4"]
+[editable path="Stair1"]

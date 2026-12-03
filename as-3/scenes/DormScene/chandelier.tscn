@@ -83,12 +83,6 @@ radius = 124.004036
 
 [node name="Chandelier" type="Node2D" unique_id=487382942]
 script = ExtResource("1_erdbv")
-flicker_max_alpha = 0.5
-flicker_frequency = 3.0
-flicker_scale_jitter = 0.08
-normal_duration = 4.0
-pre_flicker_duration = 0.5
-recover_flicker_duration = 1.5
 
 [node name="LampAnim" type="AnimatedSprite2D" parent="." unique_id=1455008844]
 texture_filter = 1

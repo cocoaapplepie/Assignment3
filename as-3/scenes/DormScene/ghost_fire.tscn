@@ -84,6 +84,7 @@ texture_filter = 1
 script = ExtResource("1_wxg7v")
 
 [node name="FireAnim" type="AnimatedSprite2D" parent="." unique_id=1455277811]
+modulate = Color(1.184884, 0.9014497, 0.74191105, 1)
 texture_filter = 1
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_yujjy")
@@ -96,11 +97,10 @@ frame_progress = 0.59814507
 position = Vector2(0, 9)
 
 [node name="LightSprite" parent="Light" index="0" unique_id=95340440]
-modulate = Color(0.7586608, 1.3227625, 1.7189995, 1)
+modulate = Color(1.2676506, 1.2788315, 0.79172486, 1)
 texture = ExtResource("17_2w5dl")
 
 [node name="CollisionShape2D" parent="Light/Area2D" parent_id_path=PackedInt32Array(1053804369, 146885249) index="0" unique_id=903483298]
-visible = false
 shape = SubResource("CircleShape2D_bslif")
 
 [editable path="Light"]

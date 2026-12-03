@@ -9,21 +9,21 @@ enum LanternState { NORMAL, FLICKER_PRE, BLACKOUT, FLICKER_RECOVER }
 @export var extra_swing_angle: float = 0.03
 ## 闪烁时灯光透明度下限与上限
 @export var flicker_min_alpha: float = 0.08
-@export var flicker_max_alpha: float = 0.85
+@export var flicker_max_alpha: float = 0.5
 ## 闪烁频率（每秒明灭次数）
-@export var flicker_frequency: float = 12.0
+@export var flicker_frequency: float = 3.0
 ## 闪烁时灯光缩放轻微波动幅度
-@export var flicker_scale_jitter: float = 0.06
+@export var flicker_scale_jitter: float = 0.08
 
 @export_group("Cycle Durations & Pass Hazard")
-## 正常亮灯持续时间（秒）
-@export var normal_duration: float = 2.6
-## 黑屏前的闪烁时长（秒，此阶段不可通过）
-@export var pre_flicker_duration: float = 1.4
-## 闪烁后黑屏安全窗口时长（秒，固定 2.0s 可按需微调；此阶段可安全通过）
+## 正常亮灯持续时间（秒，不可通过）
+@export var normal_duration: float = 4.0
+## 黑屏前的闪烁时长（秒，不可通过）
+@export var pre_flicker_duration: float = 0.5
+## 闪烁后黑屏安全窗口时长（秒，仅此阶段可安全通过）
 @export var blackout_duration: float = 2.0
-## 黑屏后再闪时长（秒，默认 1.0s 后恢复 NORMAL；此阶段不可通过）
-@export var recover_flicker_duration: float = 1.0
+## 黑屏后再闪时长（秒，恢复 NORMAL 前的闪烁，此阶段不可通过）
+@export var recover_flicker_duration: float = 1.5
 ## 玩家在不可通过阶段被拦截/命中后的冷却时间（秒）
 @export var block_cooldown: float = 0.6
 
@@ -75,9 +75,9 @@ func _process(delta: float) -> void:
 	_update_visuals(delta)
 	_check_players_in_zone()
 
-## 仅在完全黑屏（熄灭）时允许安全通过；常亮与两次闪烁期间均不可通过
+## 仅在完全黑屏（熄灭）时允许安全通过；常亮与前后两次闪烁期间均不可通过
 func is_safe_to_pass() -> bool:
-	return _state == LanternState.BLACKOUT or _state == LanternState.FLICKER_RECOVER
+	return _state == LanternState.BLACKOUT
 
 func is_flickering() -> bool:
 	return _state == LanternState.FLICKER_PRE or _state == LanternState.FLICKER_RECOVER

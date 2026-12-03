@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ejpq5qlmr0f7" path="res://assets/DormLevel/stuff_8.png" id="2_hpu12"]
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_lgojk"]
-points = PackedVector2Array(-31, -274, 97, -274, 27, 283, -101, 283)
+points = PackedVector2Array(-31, -279, 97, -280, 30, 283, -102, 285)
 
 [node name="Ladder" type="Area2D" unique_id=1705180750]
 collision_layer = 8

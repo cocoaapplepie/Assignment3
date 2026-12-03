@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://bvafued16u4em"]
+
+[ext_resource type="Script" uid="uid://drb0umilmjiwu" path="res://scripts/DormLevel/treasure_chest.gd" id="1_7tbiv"]
+[ext_resource type="Texture2D" uid="uid://dcl50xnoy4ajk" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (3)1.png" id="1_74bnb"]
+[ext_resource type="Texture2D" uid="uid://d2mrnsj8m2keq" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (3)2.png" id="2_7tbiv"]
+[ext_resource type="Texture2D" uid="uid://b1o47kycab48m" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (3)3.png" id="3_av1aj"]
+[ext_resource type="Texture2D" uid="uid://da8llvtxfwiqt" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (3)4.png" id="4_qapil"]
+[ext_resource type="Texture2D" uid="uid://bdvm2sl8ruf7i" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (3)5.png" id="5_6rbq1"]
+[ext_resource type="Texture2D" uid="uid://bdkepfw8vmki8" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (3)6.png" id="6_yqmym"]
+[ext_resource type="Texture2D" uid="uid://ds1drsj8h2f7w" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (3)7.png" id="7_pb826"]
+[ext_resource type="Texture2D" uid="uid://bvl8ebpjttqhg" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (3)8.png" id="8_hjt6b"]
+[ext_resource type="Texture2D" uid="uid://q0l27ncg2ppc" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (3)9.png" id="9_bhjwv"]
+[ext_resource type="Texture2D" uid="uid://cw66guf15ydwo" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (3)10.png" id="10_omd8g"]
+[ext_resource type="Texture2D" uid="uid://t2yx4ku2huxo" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (3)11.png" id="11_42avp"]
+[ext_resource type="Texture2D" uid="uid://dc8hmvmsdlbjk" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (3)12.png" id="12_dcswp"]
+[ext_resource type="Texture2D" uid="uid://0btfnlx4yyrw" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (3)13.png" id="13_0t1jw"]
+[ext_resource type="Texture2D" uid="uid://bt6025wymrn61" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (3)14.png" id="14_x38vo"]
+[ext_resource type="Texture2D" uid="uid://co7j4iubb5lfw" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (3)15.png" id="15_46165"]
+[ext_resource type="Texture2D" uid="uid://drnqv5om4t7qk" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (3)16.png" id="16_vtlkw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yujjy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_74bnb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_7tbiv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_av1aj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qapil")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_6rbq1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_yqmym")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_pb826")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_hjt6b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_bhjwv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_omd8g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_42avp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_dcswp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_0t1jw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_x38vo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_46165")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_vtlkw")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yujjy"]
+radius = 16.0
+height = 74.0
+
+[node name="TreasureChest" type="Area2D" unique_id=1974058326]
+collision_layer = 8
+script = ExtResource("1_7tbiv")
+dialogue_text = "Ascend the throne."
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=771018710]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_yujjy")
+autoplay = "default"
+frame = 14
+frame_progress = 0.7288508
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1724120667]
+shape = SubResource("CapsuleShape2D_yujjy")
