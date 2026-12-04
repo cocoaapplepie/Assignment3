@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://61g6ohl0favy" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (2)15.png" id="15_lotln"]
 [ext_resource type="Texture2D" uid="uid://cid8p5hyceeux" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (2)16.png" id="16_emjb2"]
 [ext_resource type="Texture2D" uid="uid://b00hfksuo13ap" path="res://assets/DormLevel/shape_a.png" id="17_ycg2i"]
+[ext_resource type="AudioStream" uid="uid://dliu0tp1kpitm" path="res://assets/DormLevel/music/LightBuzz.mp3" id="19_q5slc"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_yujjy"]
 animations = [{
@@ -81,8 +82,13 @@ blend_mode = 1
 [sub_resource type="CircleShape2D" id="CircleShape2D_yujjy"]
 radius = 124.004036
 
-[node name="Chandelier" type="Node2D" unique_id=487382942]
+[node name="Chandelier" type="Node2D" unique_id=487382942 node_paths=PackedStringArray("sfx_player")]
 script = ExtResource("1_erdbv")
+flicker_sfx = ExtResource("19_q5slc")
+min_volume_db = -10.0
+max_volume_db = 0.0
+audible_distance = 400.0
+sfx_player = NodePath("AudioStreamPlayer")
 
 [node name="LampAnim" type="AnimatedSprite2D" parent="." unique_id=1455008844]
 texture_filter = 1
@@ -104,3 +110,7 @@ texture = ExtResource("17_ycg2i")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PassZoneArea" unique_id=756659673]
 position = Vector2(0, 27)
 shape = SubResource("CircleShape2D_yujjy")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=256657200]
+stream = ExtResource("19_q5slc")
+parameters/looping = true

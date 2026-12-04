@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dvwsaweunle7p" path="res://scripts/DormLevel/portal_1.gd" id="1_5ghl2"]
 [ext_resource type="Texture2D" uid="uid://twtape6h8l28" path="res://assets/DormLevel/Tilesetv3.png" id="2_5ghl2"]
+[ext_resource type="AudioStream" uid="uid://b266pgfgft6qa" path="res://assets/LibraryLevel/teleport.mp3" id="2_dctro"]
 [ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://assets/LibraryLevel/PixelifySans-Regular.ttf" id="3_voblm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vjahr"]
@@ -9,10 +10,8 @@ size = Vector2(47, 73)
 
 [node name="Portal1" type="Area2D" unique_id=1478664647 node_paths=PackedStringArray("prompt_label")]
 script = ExtResource("1_5ghl2")
+portal_sfx = ExtResource("2_dctro")
 prompt_label = NodePath("PromptLabel")
-prompt_text = "Press [E]"
-float_amplitude = 3.0
-float_speed = 1.0
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=162796290]

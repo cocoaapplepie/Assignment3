@@ -22,7 +22,6 @@ region_rect = Rect2(528.30695, 179.70209, 23.976624, 12.607437)
 
 [node name="Light" type="Node2D" parent="." unique_id=990592717]
 script = ExtResource("2_578ua")
-detection_mask = 7
 
 [node name="LightSprite" type="Sprite2D" parent="Light" unique_id=614794025]
 modulate = Color(0.98039216, 0.9372549, 0.54901963, 0.8)

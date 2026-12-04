@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://hhfkqp0j7x85" path="res://scripts/DormLevel/portal_floor_1.gd" id="1_ba15d"]
 [ext_resource type="Texture2D" uid="uid://twtape6h8l28" path="res://assets/DormLevel/Tilesetv3.png" id="1_f15dy"]
+[ext_resource type="AudioStream" uid="uid://b266pgfgft6qa" path="res://assets/LibraryLevel/teleport.mp3" id="2_0v5yw"]
 [ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://assets/LibraryLevel/PixelifySans-Regular.ttf" id="3_1x6qf"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ba15d"]
@@ -10,7 +11,9 @@ height = 156.0
 
 [node name="Portal_Floor1" type="Area2D" unique_id=1129550054 node_paths=PackedStringArray("prompt_label")]
 script = ExtResource("1_ba15d")
+portal_sfx = ExtResource("2_0v5yw")
 prompt_label = NodePath("PromptLabel")
+prompt_text = "Press [E]"
 float_amplitude = 3.0
 float_speed = 1.0
 metadata/_edit_group_ = true

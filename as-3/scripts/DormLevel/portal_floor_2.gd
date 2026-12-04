@@ -9,6 +9,14 @@ extends StaticBody2D
 ## 传送冷却时间（秒），防止落点紧挨目标点时反复触发
 @export var cooldown: float = 0.35
 
+@export_group("Portal SFX")
+## 按 E 触发传送时播放的音效
+@export var portal_sfx: AudioStream
+## 音效音量（dB）
+@export var sfx_volume_db: float = -3.0
+## 可选：手动指定 AudioStreamPlayer 节点（留空则自动查找或创建）
+@export var sfx_player: AudioStreamPlayer
+
 @export_group("Floating Prompt Label")
 ## 拖入你手动添加的 Label（留空则自动查找子节点 PromptLabel，或 trigger_area 下的 PromptLabel）
 @export var prompt_label: Label
@@ -26,6 +34,8 @@ var _float_time: float = 0.0
 var _base_prompt_pos: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
+	_setup_sfx_player()
+
 	if trigger_area == null:
 		for child in get_children():
 			if child is Area2D:
@@ -65,9 +75,28 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	_cooling_down = true
 	_hide_prompt()
+	_play_portal_sfx()
 
 	call_deferred("_teleport_player", _player_body, target_marker.global_position)
 	get_viewport().set_input_as_handled()
+
+func _setup_sfx_player() -> void:
+	if sfx_player == null:
+		sfx_player = get_node_or_null("SFXPlayer") as AudioStreamPlayer
+	if not is_instance_valid(sfx_player):
+		sfx_player = AudioStreamPlayer.new()
+		sfx_player.name = "SFXPlayer"
+		add_child(sfx_player)
+	sfx_player.volume_db = sfx_volume_db
+
+func _play_portal_sfx() -> void:
+	if portal_sfx == null:
+		return
+	if not is_instance_valid(sfx_player):
+		_setup_sfx_player()
+	sfx_player.volume_db = sfx_volume_db
+	sfx_player.stream = portal_sfx
+	sfx_player.play()
 
 func _setup_prompt_label() -> void:
 	if prompt_label == null:

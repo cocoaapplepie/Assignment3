@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://243wajq0bsm" path="res://scripts/DormLevel/player.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://bot6qc61c5ena" path="res://assets/CorridorLevel/Player.png" id="2_rykjf"]
+[ext_resource type="AudioStream" uid="uid://dsav5x3ehj3w8" path="res://assets/CorridorLevel/audio/jump.mp3" id="3_vojb7"]
+[ext_resource type="AudioStream" uid="uid://dar4fm417f6b1" path="res://assets/LibraryLevel/hit.mp3" id="4_w7fgn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yujjy"]
 size = Vector2(33.35757, 27.666668)
@@ -123,6 +125,10 @@ scale = Vector2(3, 3)
 collision_mask = 6
 script = ExtResource("1_g2els")
 climb_speed = 200.0
+jump_sfx = ExtResource("3_vojb7")
+die_sfx = ExtResource("4_w7fgn")
+jump_volume_db = 0.0
+die_volume_db = -6.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=165418235]
 texture_filter = 1
@@ -143,3 +149,10 @@ zoom = Vector2(1.2, 1.2)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1114864774]
 libraries/ = SubResource("AnimationLibrary_dqkch")
+
+[node name="JumpAudio" type="AudioStreamPlayer" parent="." unique_id=884806843]
+stream = ExtResource("3_vojb7")
+
+[node name="DieAudio" type="AudioStreamPlayer" parent="." unique_id=2137710181]
+stream = ExtResource("4_w7fgn")
+volume_db = -6.0

@@ -7,6 +7,14 @@ enum TotemType { LIGHT, WIND, EARTH }
 @export var speaker_name: String = ""
 @export_multiline var dialog_text: String = ""
 
+@export_group("Interaction SFX")
+## 按 E 打开壁画弹窗时播放的音效
+@export var interact_sfx: AudioStream
+## 音效音量（dB）
+@export var sfx_volume_db: float = -5.0
+## 可选：手动指定 AudioStreamPlayer 节点（留空则自动查找或创建）
+@export var sfx_player: AudioStreamPlayer
+
 @export_group("Prompt Settings (Manual Supported)")
 ## 勾选后：完全使用你在编辑器里摆好的位置、大小、字体与样式，脚本不覆盖 position 与字号
 @export var manual_prompt_mode: bool = true
@@ -56,6 +64,7 @@ func _ready() -> void:
 		body_exited.connect(_on_body_exited)
 
 	_apply_default_totem_content()
+	_setup_sfx_player()
 	_setup_prompt_label()
 	_setup_dialog_box()
 	_setup_glow_sprite()
@@ -73,6 +82,26 @@ func _process(delta: float) -> void:
 	else:
 		prompt_label.reset_size()
 		prompt_label.position = prompt_offset + Vector2(0.0, y_offset) - prompt_label.size * 0.5
+
+func _setup_sfx_player() -> void:
+	if sfx_player == null:
+		sfx_player = get_node_or_null("AudioStreamPlayer") as AudioStreamPlayer
+	if sfx_player == null:
+		sfx_player = get_node_or_null("SFXPlayer") as AudioStreamPlayer
+	if not is_instance_valid(sfx_player):
+		sfx_player = AudioStreamPlayer.new()
+		sfx_player.name = "AudioStreamPlayer"
+		add_child(sfx_player)
+	sfx_player.volume_db = sfx_volume_db
+
+func _play_interact_sfx() -> void:
+	if interact_sfx == null:
+		return
+	if not is_instance_valid(sfx_player):
+		_setup_sfx_player()
+	sfx_player.volume_db = sfx_volume_db
+	sfx_player.stream = interact_sfx
+	sfx_player.play()
 
 func _setup_prompt_label() -> void:
 	if prompt_label == null:
@@ -197,6 +226,7 @@ func _open_custom_dialog() -> void:
 	_dialog_visible = true
 	_hide_prompt()
 	_set_glow_active(true)
+	_play_interact_sfx()
 
 	if is_instance_valid(dialog_box):
 		if is_instance_valid(speaker_label):

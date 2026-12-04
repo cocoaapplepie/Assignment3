@@ -19,6 +19,20 @@ extends Node2D
 ## 暴露在有效月光下多久触发死亡
 @export var expose_grace_time: float = 0.12
 
+@export_group("Proximity SFX")
+## 玩家靠近 Moonlight 时播放的音效（不依赖碰撞体进入）
+@export var proximity_sfx: AudioStream
+## 在可听范围内是否循环播放（持续环境/月光音效建议 true；单次提示音设为 false）
+@export var loop_while_near: bool = true
+## 刚好进入可听距离时的最小音量（dB）
+@export var min_volume_db: float = -24.0
+## 贴近 Moonlight 时的最大音量（dB）
+@export var max_volume_db: float = -4.0
+## 能听到声音的最大距离（像素）
+@export var audible_distance: float = 360.0
+## 可选：手动指定 AudioStreamPlayer2D 或 AudioStreamPlayer 节点（留空则自动查找或创建）
+@export var proximity_audio: Node
+
 @onready var raycast: RayCast2D = $RayCast2D
 @onready var moon_light: Sprite2D = get_node_or_null("MoonLight")
 
@@ -26,6 +40,7 @@ var _player_in_window: CharacterBody2D = null
 var _pulse_time: float = 0.0
 var _exposed_timer: float = 0.0
 var _triggered_death: bool = false
+var _one_shot_played_in_range: bool = false
 
 func _ready() -> void:
 	if moon_light == null:
@@ -51,6 +66,11 @@ func _ready() -> void:
 			window_open_area.body_entered.connect(_on_window_body_entered)
 		if not window_open_area.body_exited.is_connected(_on_window_body_exited):
 			window_open_area.body_exited.connect(_on_window_body_exited)
+
+	_setup_proximity_audio()
+
+func _process(_delta: float) -> void:
+	_update_proximity_audio()
 
 func _physics_process(delta: float) -> void:
 	# 1. 安全读取 CloudLayer 的渐隐因子
@@ -101,6 +121,72 @@ func _physics_process(delta: float) -> void:
 				_player_in_window.die()
 	else:
 		_exposed_timer = 0.0
+
+func _is_audio_player(n: Node) -> bool:
+	return is_instance_valid(n) and (n is AudioStreamPlayer or n is AudioStreamPlayer2D)
+
+func _setup_proximity_audio() -> void:
+	if not _is_audio_player(proximity_audio):
+		proximity_audio = get_node_or_null("ProximityAudio")
+	if not _is_audio_player(proximity_audio):
+		# 音量已经按距离手动计算，用普通播放器即可，避免重复衰减
+		var p := AudioStreamPlayer.new()
+		p.name = "ProximityAudio"
+		add_child(p)
+		proximity_audio = p
+
+	var player = proximity_audio   # 不标类型，两种播放器都有 stream / volume_db / play()
+	player.stream = proximity_sfx
+	player.volume_db = min_volume_db
+	player.autoplay = false
+	if proximity_audio is AudioStreamPlayer2D:
+		(proximity_audio as AudioStreamPlayer2D).max_distance = maxf(audible_distance, 1.0)
+
+func _update_proximity_audio() -> void:
+	if proximity_sfx == null or not _is_audio_player(proximity_audio):
+		return
+
+	var player := proximity_audio as AudioStreamPlayer
+	if player == null:
+		return
+
+	if proximity_audio is AudioStreamPlayer2D:
+		var p2d_node := proximity_audio as AudioStreamPlayer2D
+		p2d_node.max_distance = maxf(audible_distance, 1.0)
+
+	var nearby_player := _find_player_within_audible_distance()
+	if nearby_player != null:
+		var dist: float = global_position.distance_to(nearby_player.global_position)
+		var closeness: float = clampf(1.0 - (dist / maxf(audible_distance, 1.0)), 0.0, 1.0)
+		var target_db: float = lerpf(min_volume_db, max_volume_db, closeness)
+
+		if not loop_while_near and _one_shot_played_in_range:
+			return
+
+		if player.stream != proximity_sfx:
+			player.stream = proximity_sfx
+		if absf(player.volume_db - target_db) > 0.05:
+			player.volume_db = target_db
+		if not player.playing:
+			player.play()
+			_one_shot_played_in_range = true
+	else:
+		_one_shot_played_in_range = false
+		if loop_while_near and player.playing:
+			player.stop()
+
+func _find_player_within_audible_distance() -> Node2D:
+	if _player_in_window != null and is_instance_valid(_player_in_window):
+		if global_position.distance_to(_player_in_window.global_position) <= audible_distance:
+			return _player_in_window
+
+	var players := get_tree().get_nodes_in_group("player")
+	for p in players:
+		if p is Node2D and is_instance_valid(p):
+			var p2d := p as Node2D
+			if global_position.distance_to(p2d.global_position) <= audible_distance:
+				return p2d
+	return null
 
 func _on_window_body_entered(body: Node) -> void:
 	if body != null and is_instance_valid(body) and body.is_in_group("player") and body is CharacterBody2D:

@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://ba7er1ln5v4o3" path="res://scripts/DormLevel/cloud_layer.gd" id="6_ih02h"]
 [ext_resource type="Texture2D" uid="uid://b1wcdfthpqdw4" path="res://assets/DormLevel/Dark Castle Interior – 2D Pixel Art Platformer Asset Pack/Terrain/Terrain (24x24) (4).png" id="9_1o7ir"]
 [ext_resource type="Texture2D" uid="uid://cvwce2qb7i7h" path="res://assets/DormLevel/Dark Castle Interior – 2D Pixel Art Platformer Asset Pack/Test Map 2-1.png" id="9_wulrh"]
+[ext_resource type="AudioStream" uid="uid://bnol5vqqblsp0" path="res://assets/DormLevel/music/wind.mp3" id="11_f2vm0"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_yujjy"]
 blend_mode = 1
@@ -61,9 +62,9 @@ scale = Vector2(1.6856772, 1.6856772)
 texture = ExtResource("3_yx3cr")
 region_rect = Rect2(0, 0, 576, 192)
 
-[node name="Moon" type="Node2D" parent="." unique_id=83955342 node_paths=PackedStringArray("cloud_layer", "window_open_area")]
+[node name="Moon" type="Node2D" parent="." unique_id=83955342 node_paths=PackedStringArray("cloud_layer", "window_open_area", "proximity_audio")]
 z_index = -2
-position = Vector2(-345, 80)
+position = Vector2(-26, -27)
 script = ExtResource("4_kq1hg")
 min_alpha = 1.0
 pulse_speed = 3.0
@@ -71,10 +72,15 @@ full_hide_threshold = 1.0
 cloud_layer = NodePath("../Clouds/CloudLayer")
 window_open_area = NodePath("../WindowOpenArea")
 detection_mask = 5
+proximity_sfx = ExtResource("11_f2vm0")
+min_volume_db = -10.0
+max_volume_db = 0.0
+audible_distance = 600.0
+proximity_audio = NodePath("../AudioStreamPlayer")
 metadata/_edit_group_ = true
 
 [node name="MoonSprite" type="Sprite2D" parent="Moon" unique_id=1258209719]
-position = Vector2(317.99997, -111)
+position = Vector2(-1.0000305, -4)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("4_u6ebj")
 
@@ -82,12 +88,12 @@ texture = ExtResource("4_u6ebj")
 modulate = Color(0.9804042, 0.9371796, 0.5506951, 0.8)
 texture_filter = 1
 material = SubResource("CanvasItemMaterial_yujjy")
-position = Vector2(319, -109)
+position = Vector2(-1.9073486e-06, -2)
 scale = Vector2(1.1, 1.1)
 texture = ExtResource("5_bs8jb")
 
 [node name="RayCast2D" type="RayCast2D" parent="Moon" unique_id=186813904]
-position = Vector2(320, -109)
+position = Vector2(1, -2)
 target_position = Vector2(0, 150)
 
 [node name="Clouds" type="Node2D" parent="." unique_id=1092417932]
@@ -207,3 +213,7 @@ shape = SubResource("CapsuleShape2D_1o7ir")
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="WindowOpenArea" unique_id=271948331]
 position = Vector2(91, -2)
 shape = SubResource("CapsuleShape2D_wulrh")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=565883626]
+stream = ExtResource("11_f2vm0")
+parameters/looping = false

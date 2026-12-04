@@ -12,6 +12,14 @@ extends Area2D
 ## 按下 E 后显示的引导文字（留空则保留 DialogueLabel 节点里写的文本）
 @export var dialogue_text: String = "Ascend the throne."
 
+@export_group("Interact SFX")
+## 按下 E 触发交互时播放的提示音
+@export var interact_sfx: AudioStream
+## 提示音音量（dB）
+@export var interact_sfx_volume_db: float = 0.0
+## 可选：手动指定 AudioStreamPlayer2D 或 AudioStreamPlayer 节点（留空则自动查找或创建）
+@export var interact_audio: Node
+
 @export_group("Floating Animation")
 ## 按键提示上下浮动幅度（像素，设为 0 则不浮动）
 @export var float_amplitude: float = 4.0
@@ -42,6 +50,8 @@ func _ready() -> void:
 			dialogue_label.text = dialogue_text
 		dialogue_label.visible = false
 
+	_setup_interact_audio()
+
 	if not body_entered.is_connected(_on_body_entered):
 		body_entered.connect(_on_body_entered)
 	if not body_exited.is_connected(_on_body_exited):
@@ -70,8 +80,39 @@ func _unhandled_input(event: InputEvent) -> void:
 		_trigger_dialogue()
 		get_viewport().set_input_as_handled()
 
+func _setup_interact_audio() -> void:
+	if interact_audio == null:
+		interact_audio = get_node_or_null("InteractAudio")
+	if not is_instance_valid(interact_audio) or not (interact_audio is AudioStreamPlayer):
+		var p2d := AudioStreamPlayer2D.new()
+		p2d.name = "InteractAudio"
+		add_child(p2d)
+		interact_audio = p2d
+
+	var player := interact_audio as AudioStreamPlayer
+	if player == null:
+		return
+
+	player.stream = interact_sfx
+	player.volume_db = interact_sfx_volume_db
+	player.autoplay = false
+
+func _play_interact_sfx() -> void:
+	if interact_sfx == null or not is_instance_valid(interact_audio) or not (interact_audio is AudioStreamPlayer):
+		return
+
+	var player := interact_audio as AudioStreamPlayer
+	if player == null:
+		return
+
+	player.stream = interact_sfx
+	player.volume_db = interact_sfx_volume_db
+	player.play()
+
 func _trigger_dialogue() -> void:
 	_has_interacted = true
+	_play_interact_sfx()
+
 	if is_instance_valid(prompt_label):
 		prompt_label.visible = false
 		prompt_label.position = _base_prompt_pos

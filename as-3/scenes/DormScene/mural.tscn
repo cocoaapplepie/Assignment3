@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bjelxrwebk26a" path="res://scripts/DormLevel/mural.gd" id="1_qkh4n"]
 [ext_resource type="Texture2D" uid="uid://cgthssd8bsns0" path="res://assets/DormLevel/Cute Royal Castle Platformer – 2D Pixel Art Asset Pack/Terrain/Tile (1).png" id="2_7pdti"]
+[ext_resource type="AudioStream" uid="uid://cmb06yduunlri" path="res://assets/DormLevel/music/MuralPress.mp3" id="2_oeb3r"]
 [ext_resource type="Texture2D" uid="uid://d0lhxvak1ua68" path="res://assets/DormLevel/kenney_light-masks-1.0/Default/cone_a_blur.png" id="3_7pdti"]
 [ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://assets/LibraryLevel/PixelifySans-Regular.ttf" id="4_f3t16"]
 
@@ -11,10 +12,13 @@ blend_mode = 1
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yujjy"]
 size = Vector2(136.5, 302)
 
-[node name="Mural" type="Area2D" unique_id=2068459544 node_paths=PackedStringArray("glow_sprite")]
+[node name="Mural" type="Area2D" unique_id=2068459544 node_paths=PackedStringArray("prompt_label", "glow_sprite")]
 collision_layer = 8
 script = ExtResource("1_qkh4n")
 prompt_text = "Press [E]"
+interact_sfx = ExtResource("2_oeb3r")
+sfx_volume_db = 0.0
+prompt_label = NodePath("PromptLabel")
 glow_sprite = NodePath("GlowSprite")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1604568423]
@@ -52,3 +56,7 @@ theme_override_fonts/font = ExtResource("4_f3t16")
 text = "Press [E]"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1375613735]
+stream = ExtResource("2_oeb3r")
+volume_db = -15.0

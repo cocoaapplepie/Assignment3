@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b0nxe13g38qdw" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Terrain/Tile (1).png" id="1_h6pvb"]
 [ext_resource type="Script" uid="uid://dfwndrnqxbr4m" path="res://scripts/DormLevel/portal_floor_2.gd" id="1_s5w12"]
+[ext_resource type="AudioStream" uid="uid://b266pgfgft6qa" path="res://assets/LibraryLevel/teleport.mp3" id="2_6c4v0"]
 [ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://assets/LibraryLevel/PixelifySans-Regular.ttf" id="3_hgvup"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_22ivm"]
@@ -13,6 +14,7 @@ size = Vector2(48, 86)
 [node name="PortalFloor2" type="StaticBody2D" unique_id=243101231 node_paths=PackedStringArray("prompt_label")]
 collision_layer = 2
 script = ExtResource("1_s5w12")
+portal_sfx = ExtResource("2_6c4v0")
 prompt_label = NodePath("PromptLabel")
 prompt_text = "Press [E]"
 float_amplitude = 3.0

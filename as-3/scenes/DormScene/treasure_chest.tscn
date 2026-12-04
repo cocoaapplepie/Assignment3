@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://co7j4iubb5lfw" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (3)15.png" id="15_46165"]
 [ext_resource type="Texture2D" uid="uid://drnqv5om4t7qk" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Props/PNG/Prop (3)16.png" id="16_vtlkw"]
 [ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://assets/LibraryLevel/PixelifySans-Regular.ttf" id="18_av1aj"]
+[ext_resource type="AudioStream" uid="uid://bn7y0i3iy8hqn" path="res://assets/DormLevel/music/Spell.mp3" id="19_qapil"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_yujjy"]
 animations = [{
@@ -79,11 +80,13 @@ animations = [{
 radius = 16.0
 height = 74.0
 
-[node name="TreasureChest" type="Area2D" unique_id=1974058326 node_paths=PackedStringArray("prompt_label", "dialogue_label")]
+[node name="TreasureChest" type="Area2D" unique_id=1974058326 node_paths=PackedStringArray("prompt_label", "dialogue_label", "interact_audio")]
 collision_layer = 8
 script = ExtResource("1_7tbiv")
 prompt_label = NodePath("PromptLabel")
 dialogue_label = NodePath("DialogueLabel")
+interact_sfx = ExtResource("19_qapil")
+interact_audio = NodePath("AudioStreamPlayer")
 float_amplitude = 3.0
 float_speed = 1.5
 metadata/_edit_group_ = true
@@ -137,3 +140,6 @@ theme_override_font_sizes/font_size = 10
 text = "Ascend the throne."
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=546072909]
+stream = ExtResource("19_qapil")

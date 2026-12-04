@@ -34,6 +34,7 @@
 [ext_resource type="PackedScene" uid="uid://dv51ke4m2hobs" path="res://scenes/DormScene/door_keeper.tscn" id="27_22ivm"]
 [ext_resource type="PackedScene" uid="uid://bejd6bcjqcss3" path="res://scenes/DormScene/moving_platform.tscn" id="28_467sw"]
 [ext_resource type="PackedScene" uid="uid://dbxu7oa0xyqi7" path="res://scenes/DormScene/platform.tscn" id="29_wv255"]
+[ext_resource type="AudioStream" uid="uid://ypor2whi5xw4" path="res://assets/DormLevel/music/Level1BackgroundMusic.mp3" id="35_eugn2"]
 
 [sub_resource type="Gradient" id="Gradient_qm5is"]
 offsets = PackedFloat32Array(0, 0.5690141, 1)
@@ -485,10 +486,12 @@ region_rect = Rect2(0, -6.03006, 265.00684, 16.03006)
 color = Color(0.35343763, 0.35343757, 0.3534376, 1)
 blend_mode = 1
 
-[node name="MuralLight" parent="." unique_id=2068459544 node_paths=PackedStringArray("dialog_box") instance=ExtResource("7_e0ql0")]
+[node name="MuralLight" parent="." unique_id=2068459544 node_paths=PackedStringArray("dialog_box", "speaker_label", "body_label") instance=ExtResource("7_e0ql0")]
 position = Vector2(282, -322)
 float_speed = 0.6
 dialog_box = NodePath("../Dorm_HUD/MuralDialogBox")
+speaker_label = NodePath("../Dorm_HUD/MuralDialogBox/MarginContainer/VBoxContainer/SpeakerLabel")
+body_label = NodePath("../Dorm_HUD/MuralDialogBox/MarginContainer/VBoxContainer/BodyLabel")
 
 [node name="PromptLabel" parent="MuralLight" index="3" unique_id=872846634]
 visible = false
@@ -566,7 +569,6 @@ shape = SubResource("RectangleShape2D_yssde")
 position = Vector2(2223, -212.99997)
 scale = Vector2(0.85, 0.85)
 target_marker = NodePath("../FloorOnePortal")
-prompt_text = "Press [E]"
 
 [node name="FloorOnePortal" type="Marker2D" parent="." unique_id=1737989311]
 position = Vector2(2446, 57)
@@ -656,21 +658,17 @@ position = Vector2(1298, -166)
 [node name="Light" parent="Trap" unique_id=1053804369 instance=ExtResource("16_d4oa5")]
 position = Vector2(2207, 242)
 scale = Vector2(0.65, 0.65)
-min_pulse = 0.65
-max_pulse = 0.85
-pulse_speed = 3.0
+detection_mask = 0
 
 [node name="Light2" parent="Trap" unique_id=985698392 instance=ExtResource("16_d4oa5")]
 position = Vector2(2055, 245)
 scale = Vector2(0.65, 0.65)
-min_pulse = 0.65
-max_pulse = 0.85
-pulse_speed = 3.0
+detection_mask = 0
 
 [node name="Light4" parent="Trap" unique_id=1479198098 instance=ExtResource("16_d4oa5")]
 position = Vector2(2284, 6.0000014)
 scale = Vector2(0.7, 0.7)
-pulse_speed = 2.0
+detection_mask = 0
 
 [node name="Moonlight" parent="Trap" unique_id=1710370640 instance=ExtResource("22_6385x")]
 position = Vector2(1367.9999, 105.99999)
@@ -679,11 +677,12 @@ scale = Vector2(1.1, 1.1)
 [node name="Light3" parent="Trap" unique_id=1034504964 instance=ExtResource("16_d4oa5")]
 position = Vector2(2122, 6)
 scale = Vector2(0.7, 0.7)
-pulse_speed = 2.0
+detection_mask = 0
 
 [node name="Light8" parent="Trap" unique_id=576235296 instance=ExtResource("16_d4oa5")]
 texture_filter = 1
 position = Vector2(24, 23)
+detection_mask = 0
 
 [node name="Candle2" parent="Trap" unique_id=1795238432 instance=ExtResource("13_24ple")]
 position = Vector2(546, 269)
@@ -786,10 +785,16 @@ region_rect = Rect2(0, 159.32846, 52.538994, 97.208374)
 z_index = 1
 position = Vector2(2205, -3.000001)
 scale = Vector2(1.7, 1.7)
+min_volume_db = -24.0
+max_volume_db = -6.0
+fade_duration = 0.2
+
+[node name="AudioStreamPlayer" parent="Chain" index="3" unique_id=1797745270]
+parameters/looping = false
 
 [node name="Player" parent="." unique_id=931642991 instance=ExtResource("1_ucj8v")]
 z_index = 1
-position = Vector2(57, -222)
+position = Vector2(19, -290)
 scale = Vector2(2.3, 2.3)
 speed = 380.0
 
@@ -841,6 +846,12 @@ scale = Vector2(1.2, 1)
 position = Vector2(1555, 632)
 scale = Vector2(1.2, 1)
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=274244884]
+stream = ExtResource("35_eugn2")
+volume_db = -6.0
+autoplay = true
+parameters/looping = true
+
 [editable path="Dorm_HUD"]
 [editable path="MuralLight"]
 [editable path="MuralWind"]
@@ -853,3 +864,4 @@ scale = Vector2(1.2, 1)
 [editable path="Trap/DoorKeeper3"]
 [editable path="Trap/DoorKeeper4"]
 [editable path="Stair1"]
+[editable path="Chain"]

@@ -2,17 +2,22 @@
 
 [ext_resource type="Texture2D" uid="uid://b0nxe13g38qdw" path="res://assets/DormLevel/Gothic Throne Hall – 2D Pixel Art Asset Pack/Terrain/Tile (1).png" id="1_hpie5"]
 [ext_resource type="Script" uid="uid://bmx0tijf8qppc" path="res://scripts/DormLevel/chain.gd" id="1_yug22"]
+[ext_resource type="AudioStream" uid="uid://w6jrblri02sd" path="res://assets/DormLevel/music/Chain.mp3" id="2_6np10"]
 [ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://assets/LibraryLevel/PixelifySans-Regular.ttf" id="3_sgvrl"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yujjy"]
 radius = 8.0
 height = 142.0
 
-[node name="Chain" type="Area2D" unique_id=1440562198 node_paths=PackedStringArray("prompt_label")]
+[node name="Chain" type="Area2D" unique_id=1440562198 node_paths=PackedStringArray("proximity_audio", "prompt_label")]
 collision_layer = 8
 script = ExtResource("1_yug22")
-move_distance = 220.0
-grab_y_offset = 110.0
+move_axis = 1
+prompt_text = "Press [E] to Grab"
+proximity_sfx = ExtResource("2_6np10")
+loop_while_near = true
+audible_distance = 200.0
+proximity_audio = NodePath("AudioStreamPlayer")
 manual_prompt_mode = true
 prompt_label = NodePath("PromptLabel")
 prompt_offset = Vector2(0, 0)
@@ -48,3 +53,6 @@ text = "Hold [E] to grab"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1797745270]
+stream = ExtResource("2_6np10")
