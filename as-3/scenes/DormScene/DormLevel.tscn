@@ -789,7 +789,7 @@ scale = Vector2(1.7, 1.7)
 
 [node name="Player" parent="." unique_id=931642991 instance=ExtResource("1_ucj8v")]
 z_index = 1
-position = Vector2(20, -286)
+position = Vector2(57, -222)
 scale = Vector2(2.3, 2.3)
 speed = 380.0
 

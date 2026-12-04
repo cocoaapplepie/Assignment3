@@ -64,6 +64,7 @@ func _switch_scene() -> void:
 			_show_prompt()
 		return
 
+	LoadingScreen.load_scene(target_scene_path)
 	var err := get_tree().change_scene_to_file(target_scene_path)
 	if err != OK:
 		push_error("Portal: 切换场景失败 -> " + target_scene_path)

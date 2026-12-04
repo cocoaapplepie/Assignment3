@@ -30,7 +30,7 @@
 [ext_resource type="AudioStream" uid="uid://basky7sdauc7o" path="res://assets/LibraryLevel/level2_background.mp3" id="26_o0h4n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h5tmg"]
-size = Vector2(200, 295.5)
+size = Vector2(472, 295.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r75kg"]
 size = Vector2(106, 651)
@@ -81,6 +81,9 @@ corner_radius_bottom_left = 4
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1ocv7"]
 size = Vector2(689, 236)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blh2i"]
+size = Vector2(315, 664)
 
 [node name="Library" type="Node2D" unique_id=999200595]
 
@@ -150,11 +153,12 @@ texture = ExtResource("1_jd6mf")
 region_enabled = true
 region_rect = Rect2(448.75522, 384.09286, 64.88626, 95.24902)
 
-[node name="Area2D" type="Area2D" parent="EndDoor" unique_id=1824835120]
+[node name="Area2D" type="Area2D" parent="EndDoor" unique_id=1824835120 node_paths=PackedStringArray("fade_overlay")]
 script = ExtResource("3_4lxyt")
+fade_overlay = NodePath("../../CanvasLayer/FadeOverlay")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EndDoor/Area2D" unique_id=869255831]
-position = Vector2(-77, 268.75)
+position = Vector2(-213, 268.75)
 shape = SubResource("RectangleShape2D_h5tmg")
 
 [node name="EndRestrict" type="Area2D" parent="." unique_id=627647974]
@@ -483,6 +487,16 @@ text = "↓"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="FadeOverlay" type="ColorRect" parent="CanvasLayer" unique_id=1986344138]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0627451, 0.08235294, 0.14901961, 1)
+
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=819041853]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=824820143]
@@ -492,6 +506,12 @@ shape = SubResource("RectangleShape2D_1ocv7")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1543073225]
 stream = ExtResource("26_o0h4n")
 autoplay = true
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=548533043]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1256931553]
+position = Vector2(-158, 327)
+shape = SubResource("RectangleShape2D_blh2i")
 
 [connection signal="body_entered" from="EndRestrict" to="EndRestrict" method="_on_body_entered"]
 [connection signal="body_entered" from="BroomPickup" to="BroomPickup" method="_on_body_entered"]

@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://c4jqaae02pdfq"]
+
+[ext_resource type="Script" uid="uid://c58fkw5yuoknh" path="res://scripts/LibraryScript/gravity_loading_screen.gd" id="1_dqnx6"]
+[ext_resource type="Texture2D" uid="uid://dy02daun38als" path="res://assets/LibraryLevel/Player（broom）.png" id="2_ssrc4"]
+[ext_resource type="Texture2D" uid="uid://dolfim1ftlnho" path="res://assets/LibraryLevel/UI tile.png" id="3_j6jxj"]
+[ext_resource type="Texture2D" uid="uid://6ddj425kct0p" path="res://assets/CorridorLevel/blue_platform.png" id="3_ssrc4"]
+[ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://assets/LibraryLevel/PixelifySans-Regular.ttf" id="4_5r1ds"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j6jxj"]
+atlas = ExtResource("2_ssrc4")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l3ike"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j6jxj")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7pdq"]
+atlas = ExtResource("3_j6jxj")
+region = Rect2(192.6982, 132.5, 95.31145, 21.14656)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h5tmg"]
+atlas = ExtResource("3_j6jxj")
+region = Rect2(195.75317, 172.4589, 91.28775, 12.267288)
+
+[node name="GravityLoadingScreen" type="CanvasLayer" unique_id=2132405257]
+layer = 100
+script = ExtResource("1_dqnx6")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1832681703]
+offset_right = 1225.0
+offset_bottom = 788.0
+color = Color(0.06300001, 0.08185001, 0.15, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1991016033]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="WitchHolder" type="Control" parent="VBoxContainer" unique_id=837867624]
+custom_minimum_size = Vector2(200, 220)
+layout_mode = 2
+
+[node name="WitchAnim" type="AnimatedSprite2D" parent="VBoxContainer/WitchHolder" unique_id=718708333]
+position = Vector2(95, 160.5)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_l3ike")
+
+[node name="Sprite2D" type="Sprite2D" parent="VBoxContainer/WitchHolder" unique_id=1439882095]
+position = Vector2(98.99999, 17.499998)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_ssrc4")
+
+[node name="Sprite2D2" type="Sprite2D" parent="VBoxContainer/WitchHolder" unique_id=2101127461]
+position = Vector2(99, 200)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_ssrc4")
+
+[node name="ProgressBar" type="TextureProgressBar" parent="VBoxContainer" unique_id=923733596]
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_scale = Vector2(2, 2)
+value = 100.0
+texture_under = SubResource("AtlasTexture_o7pdq")
+texture_progress = SubResource("AtlasTexture_h5tmg")
+texture_progress_offset = Vector2(2.685, 7.315)
+
+[node name="LoadingLabel" type="Label" parent="VBoxContainer" unique_id=150027750]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_5r1ds")
+theme_override_font_sizes/font_size = 25
+text = "Loading..."
+horizontal_alignment = 1
