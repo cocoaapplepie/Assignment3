@@ -4,7 +4,6 @@ extends StaticBody2D
 	set(value):
 		size = value
 		_refresh()
-@export var glow_color := Color(0.30, 0.72, 1.0)
 @export var show_normal_arrow := true
 
 @onready var _shape: CollisionShape2D = get_node_or_null("CollisionShape2D")

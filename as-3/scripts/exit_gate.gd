@@ -1,5 +1,5 @@
 extends Area2D
-## 出口门禁。收集 required_keys 把钥匙后自动解锁；解锁后玩家进入即通关。
+# 出口门禁。收集 required_keys 把钥匙后自动解锁；解锁后玩家进入即通关。
 @onready var sprite_locked: Sprite2D = get_node_or_null("GateLocked")
 @onready var sprite_unlocked: Sprite2D = get_node_or_null("GateUnlocked")
 
@@ -14,7 +14,7 @@ var unlocked := false
 var _player_inside := false
 var _t := 0.0
 
-## 锁定状态显示的钥匙孔位置（本地坐标）。png 门框大小不同时，在 Inspector 里调这里对齐
+# 锁定状态显示的钥匙孔位置（本地坐标）。png 门框大小不同时，在 Inspector 里调这里对齐
 @export var keyhole_offsets: Array[Vector2] = [
 	Vector2(-20, -20), Vector2(0, -20), Vector2(20, -20)
 ]

@@ -5,9 +5,9 @@ enum PatrolAxis { AUTO, HORIZONTAL, VERTICAL }
 @export_group("Patrol")
 @export var speed := 60.0
 @export var patrol_axis: PatrolAxis = PatrolAxis.AUTO
-## 小怪所在平台的朝向：默认重力向下（站在水平地面上）
+# 小怪所在平台的朝向：默认重力向下（站在水平地面上）
 @export var gravity_dir := Vector2.DOWN
-## 初始朝向：1 = 沿切线正向，-1 = 反向
+# 初始朝向：1 = 沿切线正向，-1 = 反向
 @export var start_direction := 1
 @export var turn_at_edge := true
 @export var loop_patrol := true
@@ -82,6 +82,4 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		game_state.kill_player()
 
-func _draw() -> void:
-	pass
 	

@@ -52,30 +52,3 @@ func active_lines() -> PackedStringArray:
 	if lines_after_unlock.size() > 0 and game_state.collected_keys >= unlock_keys:
 		return lines_after_unlock
 	return lines
-
-func _draw() -> void:
-	var half := frame_size * 0.5
-	var wobble := sin(_breath * 1.8) * 2.0
-	# 画框外框
-	draw_rect(Rect2(-half - Vector2(6, 6), frame_size + Vector2(12, 12)), Color(0.42, 0.30, 0.16), true)
-	draw_rect(Rect2(-half, frame_size), Color(0.62, 0.47, 0.26), true)
-	# 画面
-	var inner := Rect2(-half + Vector2(10, 10), frame_size - Vector2(20, 20))
-	draw_rect(inner, Color(0.10, 0.13, 0.24), true)
-	# 画中人物（呼吸摆动）
-	var center := inner.position + inner.size * Vector2(0.5, 0.62) + Vector2(0, wobble)
-	var glow := 0.75 + 0.25 * sin(_breath * 1.6)
-	draw_circle(center + Vector2(0, -18), 15.0, Color(0.94, 0.86, 0.72, glow))
-	draw_colored_polygon(
-		PackedVector2Array([
-			center + Vector2(-22, 26),
-			center + Vector2(22, 26),
-			center + Vector2(14, -6),
-			center + Vector2(-14, -6),
-		]),
-		Color(0.36, 0.42, 0.72, glow)
-	)
-	draw_circle(center + Vector2(-5, -20), 2.0, Color(0.12, 0.12, 0.18))
-	draw_circle(center + Vector2(5, -20), 2.0, Color(0.12, 0.12, 0.18))
-	# 高光边
-	draw_rect(inner, Color(0.85, 0.78, 0.55, 0.6), false, 2.0)

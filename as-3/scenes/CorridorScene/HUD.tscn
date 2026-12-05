@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://3yk2fisbif5a" path="res://scripts/hud.gd" id="1_hud"]
 [ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://assets/LibraryLevel/PixelifySans-Regular.ttf" id="2_qqt81"]
 [ext_resource type="Texture2D" uid="uid://b5ypg473n73vk" path="res://assets/LibraryLevel/key.png" id="3_a1l5n"]
-[ext_resource type="Texture2D" uid="uid://boicyef0lj2ir" path="res://assets/CorridorLevel/left_mouse_button.png" id="4_wcho4"]
 [ext_resource type="Texture2D" uid="uid://d4d6nak5qqwp7" path="res://assets/CorridorLevel/Key_E.png" id="6_wcho4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialog"]
@@ -72,69 +71,6 @@ layout_mode = 2
 texture = ExtResource("3_a1l5n")
 expand_mode = 2
 stretch_mode = 5
-
-[node name="GravityUI" type="HBoxContainer" parent="Root" unique_id=1889951345]
-layout_mode = 0
-offset_left = 25.0
-offset_top = 58.0
-offset_right = 589.0
-offset_bottom = 81.0
-
-[node name="GravityLabel" type="Label" parent="Root/GravityUI" unique_id=2109396728]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.72, 0.9, 1, 1)
-theme_override_colors/font_outline_color = Color(0.04, 0.05, 0.1, 1)
-theme_override_constants/outline_size = 5
-theme_override_fonts/font = ExtResource("2_qqt81")
-theme_override_font_sizes/font_size = 18
-text = "Gravity: Down      [Left Mouse Button] Hold to aim · Release to cast"
-
-[node name="ButtonIcon" type="TextureRect" parent="Root/GravityUI" unique_id=1136542994]
-custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
-texture = ExtResource("4_wcho4")
-expand_mode = 1
-
-[node name="BluePlatformUI" type="HBoxContainer" parent="Root" unique_id=1298411612]
-layout_mode = 0
-offset_left = 26.0
-offset_top = 84.0
-offset_right = 434.0
-offset_bottom = 104.0
-
-[node name="RedHightlight" type="Label" parent="Root/BluePlatformUI" unique_id=2014195699]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.9999952, 0.29744256, 0.3250485, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
-theme_override_fonts/font = ExtResource("2_qqt81")
-theme_override_font_sizes/font_size = 18
-text = "ONLY"
-
-[node name="BluePlatformLabel" type="Label" parent="Root/BluePlatformUI" unique_id=1625933518]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.72156864, 0.9019608, 1, 1)
-theme_override_colors/font_outline_color = Color(0.039215688, 0.050980393, 0.101960786, 1)
-theme_override_constants/outline_size = 5
-theme_override_fonts/font = ExtResource("2_qqt81")
-theme_override_font_sizes/font_size = 18
-text = "Blue platform: Teleportation allowed"
-
-[node name="OtherPlatformUI" type="HBoxContainer" parent="Root" unique_id=1765773984]
-layout_mode = 0
-offset_left = 26.0
-offset_top = 107.0
-offset_right = 626.0
-offset_bottom = 130.0
-
-[node name="OrtherPlatformUI" type="Label" parent="Root/OtherPlatformUI" unique_id=1427909898]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.72156864, 0.9019608, 1, 1)
-theme_override_colors/font_outline_color = Color(0.039215688, 0.050980393, 0.101960786, 1)
-theme_override_constants/outline_size = 5
-theme_override_fonts/font = ExtResource("2_qqt81")
-theme_override_font_sizes/font_size = 18
-text = "Other platform: Teleportation NOT allowed"
 
 [node name="PromptUI" type="HBoxContainer" parent="Root" unique_id=602810482]
 layout_mode = 1

@@ -76,6 +76,3 @@ func _set_solid(solid: bool) -> void:
 	if shape_node == null:
 		return
 	shape_node.set_deferred("disabled", not solid)
-
-func _draw() -> void:
-	pass
