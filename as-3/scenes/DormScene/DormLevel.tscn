@@ -794,7 +794,7 @@ parameters/looping = false
 
 [node name="Player" parent="." unique_id=931642991 instance=ExtResource("1_ucj8v")]
 z_index = 1
-position = Vector2(19, -290)
+position = Vector2(2163, 849)
 scale = Vector2(2.3, 2.3)
 speed = 380.0
 

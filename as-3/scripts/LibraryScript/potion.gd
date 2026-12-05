@@ -19,8 +19,6 @@ func _ready() -> void:
 	initial_position = position
 	initial_speed = speed
 	
-	if not body_entered.is_connected(_on_body_entered):
-		body_entered.connect(_on_body_entered)
 		
 	# 给光晕加上持续呼吸缩放效果（基于你在编辑器里设好的初始缩放比例）
 	if glow:

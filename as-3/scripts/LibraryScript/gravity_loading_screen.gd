@@ -23,6 +23,8 @@ func load_scene(target_path: String) -> void:
 	if _is_loading or target_path.is_empty():
 		return
 		
+	AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), true)
+	
 	_target_path = target_path
 	_is_loading = true
 	_elapsed_time = 0.0
@@ -78,8 +80,12 @@ func _process(delta: float) -> void:
 		if packed_scene:
 			get_tree().change_scene_to_packed(packed_scene)
 		hide()
+		
+		AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), false)
 	elif status == ResourceLoader.THREAD_LOAD_FAILED:
 		push_error("GravityLoadingScreen: 场景加载失败 -> " + _target_path)
 		_is_loading = false
 		set_process(false)
 		hide()
+		
+		AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), false)

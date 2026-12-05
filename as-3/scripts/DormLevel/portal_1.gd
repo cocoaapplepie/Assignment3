@@ -85,7 +85,6 @@ func _play_portal_sfx() -> void:
 		_setup_sfx_player()
 	sfx_player.volume_db = sfx_volume_db
 	sfx_player.stream = portal_sfx
-	sfx_player.play()
 
 func _switch_scene_with_delay() -> void:
 	if switch_delay > 0.0 and is_inside_tree():
@@ -99,6 +98,7 @@ func _switch_scene() -> void:
 		if _player_in_range:
 			_show_prompt()
 		return
+	LoadingScreen.load_scene(target_scene_path)
 
 	var err := get_tree().change_scene_to_file(target_scene_path)
 	if err != OK:
