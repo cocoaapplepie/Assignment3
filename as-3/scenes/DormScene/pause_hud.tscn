@@ -1,0 +1,224 @@
+[gd_scene format=3 uid="uid://dbgnbj3w47fga"]
+
+[ext_resource type="Script" uid="uid://dkogrqv4dlgpk" path="res://scripts/DormLevel/pause_hud.gd" id="1_lh0r0"]
+[ext_resource type="Texture2D" uid="uid://b55clepf44w7k" path="res://assets/DormLevel/32x32-Tilesheet.png" id="2_m0gja"]
+[ext_resource type="Texture2D" uid="uid://d1xobjc7fipt4" path="res://assets/DormLevel/Home.png" id="3_nw33a"]
+[ext_resource type="Texture2D" uid="uid://45vajjykrwun" path="res://assets/Pause.png" id="4_sbgmj"]
+[ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://assets/LibraryLevel/PixelifySans-Regular.ttf" id="5_c42go"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v22qg"]
+atlas = ExtResource("2_m0gja")
+region = Rect2(193.85811, 100.88142, 28.140976, 27.336952)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vodl4"]
+texture = ExtResource("2_m0gja")
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+region_rect = Rect2(303.57806, 16.060669, 64.41304, 64.413025)
+modulate_color = Color(1, 1, 1, 0.5882353)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v31rm"]
+texture = ExtResource("2_m0gja")
+expand_margin_top = 10.0
+expand_margin_bottom = 10.0
+region_rect = Rect2(287.73477, 105.4297, 32.17743, 16.371552)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lh0r0"]
+load_path = "res://.godot/imported/32x32-Tilesheet.png-3c4ed077e1d19d9f0b35a36ce4018d6c.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m0gja"]
+texture = SubResource("CompressedTexture2D_lh0r0")
+expand_margin_top = 10.0
+expand_margin_bottom = 10.0
+region_rect = Rect2(287.73477, 105.4297, 32.17743, 16.371552)
+modulate_color = Color(0.45840502, 0.45840508, 0.45840502, 0.60784316)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_m0gja"]
+load_path = "res://.godot/imported/32x32-Tilesheet.png-3c4ed077e1d19d9f0b35a36ce4018d6c.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nw33a"]
+texture = SubResource("CompressedTexture2D_m0gja")
+expand_margin_top = 10.0
+expand_margin_bottom = 10.0
+region_rect = Rect2(287.73477, 105.4297, 32.17743, 16.371552)
+modulate_color = Color(1, 1, 1, 0.60784316)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nw33a"]
+load_path = "res://.godot/imported/32x32-Tilesheet.png-3c4ed077e1d19d9f0b35a36ce4018d6c.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sbgmj"]
+texture = SubResource("CompressedTexture2D_nw33a")
+expand_margin_top = 10.0
+expand_margin_bottom = 10.0
+region_rect = Rect2(287.73477, 105.4297, 32.17743, 16.371552)
+modulate_color = Color(0.45840502, 0.45840508, 0.45840502, 0.60784316)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_sbgmj"]
+load_path = "res://.godot/imported/32x32-Tilesheet.png-3c4ed077e1d19d9f0b35a36ce4018d6c.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c42go"]
+texture = SubResource("CompressedTexture2D_sbgmj")
+expand_margin_top = 10.0
+expand_margin_bottom = 10.0
+region_rect = Rect2(287.73477, 105.4297, 32.17743, 16.371552)
+modulate_color = Color(1, 1, 1, 0.60784316)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_c42go"]
+load_path = "res://.godot/imported/32x32-Tilesheet.png-3c4ed077e1d19d9f0b35a36ce4018d6c.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cxtjq"]
+texture = SubResource("CompressedTexture2D_c42go")
+expand_margin_top = 10.0
+expand_margin_bottom = 10.0
+region_rect = Rect2(287.73477, 105.4297, 32.17743, 16.371552)
+modulate_color = Color(0.45840502, 0.45840508, 0.45840502, 0.60784316)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_cxtjq"]
+load_path = "res://.godot/imported/32x32-Tilesheet.png-3c4ed077e1d19d9f0b35a36ce4018d6c.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_00ttx"]
+texture = SubResource("CompressedTexture2D_cxtjq")
+expand_margin_top = 10.0
+expand_margin_bottom = 10.0
+region_rect = Rect2(287.73477, 105.4297, 32.17743, 16.371552)
+modulate_color = Color(1, 1, 1, 0.60784316)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_00ttx"]
+load_path = "res://.godot/imported/32x32-Tilesheet.png-3c4ed077e1d19d9f0b35a36ce4018d6c.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nfp10"]
+texture = SubResource("CompressedTexture2D_00ttx")
+expand_margin_top = 10.0
+expand_margin_bottom = 10.0
+region_rect = Rect2(287.73477, 105.4297, 32.17743, 16.371552)
+modulate_color = Color(0.45840502, 0.45840508, 0.45840502, 0.60784316)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nfp10"]
+load_path = "res://.godot/imported/32x32-Tilesheet.png-3c4ed077e1d19d9f0b35a36ce4018d6c.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i8sei"]
+texture = SubResource("CompressedTexture2D_nfp10")
+expand_margin_top = 10.0
+expand_margin_bottom = 10.0
+region_rect = Rect2(287.73477, 105.4297, 32.17743, 16.371552)
+modulate_color = Color(1, 1, 1, 0.60784316)
+
+[node name="PauseHUD" type="CanvasLayer" unique_id=621579335]
+process_mode = 3
+layer = 100
+script = ExtResource("1_lh0r0")
+
+[node name="TopBar" type="Control" parent="." unique_id=1429256596]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuButton" type="Button" parent="TopBar" unique_id=124682568]
+layout_mode = 0
+offset_left = 1077.0
+offset_top = 11.0
+offset_right = 1136.0
+offset_bottom = 70.0
+icon = SubResource("AtlasTexture_v22qg")
+flat = true
+expand_icon = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TopBar/MenuButton" unique_id=110328524]
+position = Vector2(29.999998, 28.999998)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_nw33a")
+
+[node name="PauseButton" type="Button" parent="TopBar" unique_id=470939715]
+layout_mode = 0
+offset_left = 1011.0
+offset_top = 11.0
+offset_right = 1070.0
+offset_bottom = 70.0
+icon = SubResource("AtlasTexture_v22qg")
+flat = true
+expand_icon = true
+
+[node name="Sprite2D" type="Sprite2D" parent="TopBar/PauseButton" unique_id=1263786011]
+position = Vector2(30, 29)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("4_sbgmj")
+
+[node name="PausePanel" type="PanelContainer" parent="." unique_id=2125415153]
+texture_filter = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -212.0
+offset_top = -226.62299
+offset_right = 212.0
+offset_bottom = 226.62299
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+theme_override_styles/panel = SubResource("StyleBoxTexture_vodl4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PausePanel" unique_id=16246587]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 34
+alignment = 1
+
+[node name="Label" type="Label" parent="PausePanel/VBoxContainer" unique_id=1707306384]
+modulate = Color(0.9045856, 0.77702904, 0.6605643, 1)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_c42go")
+theme_override_font_sizes/font_size = 24
+text = "Game Paused"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ContinueBtn" type="Button" parent="PausePanel/VBoxContainer" unique_id=1890234854]
+texture_filter = 1
+layout_mode = 2
+theme_override_constants/h_separation = 4
+theme_override_fonts/font = ExtResource("5_c42go")
+theme_override_styles/normal = SubResource("StyleBoxTexture_v31rm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_m0gja")
+theme_override_styles/hover = SubResource("StyleBoxTexture_nw33a")
+text = "Continue"
+
+[node name="RestartBtn" type="Button" parent="PausePanel/VBoxContainer" unique_id=1442931451]
+texture_filter = 1
+layout_mode = 2
+theme_override_constants/h_separation = 4
+theme_override_fonts/font = ExtResource("5_c42go")
+theme_override_styles/normal = SubResource("StyleBoxTexture_v31rm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_sbgmj")
+theme_override_styles/hover = SubResource("StyleBoxTexture_c42go")
+text = "Restart this Level"
+
+[node name="SkipNextBtn" type="Button" parent="PausePanel/VBoxContainer" unique_id=663563199]
+texture_filter = 1
+layout_mode = 2
+theme_override_constants/h_separation = 4
+theme_override_fonts/font = ExtResource("5_c42go")
+theme_override_styles/normal = SubResource("StyleBoxTexture_v31rm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cxtjq")
+theme_override_styles/hover = SubResource("StyleBoxTexture_00ttx")
+text = "Skip to next Level"
+
+[node name="QuitBtn" type="Button" parent="PausePanel/VBoxContainer" unique_id=2114404364]
+texture_filter = 1
+layout_mode = 2
+theme_override_constants/h_separation = 4
+theme_override_fonts/font = ExtResource("5_c42go")
+theme_override_styles/normal = SubResource("StyleBoxTexture_v31rm")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_nfp10")
+theme_override_styles/hover = SubResource("StyleBoxTexture_i8sei")
+text = "Quit
+"

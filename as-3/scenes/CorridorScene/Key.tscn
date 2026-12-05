@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cb5hq3n8hp2um"]
+[gd_scene format=3 uid="uid://cd2u8pnslpfv5"]
 
 [ext_resource type="Script" uid="uid://cdyfjy4blbeeh" path="res://scripts/key.gd" id="1_key"]
 [ext_resource type="Texture2D" uid="uid://b5ypg473n73vk" path="res://assets/LibraryLevel/key.png" id="2_kp4gi"]
@@ -6,7 +6,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_key"]
 radius = 22.0
 
-[node name="Key" type="Area2D" unique_id=1870129204]
+[node name="Key" type="Area2D" unique_id=1870129204 groups=["persist_state"]]
 collision_layer = 0
 monitorable = false
 script = ExtResource("1_key")

@@ -6,19 +6,19 @@
 [ext_resource type="Texture2D" uid="uid://cggwfbt1setr7" path="res://assets/CorridorLevel/BG_corridor.png" id="3_xyj84"]
 [ext_resource type="PackedScene" uid="uid://druh8lp222am" path="res://scenes/CorridorScene/BluePlane.tscn" id="4_blue_plane"]
 [ext_resource type="PackedScene" uid="uid://brt2404jvuwrf" path="res://scenes/CorridorScene/WhiteXPlatform.tscn" id="5_platform"]
-[ext_resource type="PackedScene" uid="uid://cb5hq3n8hp2um" path="res://scenes/CorridorScene/Key.tscn" id="6_key"]
+[ext_resource type="PackedScene" uid="uid://cd2u8pnslpfv5" path="res://scenes/CorridorScene/Key.tscn" id="6_key"]
 [ext_resource type="PackedScene" uid="uid://dmd8xkl7jpxnt" path="res://scenes/CorridorScene/Hazard.tscn" id="7_hazard"]
 [ext_resource type="PackedScene" uid="uid://ld7djhstdemv" path="res://scenes/CorridorScene/Painting.tscn" id="8_painting"]
 [ext_resource type="PackedScene" uid="uid://cp3csm510tve4" path="res://scenes/CorridorScene/ExitGate.tscn" id="9_gate"]
 [ext_resource type="PackedScene" uid="uid://d0ddbcithwq1q" path="res://scenes/CorridorScene/HUD.tscn" id="10_hud"]
 [ext_resource type="Texture2D" uid="uid://ctvq154haafim" path="res://assets/CorridorLevel/stuff_11.png" id="11_opqd1"]
 [ext_resource type="PackedScene" uid="uid://dp5cjl6wy8xth" path="res://scenes/CorridorScene/StoneBlock.tscn" id="11_stone"]
-[ext_resource type="PackedScene" uid="uid://cl5vaxqirh3i7" path="res://scenes/CorridorScene/KillWall.tscn" id="12_kill_wall"]
+[ext_resource type="PackedScene" path="res://scenes/CorridorScene/KillWall.tscn" id="12_kill_wall"]
 [ext_resource type="Script" uid="uid://bpn8f46wkfgmi" path="res://scripts/game_state.gd" id="13_m0xki"]
 [ext_resource type="Texture2D" uid="uid://d2u8ald6hhmb6" path="res://assets/CorridorLevel/stuff_13.png" id="14_opqd1"]
 [ext_resource type="Texture2D" uid="uid://d0h64fg14alty" path="res://assets/CorridorLevel/exit_gate.png" id="14_yjfa5"]
 [ext_resource type="Texture2D" uid="uid://gjl2vkba3hsw" path="res://assets/CorridorLevel/stuff_14.png" id="16_gips2"]
-[ext_resource type="PackedScene" uid="uid://btk3x3fn6ocdf" path="res://scenes/CorridorScene/EnemyPatrol.tscn" id="17_d520w"]
+[ext_resource type="PackedScene" path="res://scenes/CorridorScene/EnemyPatrol.tscn" id="17_d520w"]
 [ext_resource type="Script" uid="uid://baa5qs3i63gng" path="res://scripts/CorridorLevel/tutorial_gate.gd" id="19_0mwhn"]
 [ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://assets/LibraryLevel/PixelifySans-Regular.ttf" id="21_ayqv6"]
 [ext_resource type="AudioStream" uid="uid://bi8thddx0xk60" path="res://assets/CorridorLevel/audio/CorridorBgm.mp3" id="23_4vpsc"]
@@ -180,7 +180,7 @@ position = Vector2(1770, 629)
 size = Vector2(110, 16)
 start_offset = 0.7
 
-[node name="Keys" type="Node2D" parent="." unique_id=1825667564]
+[node name="Keys" type="Node2D" parent="." unique_id=1825667564 groups=["persist_state"]]
 
 [node name="Key1" parent="Keys" unique_id=757373510 instance=ExtResource("6_key")]
 position = Vector2(927, 641)
@@ -301,7 +301,7 @@ position = Vector2(2061, 837)
 [node name="EnemyPatrol3" parent="." unique_id=75716030 instance=ExtResource("17_d520w")]
 position = Vector2(1966, 662)
 
-[node name="TutorialGate" type="Node2D" parent="." unique_id=332597123]
+[node name="TutorialGate" type="Node2D" parent="." unique_id=332597123 groups=["persist_state"]]
 script = ExtResource("19_0mwhn")
 
 [node name="Gate" type="StaticBody2D" parent="TutorialGate" unique_id=898225415 groups=["wand_ignore"]]

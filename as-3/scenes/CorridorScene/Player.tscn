@@ -156,7 +156,7 @@ animations = [{
 radius = 12.0
 height = 42.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1293555743]
+[node name="Player" type="CharacterBody2D" unique_id=1293555743 groups=["player"]]
 script = ExtResource("1_p25v8")
 
 [node name="Visual" type="Node2D" parent="." unique_id=884684131]

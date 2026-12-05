@@ -58,7 +58,7 @@ animations = [{
 radius = 41.0
 height = 148.0
 
-[node name="Portal" type="Area2D" unique_id=1799007248]
+[node name="Portal" type="Area2D" unique_id=1799007248 groups=["persist_state"]]
 script = ExtResource("1_2mu2i")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1144060544]

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="As3"
-run/main_scene="uid://68ymd6gslvnn"
+run/main_scene="uid://coa6614uty4ah"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -19,11 +19,18 @@ config/icon="res://icon.svg"
 
 LoadingScreen="*uid://cxoq8wohfxcal"
 GravityLoadingScreen="*uid://c4jqaae02pdfq"
+GameManager="*uid://rhqg0b4o51ec"
+PauseHud="*uid://dbgnbj3w47fga"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[global_group]
+
+player=""
+persist_state=""
 
 [input]
 

@@ -7,7 +7,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l3ike"]
 size = Vector2(30.840536, 73.408875)
 
-[node name="Key" type="Area2D" unique_id=1436166344]
+[node name="Key" type="Area2D" unique_id=1436166344 groups=["persist_state"]]
 script = ExtResource("1_xjm42")
 
 [node name="aura" type="Sprite2D" parent="." unique_id=1951602547]

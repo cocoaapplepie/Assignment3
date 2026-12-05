@@ -1,0 +1,214 @@
+[gd_scene format=3 uid="uid://coa6614uty4ah"]
+
+[ext_resource type="Script" uid="uid://b5cl12peg707p" path="res://scripts/DormLevel/main_menu.gd" id="1_3em3o"]
+[ext_resource type="Texture2D" uid="uid://b67v5h60ladm4" path="res://assets/DormLevel/Gothic Library – 2D Pixel Art Asset Pack/Terrain/Tile (4).png" id="1_378qg"]
+[ext_resource type="Texture2D" uid="uid://bot6qc61c5ena" path="res://assets/CorridorLevel/Player.png" id="2_id2f7"]
+[ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://assets/LibraryLevel/PixelifySans-Regular.ttf" id="3_378qg"]
+[ext_resource type="AudioStream" uid="uid://dfvswd8lnqa0o" path="res://assets/DormLevel/music/MenuBackgroundMusic.mp3" id="4_378qg"]
+[ext_resource type="Texture2D" uid="uid://b55clepf44w7k" path="res://assets/DormLevel/32x32-Tilesheet.png" id="6_k0di6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_utwf7"]
+atlas = ExtResource("2_id2f7")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_id2f7"]
+atlas = ExtResource("2_id2f7")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vjahr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_utwf7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_id2f7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="Animation" id="Animation_378qg"]
+resource_name = "idle"
+loop_mode = 1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3em3o"]
+_data = {
+&"idle": SubResource("Animation_378qg")
+}
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lh0r0"]
+texture = ExtResource("6_k0di6")
+region_rect = Rect2(0, 103.80556, 63.701164, 19.32685)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_k0di6"]
+load_path = "res://.godot/imported/32x32-Tilesheet.png-3c4ed077e1d19d9f0b35a36ce4018d6c.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ki7m1"]
+texture = SubResource("CompressedTexture2D_k0di6")
+region_rect = Rect2(0, 103.80556, 63.701164, 19.32685)
+modulate_color = Color(0.49019608, 0.49019608, 0.49019608, 0.60784316)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ki7m1"]
+load_path = "res://.godot/imported/32x32-Tilesheet.png-3c4ed077e1d19d9f0b35a36ce4018d6c.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4nwuk"]
+texture = SubResource("CompressedTexture2D_ki7m1")
+region_rect = Rect2(0, 103.80556, 63.701164, 19.32685)
+modulate_color = Color(1, 1, 1, 0.60784316)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4nwuk"]
+load_path = "res://.godot/imported/32x32-Tilesheet.png-3c4ed077e1d19d9f0b35a36ce4018d6c.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k36ri"]
+texture = SubResource("CompressedTexture2D_4nwuk")
+region_rect = Rect2(0, 103.80556, 63.701164, 19.32685)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_k36ri"]
+load_path = "res://.godot/imported/32x32-Tilesheet.png-3c4ed077e1d19d9f0b35a36ce4018d6c.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vjr1r"]
+texture = SubResource("CompressedTexture2D_k36ri")
+region_rect = Rect2(0, 103.80556, 63.701164, 19.32685)
+modulate_color = Color(0.49019608, 0.49019608, 0.49019608, 0.60784316)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_g5hwo"]
+load_path = "res://.godot/imported/32x32-Tilesheet.png-3c4ed077e1d19d9f0b35a36ce4018d6c.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eqnuw"]
+texture = SubResource("CompressedTexture2D_g5hwo")
+region_rect = Rect2(0, 103.80556, 63.701164, 19.32685)
+modulate_color = Color(1, 1, 1, 0.60784316)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_gy1fs"]
+load_path = "res://.godot/imported/32x32-Tilesheet.png-3c4ed077e1d19d9f0b35a36ce4018d6c.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q2au8"]
+texture = SubResource("CompressedTexture2D_gy1fs")
+region_rect = Rect2(0, 103.80556, 63.701164, 19.32685)
+modulate_color = Color(0.49019608, 0.49019608, 0.49019608, 0.60784316)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_vjr1r"]
+load_path = "res://.godot/imported/32x32-Tilesheet.png-3c4ed077e1d19d9f0b35a36ce4018d6c.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ur0mc"]
+texture = SubResource("CompressedTexture2D_vjr1r")
+region_rect = Rect2(0, 103.80556, 63.701164, 19.32685)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ur0mc"]
+load_path = "res://.godot/imported/32x32-Tilesheet.png-3c4ed077e1d19d9f0b35a36ce4018d6c.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g5hwo"]
+texture = SubResource("CompressedTexture2D_ur0mc")
+region_rect = Rect2(0, 103.80556, 63.701164, 19.32685)
+modulate_color = Color(0.49019608, 0.49019608, 0.49019608, 0.60784316)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_eqnuw"]
+load_path = "res://.godot/imported/32x32-Tilesheet.png-3c4ed077e1d19d9f0b35a36ce4018d6c.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gy1fs"]
+texture = SubResource("CompressedTexture2D_eqnuw")
+region_rect = Rect2(0, 103.80556, 63.701164, 19.32685)
+modulate_color = Color(1, 1, 1, 0.60784316)
+
+[node name="MainMenu" type="Control" unique_id=1251017486]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_3em3o")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1315003112]
+z_index = -1
+texture_filter = 1
+layout_mode = 0
+offset_left = -503.0
+offset_top = -135.0
+offset_right = 2116.3782
+offset_bottom = 706.116
+texture = ExtResource("1_378qg")
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=920446312]
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=501050397]
+z_index = -1
+color = Color(0.2159017, 0.21590173, 0.2159017, 1)
+blend_mode = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1005379092]
+texture_filter = 1
+position = Vector2(280, 543)
+scale = Vector2(4.5, 4.5)
+sprite_frames = SubResource("SpriteFrames_vjahr")
+autoplay = "default"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2083511203]
+libraries/ = SubResource("AnimationLibrary_3em3o")
+autoplay = &"idle"
+
+[node name="Title" type="Label" parent="." unique_id=991052118]
+layout_mode = 0
+offset_left = 338.0
+offset_top = 68.0
+offset_right = 863.0
+offset_bottom = 265.0
+theme_override_colors/font_color = Color(0.62, 0.19468, 0.09920002, 1)
+theme_override_colors/font_shadow_color = Color(0.1369088, 0.08450753, 0.10383237, 0.90588236)
+theme_override_colors/font_outline_color = Color(1.1291975, 0.9234128, 0.5679664, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("3_378qg")
+theme_override_font_sizes/font_size = 80
+text = "Threefold
+Magic"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MenuBGM" type="AudioStreamPlayer" parent="." unique_id=572507077]
+stream = ExtResource("4_378qg")
+volume_db = -4.0
+autoplay = true
+parameters/looping = true
+
+[node name="StartButton" type="Button" parent="." unique_id=581660745]
+layout_mode = 0
+offset_left = 435.0
+offset_top = 300.0
+offset_right = 774.0
+offset_bottom = 370.0
+theme_override_fonts/font = ExtResource("3_378qg")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_lh0r0")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ki7m1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4nwuk")
+text = "Start"
+
+[node name="ContinueButton" type="Button" parent="." unique_id=885919279]
+layout_mode = 0
+offset_left = 435.0
+offset_top = 390.0
+offset_right = 774.0
+offset_bottom = 460.0
+theme_override_fonts/font = ExtResource("3_378qg")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_k36ri")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vjr1r")
+theme_override_styles/hover = SubResource("StyleBoxTexture_eqnuw")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_q2au8")
+text = "Continue
+"
+
+[node name="QuitButton" type="Button" parent="." unique_id=1184412708]
+layout_mode = 0
+offset_left = 435.0
+offset_top = 480.0
+offset_right = 774.0
+offset_bottom = 550.0
+theme_override_fonts/font = ExtResource("3_378qg")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_ur0mc")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_g5hwo")
+theme_override_styles/hover = SubResource("StyleBoxTexture_gy1fs")
+text = "Quit
+
+"

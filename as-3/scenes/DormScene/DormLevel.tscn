@@ -483,7 +483,7 @@ texture = SubResource("GradientTexture1D_eugn2")
 region_rect = Rect2(0, -6.03006, 265.00684, 16.03006)
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=18339732]
-color = Color(0.35343763, 0.35343757, 0.3534376, 1)
+color = Color(0.3198733, 0.31987324, 0.31987324, 1)
 blend_mode = 1
 
 [node name="MuralLight" parent="." unique_id=2068459544 node_paths=PackedStringArray("dialog_box", "speaker_label", "body_label") instance=ExtResource("7_e0ql0")]
@@ -794,7 +794,7 @@ parameters/looping = false
 
 [node name="Player" parent="." unique_id=931642991 instance=ExtResource("1_ucj8v")]
 z_index = 1
-position = Vector2(2163, 849)
+position = Vector2(19, -290)
 scale = Vector2(2.3, 2.3)
 speed = 380.0
 

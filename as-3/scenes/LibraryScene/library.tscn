@@ -189,7 +189,7 @@ position = Vector2(17048, 333)
 position = Vector2(150, 353)
 control_guide = NodePath("../CanvasLayer/ControlGuide")
 
-[node name="BroomPickup" type="Area2D" parent="." unique_id=513653262]
+[node name="BroomPickup" type="Area2D" parent="." unique_id=513653262 groups=["persist_state"]]
 position = Vector2(603, 349)
 script = ExtResource("6_fuqdg")
 
@@ -304,7 +304,7 @@ script = ExtResource("12_6oxy5")
 [node name="Key" parent="DoorMechanism" unique_id=1436166344 instance=ExtResource("13_44chi")]
 position = Vector2(3109, 358)
 
-[node name="TopDoor" type="Area2D" parent="DoorMechanism" unique_id=1841870844]
+[node name="TopDoor" type="Area2D" parent="DoorMechanism" unique_id=1841870844 groups=["persist_state"]]
 position = Vector2(3549, 2)
 
 [node name="Sprite2D" type="Sprite2D" parent="DoorMechanism/TopDoor" unique_id=602971868]
@@ -319,7 +319,7 @@ region_rect = Rect2(800.3622, 254.54398, 27.798645, 81.89334)
 position = Vector2(0, 158.75)
 shape = SubResource("RectangleShape2D_o7pdq")
 
-[node name="BottomDoor" type="Area2D" parent="DoorMechanism" unique_id=66455602]
+[node name="BottomDoor" type="Area2D" parent="DoorMechanism" unique_id=66455602 groups=["persist_state"]]
 position = Vector2(3547, 644)
 
 [node name="Sprite2D" type="Sprite2D" parent="DoorMechanism/BottomDoor" unique_id=1837061904]
@@ -346,7 +346,7 @@ script = ExtResource("12_6oxy5")
 [node name="Key" parent="DoorMechanism2" unique_id=435498739 instance=ExtResource("13_44chi")]
 position = Vector2(2987, 433)
 
-[node name="TopDoor" type="Area2D" parent="DoorMechanism2" unique_id=29282580]
+[node name="TopDoor" type="Area2D" parent="DoorMechanism2" unique_id=29282580 groups=["persist_state"]]
 position = Vector2(3373, 16)
 
 [node name="Sprite2D" type="Sprite2D" parent="DoorMechanism2/TopDoor" unique_id=437102809]
@@ -361,7 +361,7 @@ region_rect = Rect2(800.3622, 254.54398, 27.798645, 81.89334)
 position = Vector2(0, 158.75)
 shape = SubResource("RectangleShape2D_o7pdq")
 
-[node name="BottomDoor" type="Area2D" parent="DoorMechanism2" unique_id=1528132675]
+[node name="BottomDoor" type="Area2D" parent="DoorMechanism2" unique_id=1528132675 groups=["persist_state"]]
 position = Vector2(3371, 658)
 
 [node name="Sprite2D" type="Sprite2D" parent="DoorMechanism2/BottomDoor" unique_id=1206766173]
@@ -377,7 +377,7 @@ region_rect = Rect2(800.3622, 254.54398, 27.798645, 81.89334)
 position = Vector2(1, -154.375)
 shape = SubResource("RectangleShape2D_o7pdq")
 
-[node name="Checkpoint2" type="Area2D" parent="DoorMechanism2" unique_id=859816780]
+[node name="Checkpoint2" type="Area2D" parent="DoorMechanism2" unique_id=859816780 groups=["persist_state"]]
 position = Vector2(3576.75, 335.5)
 script = ExtResource("14_c6fhj")
 
@@ -392,7 +392,7 @@ volume_db = 4.0
 [node name="Obstacle2" parent="." unique_id=1501869012 instance=ExtResource("5_eee03")]
 position = Vector2(11080, 600)
 
-[node name="Checkpoint" type="Area2D" parent="." unique_id=1867707367]
+[node name="Checkpoint" type="Area2D" parent="." unique_id=1867707367 groups=["persist_state"]]
 position = Vector2(4329, 338)
 script = ExtResource("14_k0fti")
 
@@ -438,7 +438,7 @@ position = Vector2(15539, 585)
 [node name="Obstacle17" parent="." unique_id=1466987860 instance=ExtResource("6_nq808")]
 position = Vector2(15533, 4)
 
-[node name="Potion" parent="." unique_id=431267061 instance=ExtResource("20_qory3")]
+[node name="Potion" parent="." unique_id=431267061 groups=["persist_state"] instance=ExtResource("20_qory3")]
 position = Vector2(16458, 335)
 
 [node name="Obstacle19" parent="." unique_id=700422144 instance=ExtResource("7_d6jfu")]

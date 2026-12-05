@@ -87,7 +87,7 @@ size = Vector2(45, 95)
 radius = 14.000004
 height = 48.0
 
-[node name="Player" type="CharacterBody2D" unique_id=685727195]
+[node name="Player" type="CharacterBody2D" unique_id=685727195 groups=["player"]]
 script = ExtResource("1_te5hk")
 
 [node name="Halo" type="Sprite2D" parent="." unique_id=331754064]
