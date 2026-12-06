@@ -9,17 +9,14 @@ var _dialog_lock := 0.0
 @onready var dialog_panel: PanelContainer = $Root/DialogPanel
 @onready var speaker_label: Label = $Root/DialogPanel/VBox/SpeakerLabel
 @onready var body_label: RichTextLabel = $Root/DialogPanel/VBox/BodyLabel
-@onready var complete_panel: PanelContainer = $Root/CompletePanel
 
 func _ready() -> void:
 	game_state.keys_changed.connect(_on_keys_changed)
 	game_state.prompt_changed.connect(_on_prompt_changed)
 	game_state.dialog_requested.connect(_on_dialog_requested)
 	game_state.dialog_closed.connect(_on_dialog_closed)
-	game_state.level_completed.connect(_on_level_completed)
 	prompt_label.text = ""
 	dialog_panel.visible = false
-	complete_panel.visible = false
 	_on_keys_changed(game_state.collected_keys, game_state.total_keys)
 
 func _process(delta: float) -> void:
@@ -37,7 +34,6 @@ func _on_prompt_changed(text: String) -> void:
 	var show := text != ""
 	prompt_label.visible = show
 	if prompt_icon != null:
-		# 门未开的提示不显示图标
 		prompt_icon.visible = show and not text.begins_with("Seal Not Broken")
 
 func _on_dialog_requested(speaker: String, lines: PackedStringArray) -> void:
@@ -48,10 +44,6 @@ func _on_dialog_requested(speaker: String, lines: PackedStringArray) -> void:
 
 func _on_dialog_closed() -> void:
 	dialog_panel.visible = false
-
-func _on_level_completed() -> void:
-	# complete_panel.visible = true
-	pass
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not dialog_panel.visible or _dialog_lock > 0.0:

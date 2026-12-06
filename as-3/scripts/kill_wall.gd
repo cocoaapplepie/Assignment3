@@ -4,12 +4,12 @@ extends Area2D
 	set(value):
 		size = value
 		_refresh()
-## 是否同时阻挡玩家（默认关闭：只致死、不推挤）
+
 @export var block_player := false:
 	set(value):
 		block_player = value
 		_refresh_blocker()
-## 是否绘制红色符文警示（底部兜底墙可以关掉）
+
 @export var show_runes := true:
 	set(value):
 		show_runes = value
@@ -57,7 +57,6 @@ func _refresh() -> void:
 	_refresh_blocker()
 	queue_redraw()
 
-## 需要挡路时才创建 StaticBody2D（默认不给玩家推挤）
 func _refresh_blocker() -> void:
 	if not is_inside_tree():
 		return
@@ -87,7 +86,6 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	_flash = flash_time
 	queue_redraw()
-	# 与尖刺 Hazard 完全同一条死亡链路（GameState.kill_player）
 	game_state.kill_player()
 
 func _process(delta: float) -> void:

@@ -1,5 +1,5 @@
 extends Area2D
-# 尖刺，碰到立即触发死亡并回到出生点。
+
 @onready var sprite: Sprite2D = get_node_or_null("Sprite")
 @onready var game_state: Node = get_tree().get_first_node_in_group("game_state")
 @export var size := Vector2(64.0, 24.0):

@@ -8,9 +8,7 @@ extends StaticBody2D
 @export var exist_time := 1.0
 @export var blink_time := 0.2
 @export var gone_time := 1.0
-## 起始相位偏移：让多块板子错开节奏（0 = 与关卡同时开始）
 @export var start_offset := 0.0
-## 一个格子的世界尺寸（像素）
 @export var cell_world := 16.0
 
 enum Phase { EXISTING, BLINKING, GONE }
@@ -61,7 +59,6 @@ func _process(delta: float) -> void:
 		_set_solid(phase != Phase.GONE)
 
 	if phase == Phase.BLINKING:
-		# 整块板子做亮度/透明度脉冲（不只闪 ×）
 		_pulse = absf(sin(local * 42.0))
 		modulate.a = 0.40 + 0.55 * _pulse
 		queue_redraw()

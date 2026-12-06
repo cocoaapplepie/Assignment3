@@ -8,11 +8,8 @@ extends Node2D
 @export var complete_delay := 4.0
 
 @export_group("Camera Zoom")
-## 教程阶段的小视野（zoom 越大，视野越小）
 @export var tutorial_camera_zoom := Vector2(2.0, 2.0)
-## 教程结束后的正常视野
 @export var default_camera_zoom := Vector2(1.0, 1.0)
-## 放大回正常视野的过渡时长
 @export var camera_zoom_duration := 0.6
 
 var _tutorial_camera_done := false
@@ -39,7 +36,6 @@ func _ready() -> void:
 		if is_ancestor_of(node):
 			_keys.append(node)
 
-	# 关键：延迟一帧，等 Player 的 _ready 跑完再加组
 	_bind_player.call_deferred()
 
 	if is_instance_valid(game_state):
@@ -77,7 +73,6 @@ func _on_tutorial_completed() -> void:
 
 func _process(delta: float) -> void:
 	if _camera != null and _player != null and not _pending_respawn:
-		# 指数平滑跟随，相机不旋转
 		var t := 1.0 - exp(-8.0 * delta)
 		_camera.global_position = _camera.global_position.lerp(_player.global_position, t)
 		_camera.rotation = 0.0
@@ -97,7 +92,6 @@ func _on_player_died() -> void:
 
 func _do_respawn() -> void:
 	_pending_respawn = false
-	# 保险：如果 _player 还没拿到，再补一次查找
 	if _player == null:
 		_player = get_tree().get_first_node_in_group("player")
 	if _player == null or _spawn == null:
@@ -106,7 +100,6 @@ func _do_respawn() -> void:
 		_player.teleport(_spawn.global_position)
 	else:
 		_player.global_position = _spawn.global_position
-	# 死亡不再重置钥匙进度：已收集的钥匙保持已收集
 	if _camera != null:
 		_camera.global_position = _player.global_position
 
@@ -126,9 +119,8 @@ func _show_complete_later() -> void:
 
 	var ui := level_complete_scene.instantiate()
 
-	# 关键：用 CanvasLayer 包一层，脱离 Camera2D 影响
 	var layer := CanvasLayer.new()
-	layer.layer = 100          # 比 HUD 的 CanvasLayer 高
+	layer.layer = 100
 	get_tree().root.add_child(layer)
 	layer.add_child(ui)
 

@@ -24,7 +24,6 @@ func _goto(path: String) -> void:
 
 	get_tree().paused = false
 
-	# 先把自己所在的容器从 root 下移除，避免切场景后仍盖在上面
 	var parent := get_parent()
 	if parent is CanvasLayer:
 		parent.queue_free()

@@ -2,6 +2,43 @@
 
 [ext_resource type="Script" uid="uid://cijigpf53lrb7" path="res://scripts/CorridorLevel/level_complete.gd" id="1_6u4gx"]
 [ext_resource type="FontFile" uid="uid://c3c8tmd2fqec0" path="res://assets/LibraryLevel/PixelifySans-Regular.ttf" id="2_rt7tf"]
+[ext_resource type="Texture2D" uid="uid://dolfim1ftlnho" path="res://assets/LibraryLevel/UI tile.png" id="3_rt7tf"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6u4gx"]
+texture = ExtResource("3_rt7tf")
+region_rect = Rect2(0, 103.806, 63.928036, 19.18917)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ki7m1"]
+texture = ExtResource("3_rt7tf")
+region_rect = Rect2(64.14234, 104.052284, 63.550133, 18.966942)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k0di6"]
+texture = ExtResource("3_rt7tf")
+region_rect = Rect2(64.451675, 104.01979, 62.91461, 18.86119)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rt7tf"]
+texture = ExtResource("3_rt7tf")
+region_rect = Rect2(0.13462067, 104.03516, 63.599373, 19.16967)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4nwuk"]
+texture = ExtResource("3_rt7tf")
+region_rect = Rect2(63.67725, 103.8582, 64.40431, 19.217804)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k36ri"]
+texture = ExtResource("3_rt7tf")
+region_rect = Rect2(63.8789, 104.02851, 63.992073, 18.746773)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q6mrr"]
+texture = ExtResource("3_rt7tf")
+region_rect = Rect2(0.14232445, 103.89595, 63.877113, 19.184937)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vjr1r"]
+texture = ExtResource("3_rt7tf")
+region_rect = Rect2(63.809425, 104.115776, 64.12571, 19.000206)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ur0mc"]
+texture = ExtResource("3_rt7tf")
+region_rect = Rect2(63.840206, 103.93344, 63.790073, 19.065079)
 
 [node name="LevelComplete" type="Control" unique_id=1415696607]
 process_mode = 3
@@ -35,28 +72,52 @@ grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1102897210]
 layout_mode = 2
+alignment = 1
 
 [node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=113848460]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.61960787, 0.19607843, 0.09803922, 1)
+theme_override_colors/font_shadow_color = Color(0.13725491, 0.08627451, 0.101960786, 0.90588236)
+theme_override_colors/font_outline_color = Color(1.129, 0.923, 0.568, 1)
 theme_override_constants/outline_size = 5
 theme_override_fonts/font = ExtResource("2_rt7tf")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 30
 text = "Congratulations on completing the level!"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="BtnLevel1" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1888628404]
+custom_minimum_size = Vector2(420, 60)
+custom_maximum_size = Vector2(420, -1)
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("2_rt7tf")
 theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxTexture_6u4gx")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ki7m1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_k0di6")
 text = "Restart Level 1: Dorm"
 
 [node name="BtnLevel2" type="Button" parent="CenterContainer/VBoxContainer" unique_id=92627526]
+custom_minimum_size = Vector2(420, 60)
+custom_maximum_size = Vector2(420, -1)
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("2_rt7tf")
 theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxTexture_rt7tf")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4nwuk")
+theme_override_styles/hover = SubResource("StyleBoxTexture_k36ri")
 text = "Restart Level 2: Library"
 
 [node name="BtnLevel3" type="Button" parent="CenterContainer/VBoxContainer" unique_id=215759100]
+custom_minimum_size = Vector2(420, 60)
+custom_maximum_size = Vector2(420, -1)
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("2_rt7tf")
 theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxTexture_q6mrr")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vjr1r")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ur0mc")
 text = "Restart Level 3: Corridor"

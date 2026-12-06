@@ -5,9 +5,7 @@ enum PatrolAxis { AUTO, HORIZONTAL, VERTICAL }
 @export_group("Patrol")
 @export var speed := 60.0
 @export var patrol_axis: PatrolAxis = PatrolAxis.AUTO
-# 小怪所在平台的朝向：默认重力向下（站在水平地面上）
 @export var gravity_dir := Vector2.DOWN
-# 初始朝向：1 = 沿切线正向，-1 = 反向
 @export var start_direction := 1
 @export var turn_at_edge := true
 @export var loop_patrol := true
@@ -23,7 +21,7 @@ func _ready() -> void:
 	add_to_group("enemies")
 	direction = 1 if start_direction >= 0 else -1
 	up_direction = -gravity_dir
-	# 射线只关心地形：忽略自己与玩家，避免被玩家身体误判为"撞墙/到边缘"
+
 	edge_ray.add_exception(self)
 	wall_ray.add_exception(self)
 	var player := get_tree().get_first_node_in_group("player")
@@ -65,7 +63,6 @@ func _physics_process(delta: float) -> void:
 		velocity = velocity.slide(gravity_dir)
 
 func _update_rays(axis: Vector2) -> void:
-	# 探测点放在身体前方偏"脚下"的位置
 	edge_ray.position = axis * float(direction) * 12.0 + gravity_dir * 4.0
 	edge_ray.target_position = gravity_dir * 26.0
 	wall_ray.position = Vector2.ZERO

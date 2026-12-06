@@ -43,7 +43,6 @@ func _on_gravity_changed(new_dir: Vector2) -> void:
 	if _opened:
 		return
 
-	# 只有非默认向下重力才算成功改变重力
 	if not new_dir.is_equal_approx(Vector2.DOWN):
 		_has_shifted = true
 		_try_open()

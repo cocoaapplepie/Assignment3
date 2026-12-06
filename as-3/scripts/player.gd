@@ -2,14 +2,13 @@ extends CharacterBody2D
 
 signal gravity_changed(new_dir: Vector2)
 
-## 魔杖交互状态
 enum WandState { IDLE, AIMING }
 @onready var game_state: Node = get_tree().get_first_node_in_group("game_state")
 @export_group("Movement")
 @export var move_speed := 250.0
 @export var ground_accel := 2400.0
 @export var air_accel := 1500.0
-## 跳跃初速 620 + 重力 1500 → 跳跃高度约 128px，可跨上 90~120px 的台阶
+
 @export var jump_speed := 620.0
 @export var gravity_strength := 1500.0
 @export var terminal_speed := 1100.0
@@ -18,9 +17,7 @@ enum WandState { IDLE, AIMING }
 @export var jump_cut := 0.45
 
 @export_group("Wand")
-## 魔杖射线最大长度（像素），可在编辑器里调
 @export var wand_range := 400.0
-## 射线只与这一层发生碰撞（默认第 1 层：蓝平面 / 平台 / 地面）
 @export var wand_collision_mask := 1
 @export var snap_duration := 0.14
 @export var collision_radius := 14.0
@@ -28,13 +25,11 @@ enum WandState { IDLE, AIMING }
 @export_group("Wand Preview")
 @export var preview_enabled := true
 
-# 角色动画
 @onready var visual: Node2D = $Visual
 @onready var anim: AnimatedSprite2D = get_node_or_null("Visual/Player")
 @onready var preview: Node2D = get_node_or_null("WandPreview")
 @onready var _shape: CollisionShape2D = $CollisionShape2D
 
-#角色音效
 @onready var sfx_jump: AudioStreamPlayer = get_node_or_null("SFX_Jump")
 @onready var sfx_hurt: AudioStreamPlayer = get_node_or_null("SFX_Hurt")
 @onready var sfx_aim: AudioStreamPlayer = get_node_or_null("SFX_Aim")
@@ -59,10 +54,8 @@ func _ready() -> void:
 		_shape.shape = circle
 	_apply_gravity_orientation()
 	
-	# 关键：延迟一帧连接，且要判空
 	_connect_game_state.call_deferred()
 
-	# 窗口失焦 / 鼠标移出窗口时取消瞄准，避免漏掉松开事件后残留状态
 	var win := get_window()
 	if win != null:
 		if win.has_signal("focus_exited"):
@@ -72,15 +65,12 @@ func _ready() -> void:
 	_hide_preview()
 	_play_anim("idle", true)
 
-# ------------------------------------------------------------------ 状态查询
 func is_aiming() -> bool:
 	return wand_state == WandState.AIMING
 
-## 只在游戏暂停时禁用瞄准（对话是非模态的，不阻塞魔杖操作）
 func is_aim_blocked() -> bool:
 	return get_tree().paused
 
-## 是否允许进入 AIMING：对话/暂停/吸附动画中都不允许
 func can_aim() -> bool:
 	return not is_aim_blocked() and not _snapping
 
@@ -94,21 +84,15 @@ func _apply_gravity_orientation() -> void:
 		visual.rotation = gravity_dir.angle() - PI * 0.5
 		visual.scale = Vector2(float(facing), 1.0)
 
-# ------------------------------------------------------------------ 魔杖：几何计算
-## 瞄准方向：从玩家指向鼠标世界坐标。
 func aim_direction() -> Vector2:
 	var to_mouse := get_global_mouse_position() - global_position
 	if to_mouse.length() < 4.0:
 		return gravity_tangent() * float(facing)
 	return to_mouse.normalized()
 
-## 吸附落点公式（唯一实现）：命中点沿法线外移「角色半径 + 2px」。
-## 虚线预览与真正的吸附位移都调用它，保证"虚线指哪，人就落到哪"。
 func landing_position(hit_point: Vector2, hit_normal: Vector2) -> Vector2:
 	return hit_point + hit_normal.normalized() * (collision_radius + 2.0)
 
-## 沿给定方向做一条 wand_range 长的射线。
-## hit：射线上是否有东西；valid：命中的是不是蓝色重力锚点。
 func cast_wand(dir: Vector2) -> Dictionary:
 	var space := get_world_2d().direct_space_state
 	var from := global_position
@@ -123,7 +107,6 @@ func cast_wand(dir: Vector2) -> Dictionary:
 
 	var collider: Object = result.get("collider")
 	var valid := collider != null and is_instance_valid(collider) and (collider as Node).is_in_group("blue_plane")
-	# 在 wand_ignore 组里（比如教程门）：命中但静默，不画红 × / 文字
 	var silent := collider != null and is_instance_valid(collider) and (collider as Node).is_in_group("wand_ignore")
 
 	return {
@@ -135,12 +118,10 @@ func cast_wand(dir: Vector2) -> Dictionary:
 		"collider": collider,
 	}
 
-# ------------------------------------------------------------------ 魔杖：状态机
 func _hide_preview() -> void:
 	if preview != null:
 		preview.visible = false
 
-## 立即取消瞄准：回到 IDLE、隐藏虚线，不产生位移。
 func _cancel_aim() -> void:
 	wand_state = WandState.IDLE
 	_hide_preview()
@@ -153,7 +134,6 @@ func _start_aim() -> void:
 	_play_sfx(sfx_aim)
 	_refresh_preview()
 
-## AIMING 期间每帧刷新虚线（不产生任何物理副作用）
 func _refresh_preview() -> void:
 	if preview == null:
 		return
@@ -167,15 +147,13 @@ func _refresh_preview() -> void:
 	var has_landing := false
 	if cast.valid:
 		landing = landing_position(cast.point, cast.normal)
-		# 已经站在该平面上时不再显示落点标记，避免标记与角色重叠
 		has_landing = landing.distance_to(global_position) > collision_radius * 2.5
 	preview.visible = true
 	preview.update_path(global_position, cast.hit, cast.valid, cast.silent, cast.point, has_landing, landing, limit_point)
 
-## 松开左键：用松开瞬间的鼠标位置重新判定，有效才执行位移。
 func _release_wand() -> void:
 	wand_state = WandState.IDLE
-	_hide_preview()  # 松开后虚线立即消失，不在位移动画期间残留
+	_hide_preview()
 	_stop_sfx(sfx_aim)
 	
 	if is_aim_blocked() or _snapping:
@@ -183,7 +161,6 @@ func _release_wand() -> void:
 	var dir := aim_direction()
 	var cast := cast_wand(dir)
 	if not cast.valid:
-		# 未命中蓝色平面 / 超出 wand_range：不位移，给失败反馈
 		if preview != null and preview.has_method("play_failure"):
 			preview.play_failure()
 		return
@@ -192,14 +169,11 @@ func _release_wand() -> void:
 		preview.play_success(target)
 	_attach_to_plane(cast.point, cast.normal)
 
-## 命中蓝色平面：短距离平滑吸附 + 切换重力。
 func _attach_to_plane(point: Vector2, normal: Vector2) -> void:
 	var n := normal.normalized()
 	var new_gravity := -n
-	# 与虚线预览共用同一落点公式
 	var target_pos := landing_position(point, normal)
 
-	# 吸附开始时检查一次：落点若落在致死墙里，直接判定死亡而不是钻进去
 	if overlaps_kill_wall(target_pos):
 		if is_instance_valid(game_state):
 			game_state.kill_player()
@@ -223,15 +197,10 @@ func _attach_to_plane(point: Vector2, normal: Vector2) -> void:
 	_snapping = false
 	gravity_changed.emit(gravity_dir)
 
-	# 吸附结束时再检查一次：防止落点被人为塞进致死墙而卡住
 	if overlaps_kill_wall(global_position):
 		if is_instance_valid(game_state):
 			game_state.kill_player()
 
-# ------------------------------------------------------------------ 致死墙 / 重力兜底
-## 用与角色碰撞体等大的圆形做一次形状查询，只看 KillWall。
-## 注意：普通墙体（StaticBody2D / StoneBlock）不在 "kill_wall" 组里，
-## 所以贴墙行走永远不会被误判致死。
 func overlaps_kill_wall(at_position: Vector2) -> bool:
 	if not is_inside_tree():
 		return false
@@ -254,7 +223,6 @@ func overlaps_kill_wall(at_position: Vector2) -> bool:
 			return true
 	return false
 
-## 死亡反馈：角色短暂闪烁（配合 KillWall 的红闪）
 func _on_player_died() -> void:
 	_cancel_aim()
 	_play_sfx(sfx_hurt)
@@ -277,7 +245,6 @@ func _update_wand_state() -> void:
 	var held := Input.is_action_pressed("use_wand")
 
 	if wand_state == WandState.IDLE:
-		# 只在"刚按下"进入 AIMING，绝不在按下瞬间位移
 		if Input.is_action_just_pressed("use_wand") and can_aim():
 			_start_aim()
 		else:
@@ -285,22 +252,20 @@ func _update_wand_state() -> void:
 		return
 
 	# ---- AIMING ----
-	# 对话 / 暂停 / 吸附动画中：立即取消，且不会位移
 	if is_aim_blocked() or _snapping:
 		_cancel_aim()
 		return
-	# 正常松开：执行释放逻辑
+
 	if Input.is_action_just_released("use_wand"):
 		_release_wand()
 		return
-	# 兜底：按键已经松开但没收到松开事件（失焦等）→ 只取消，不位移
+
 	if not held:
 		_cancel_aim()
 		return
-	# 按住期间每帧刷新虚线，允许同时移动/跳跃
+
 	_refresh_preview()
 
-# ------------------------------------------------------------------ 主循环
 func _process(_delta: float) -> void:
 	_update_wand_state()
 
@@ -311,18 +276,15 @@ func _physics_process(delta: float) -> void:
 	var tangent := gravity_tangent()
 	var axis := Input.get_axis("move_left", "move_right")
 
-	# 把速度分解为"沿重力方向"和"沿地面切线"两个分量
 	var along := velocity.dot(gravity_dir)
 	var side := velocity.dot(tangent)
 	var accel := ground_accel if is_on_floor() else air_accel
 	side = move_toward(side, axis * move_speed, accel * delta)
 
-	# 跳跃缓冲：落地前按跳跃也会缓冲
 	if Input.is_action_just_pressed("jump"):
 		_buffer = jump_buffer
 	else:
 		_buffer = maxf(_buffer - delta, 0.0)
-	# 土狼时间：离开平台后仍允许短暂起跳
 	if is_on_floor():
 		_coyote = coyote_time
 	else:
@@ -338,7 +300,6 @@ func _physics_process(delta: float) -> void:
 
 	if not jumped:
 		along = minf(along + gravity_strength * delta, terminal_speed)
-	# 松开跳跃键截断上升速度，实现可变跳跃高度
 	if Input.is_action_just_released("jump") and along < 0.0:
 		along *= jump_cut
 
@@ -350,13 +311,11 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-	# 贴地时清掉沿重力方向的残留分量，避免离地瞬间"粘"在表面上
 	if is_on_floor():
 		velocity = velocity.slide(gravity_dir)
 		
 	_update_animation(velocity.dot(tangent))
 
-## 传送到指定位置（死亡重生用）。会取消瞄准、清掉重力恢复 Tween 并恢复默认重力。
 func teleport(pos: Vector2) -> void:
 	_cancel_aim()
 	_snapping = false

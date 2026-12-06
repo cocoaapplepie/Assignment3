@@ -1,5 +1,5 @@
 extends Area2D
-# 出口门禁。收集 required_keys 把钥匙后自动解锁；解锁后玩家进入即通关。
+
 @onready var sprite_locked: Sprite2D = get_node_or_null("GateLocked")
 @onready var sprite_unlocked: Sprite2D = get_node_or_null("GateUnlocked")
 
@@ -14,7 +14,6 @@ var unlocked := false
 var _player_inside := false
 var _t := 0.0
 
-# 锁定状态显示的钥匙孔位置（本地坐标）。png 门框大小不同时，在 Inspector 里调这里对齐
 @export var keyhole_offsets: Array[Vector2] = [
 	Vector2(-20, -20), Vector2(0, -20), Vector2(20, -20)
 ]
@@ -76,7 +75,6 @@ func _on_body_exited(body: Node2D) -> void:
 	game_state.clear_prompt(self)
 
 func _draw() -> void:
-	# 解锁后不再显示钥匙孔 / 封印环
 	if unlocked:
 		return
 	if not is_instance_valid(game_state):
@@ -85,24 +83,22 @@ func _draw() -> void:
 	var half := size * 0.5
 	var collected: int = game_state.collected_keys
 
-	# —— 三个钥匙孔（按收集数填色）——
 	for i in keyhole_offsets.size():
 		var p: Vector2 = keyhole_offsets[i]
 		var filled := i < collected
 		var col := keyhole_filled_color if filled else keyhole_empty_color
-		# 孔位：内圆 + 下方的"钥匙杆"
+
 		draw_circle(p, keyhole_radius, col)
 		draw_line(
 			p + Vector2(0, keyhole_radius),
 			p + Vector2(0, keyhole_radius + 8.0),
 			col, 3.0
 		)
-		# 已收集的孔加一圈微光，更显眼
+
 		if filled:
 			draw_arc(p, keyhole_radius + 2.0, 0.0, TAU, 20,
 				Color(1.0, 0.95, 0.70, 0.55), 1.5)
 
-	# —— 红色封印环（脉动）——
 	var seal := 0.5 + 0.5 * sin(_t * 4.0)
 	draw_arc(Vector2.ZERO, half.x * 0.62, 0.0, TAU, 32,
 		Color(seal_color.r, seal_color.g, seal_color.b, 0.35 + 0.30 * seal), 4.0)

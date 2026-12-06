@@ -2,8 +2,6 @@ extends Area2D
 
 @onready var game_state: Node = get_tree().get_first_node_in_group("game_state")
 @export var auto_pickup := true
-@export var prompt_text := "Press E to pick up the key"
-@export var gold := Color(1.0, 0.82, 0.28)
 
 var taken := false
 var _player_inside := false
@@ -20,8 +18,6 @@ func _on_body_entered(body: Node2D) -> void:
 	_player_inside = true
 	if auto_pickup:
 		collect()
-	else:
-		game_state.set_prompt(self, prompt_text)
 
 func _on_body_exited(body: Node2D) -> void:
 	if not body.is_in_group("player"):
@@ -44,7 +40,6 @@ func collect() -> void:
 		return
 	taken = true
 	visible = false
-	# 在 body_entered 信号回调里改 monitoring 会被引擎阻塞，必须延迟到帧末
 	set_deferred("monitoring", false)
 	game_state.clear_prompt(self)
 	game_state.collect_key()
@@ -55,6 +50,3 @@ func reset_key() -> void:
 	set_deferred("monitoring", true)
 	_player_inside = false
 	queue_redraw()
-
-func _draw() -> void:
-	pass

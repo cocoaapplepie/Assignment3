@@ -34,7 +34,6 @@ func _ready() -> void:
 	z_index = 5
 	visible = false
 
-## 每帧由 player.gd 调用：origin=玩家世界坐标，limit_point=射程末端（世界坐标）
 func update_path(origin: Vector2, hit: bool, hit_valid: bool, hit_silent: bool, hit_point: Vector2, has_landing: bool, landing: Vector2, limit_point: Vector2) -> void:
 	_origin = origin
 	_hit = hit
@@ -75,7 +74,6 @@ func _process(delta: float) -> void:
 		_fail = maxf(_fail - delta * 4.0, 0.0)
 		queue_redraw()
 
-## 当前虚线颜色：有效=青蓝，失败=红，无效=灰
 func _line_color() -> Color:
 	if _fail > 0.0:
 		return fail_color.lerp(aim_color, maxf(1.0 - _fail, 0.0)) if _has_valid else fail_color.lerp(invalid_color, maxf(1.0 - _fail, 0.0))
@@ -86,25 +84,20 @@ func _draw() -> void:
 	var to := to_local(_hit_point if _hit else _limit)
 	var col := _line_color()
 
-	# 外发光：宽而淡的实线，保证暗色背景下也能看清
 	draw_line(from, to, Color(col.r, col.g, col.b, glow_alpha), dash_width * 3.0, true)
 
-	# 主虚线（玩家 → 命中点 / 射程末端）
 	draw_dashed_line(from, to, col, dash_width, dash_length, true, true)
 	
-	# 命中非蓝色平台：在命中点画红 × 和警告文字
 	if _hit and not _hit_valid and not _hit_silent:
 		_draw_invalid_target(to_local(_hit_point))
 	if not _has_valid:
 		return
 
-	# 命中点到落点的短虚线（与主虚线区分颜色）
 	var hit_l := to_local(_hit_point)
 	var land_l := to_local(_landing)
 	draw_line(hit_l, land_l, Color(landing_color.r, landing_color.g, landing_color.b, glow_alpha), dash_width * 3.0, true)
 	draw_dashed_line(hit_l, land_l, landing_color, dash_width, dash_length * 0.6, true, true)
 
-	# 落点标记：圆环 + 十字，大小随角色尺寸
 	var p := land_l
 	var r := marker_radius * (1.0 + 0.6 * _flash)
 	draw_arc(p, r, 0.0, TAU, 28, Color(landing_color, 0.95), 2.5, true)
@@ -115,7 +108,6 @@ func _draw() -> void:
 	draw_line(p + Vector2(0, -r - 4), p + Vector2(0, -r + 3), c, 2.0)
 	draw_line(p + Vector2(0, r - 3), p + Vector2(0, r + 4), c, 2.0)
 
-	# 命中成功的扩散光环
 	if _flash > 0.0:
 		var fr := r * (1.0 + 2.2 * (1.0 - _flash))
 		draw_arc(p, fr, 0.0, TAU, 32, Color(1.0, 1.0, 0.85, 0.55 * _flash), 3.0, true)
@@ -124,11 +116,9 @@ func _draw_invalid_target(p: Vector2) -> void:
 	var r := invalid_marker_size
 	var c := invalid_marker_color
 
-	# 红 ×
 	draw_line(p + Vector2(-r, -r), p + Vector2(r, r), c, invalid_marker_line_width, true)
 	draw_line(p + Vector2(r, -r), p + Vector2(-r, r), c, invalid_marker_line_width, true)
 
-	# 警告文字
 	var font: Font = invalid_warning_font if invalid_warning_font != null else ThemeDB.fallback_font
 	if font == null:
 		return

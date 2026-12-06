@@ -10,7 +10,6 @@ signal dialog_closed
 var total_keys: int = 0
 var collected_keys: int = 0
 var dialog_open: bool = false
-## 当前对话的发起者（画框），离开交互范围时可据此自动关闭
 var dialog_owner: Node = null
 
 var _prompt_owner: Object = null
@@ -42,8 +41,6 @@ func kill_player() -> void:
 func complete_level() -> void:
 	level_completed.emit()
 
-## 交互提示采用「持有者」机制：只有当前持有者可以清除提示，
-## 避免钥匙与画框同时在范围内时提示闪烁。
 func set_prompt(owner: Object, text: String) -> void:
 	_prompt_owner = owner
 	prompt_changed.emit(text)
@@ -53,7 +50,6 @@ func clear_prompt(owner: Object) -> void:
 		_prompt_owner = null
 		prompt_changed.emit("")
 
-## owner 用于记录"这段对话是谁打开的"，画框离开交互范围时可以自动关闭自己的对话。
 func request_dialog(speaker: String, lines: PackedStringArray, owner: Node = null) -> void:
 	if dialog_open:
 		return
