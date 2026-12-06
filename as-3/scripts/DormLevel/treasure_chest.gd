@@ -1,29 +1,20 @@
 extends Area2D
 
 @export_group("Manual Labels")
-## 拖入你在节点下手动添加的按键提示 Label（留空则自动查找子节点 PromptLabel）
 @export var prompt_label: Label
-## 拖入你在节点下手动添加的引导台词 Label（留空则自动查找子节点 DialogueLabel）
 @export var dialogue_label: Label
 
 @export_group("Interaction Prompts (English)")
-## 玩家进入区域时的按键提示（留空则保留 PromptLabel 节点里写的文本）
 @export var prompt_text: String = "Press [E]"
-## 按下 E 后显示的引导文字（留空则保留 DialogueLabel 节点里写的文本）
 @export var dialogue_text: String = "Ascend the throne."
 
 @export_group("Interact SFX")
-## 按下 E 触发交互时播放的提示音
 @export var interact_sfx: AudioStream
-## 提示音音量（dB）
 @export var interact_sfx_volume_db: float = 0.0
-## 可选：手动指定 AudioStreamPlayer2D 或 AudioStreamPlayer 节点（留空则自动查找或创建）
 @export var interact_audio: Node
 
 @export_group("Floating Animation")
-## 按键提示上下浮动幅度（像素，设为 0 则不浮动）
 @export var float_amplitude: float = 4.0
-## 上下浮动速度（每秒周期数）
 @export var float_speed: float = 2.5
 
 var _player_in_range: bool = false

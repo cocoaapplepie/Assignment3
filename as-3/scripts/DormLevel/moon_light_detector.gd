@@ -4,33 +4,21 @@ extends Node2D
 @export var min_alpha: float = 0.65
 @export var max_alpha: float = 1.0
 @export var pulse_speed: float = 2.0
-## 灯光透明度低于该值时视为“不可见/不构成照射伤害”
 @export_range(0.0, 0.5, 0.01) var min_lethal_alpha: float = 0.05
-## 判定为“完全隐藏/安全”的遮挡因子阈值
 @export_range(0.5, 1.0, 0.01) var full_hide_threshold: float = 0.99
 
 @export_group("Window & Detection Settings")
-## 可在 Inspector 拖入 CloudLayer；留空则自动查找
 @export var cloud_layer: Node2D
-## 可在 Inspector 拖入 WindowOpenArea；留空则自动查找
 @export var window_open_area: Area2D
-## 勾选 Player 所在物理层 + 云朵（CloudLayer）所在的遮挡层
 @export_flags_2d_physics var detection_mask: int = 0
-## 暴露在有效月光下多久触发死亡
 @export var expose_grace_time: float = 0.12
 
 @export_group("Proximity SFX")
-## 玩家靠近 Moonlight 时播放的音效（不依赖碰撞体进入）
 @export var proximity_sfx: AudioStream
-## 在可听范围内是否循环播放（持续环境/月光音效建议 true；单次提示音设为 false）
 @export var loop_while_near: bool = true
-## 刚好进入可听距离时的最小音量（dB）
 @export var min_volume_db: float = -24.0
-## 贴近 Moonlight 时的最大音量（dB）
 @export var max_volume_db: float = -4.0
-## 能听到声音的最大距离（像素）
 @export var audible_distance: float = 360.0
-## 可选：手动指定 AudioStreamPlayer2D 或 AudioStreamPlayer 节点（留空则自动查找或创建）
 @export var proximity_audio: Node
 
 @onready var raycast: RayCast2D = $RayCast2D
@@ -73,14 +61,14 @@ func _process(_delta: float) -> void:
 	_update_proximity_audio()
 
 func _physics_process(delta: float) -> void:
-	# 1. 安全读取 CloudLayer 的渐隐因子
+	# 1. CloudLayer
 	var hide_factor: float = 0.0
 	if is_instance_valid(cloud_layer) and cloud_layer.has_method("get_light_hide_factor"):
 		var raw_factor: Variant = cloud_layer.call("get_light_hide_factor")
 		if raw_factor is float or raw_factor is int:
 			hide_factor = clampf(float(raw_factor), 0.0, 1.0)
 
-	# 2. 计算当前帧灯光透明度与显隐状态（唯一同步真源）
+	# 2. Caculate Visibility
 	_pulse_time += delta * pulse_speed
 	var wave: float = (sin(_pulse_time) + 1.0) * 0.5
 	var base_alpha: float = lerpf(min_alpha, max_alpha, wave)
@@ -93,7 +81,6 @@ func _physics_process(delta: float) -> void:
 		moon_light.modulate = c
 		moon_light.visible = light_is_visible
 
-	# 3. 灯光不可见、不在窗边光区、或已触发死亡时，立即清零计时并跳过伤害判定
 	if _triggered_death or not light_is_visible or _player_in_window == null or not is_instance_valid(_player_in_window):
 		_exposed_timer = 0.0
 		return
@@ -101,7 +88,6 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(raycast):
 		return
 
-	# 4. 仅在灯光可见且玩家在窗边光区内时，检测是否被云朵遮挡
 	var target_world_pos: Vector2 = _player_in_window.global_position + Vector2(0.0, -12.0)
 	raycast.target_position = raycast.to_local(target_world_pos)
 	raycast.force_raycast_update()
@@ -129,13 +115,12 @@ func _setup_proximity_audio() -> void:
 	if not _is_audio_player(proximity_audio):
 		proximity_audio = get_node_or_null("ProximityAudio")
 	if not _is_audio_player(proximity_audio):
-		# 音量已经按距离手动计算，用普通播放器即可，避免重复衰减
 		var p := AudioStreamPlayer.new()
 		p.name = "ProximityAudio"
 		add_child(p)
 		proximity_audio = p
 
-	var player = proximity_audio   # 不标类型，两种播放器都有 stream / volume_db / play()
+	var player = proximity_audio  
 	player.stream = proximity_sfx
 	player.volume_db = min_volume_db
 	player.autoplay = false

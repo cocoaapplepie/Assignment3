@@ -8,39 +8,24 @@ enum TotemType { LIGHT, WIND, EARTH }
 @export_multiline var dialog_text: String = ""
 
 @export_group("Interaction SFX")
-## 按 E 打开壁画弹窗时播放的音效
 @export var interact_sfx: AudioStream
-## 音效音量（dB）
 @export var sfx_volume_db: float = -5.0
-## 可选：手动指定 AudioStreamPlayer 节点（留空则自动查找或创建）
 @export var sfx_player: AudioStreamPlayer
 
 @export_group("Prompt Settings (Manual Supported)")
-## 勾选后：完全使用你在编辑器里摆好的位置、大小、字体与样式，脚本不覆盖 position 与字号
 @export var manual_prompt_mode: bool = true
-## 手动指定提示 Label 节点（留空则自动查找子节点 PromptLabel）
 @export var prompt_label: Label
-## 仅在 manual_prompt_mode = false 时生效：相对壁画中心的基准偏移
 @export var prompt_offset: Vector2 = Vector2.ZERO
-## 仅在 manual_prompt_mode = false 时生效：自动创建的字号
 @export var prompt_font_size: int = 16
-## 上下浮动幅度（像素，设为 0 则不浮动）
 @export var float_amplitude: float = 6.0
-## 上下浮动速度（每秒周期数）
 @export var float_speed: float = 2.5
 
 @export_group("Custom Dialog Box")
-## 拖入你在编辑器里手动做好背景/样式的对话框节点（Control / PanelContainer / TextureRect 等）
 @export var dialog_box: Control
-## 对话框内显示说话人/壁画名的 Label（可选）
 @export var speaker_label: Label
-## 对话框内显示正文的 Label（可选）
 @export var body_label: Label
-## 对话框内显示正文的 RichTextLabel（可选，与 body_label 二选一或同时填写）
 @export var body_rich_label: RichTextLabel
-## 标题字体大小（可选，<= 0 则保持节点原有字号）
 @export var speaker_font_size: int = 26
-## 正文字体大小（可选，<= 0 则保持节点原有字号）
 @export var body_font_size: int = 16
 
 @export_group("GlowSprite Settings")

@@ -6,9 +6,8 @@ extends Node
 	"res://scenes/CorridorScene/Level.tscn"
 ]
 @export var main_menu_scene: String = "res://scenes/DormScene/main_menu.tscn"
-## 是否连同脚本变量（bool/int/float/String/Vector2 等基础类型）一起保存
+@export var third_level_index: int = 2
 @export var save_script_variables: bool = true
-## 调试日志，确认没问题后可以关掉
 @export var debug_log: bool = true
 
 const SAFE_TYPES := [
@@ -19,19 +18,14 @@ const SAFE_TYPES := [
 var current_level_index: int = 0
 var can_continue: bool = false
 
-## { 关卡索引: 快照 Dictionary }
 var _level_snapshots: Dictionary = {}
-## { 关卡索引: 关卡刚加载时 persist_state 分组里的节点路径 }，用来判断哪些节点被删掉了
 var _initial_persist_paths: Dictionary = {}
-## 当前激活的关卡根节点（兼容加载界面用 add_child 挂关卡的情况）
 var _active_level: Node = null
-## 每次切关 +1，防止旧的恢复协程作用到新场景上
 var _load_token: int = 0
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	# 不管关卡是谁加载的（GameManager / LoadingScreen / 门），都能追踪到
 	get_tree().node_added.connect(_on_node_added)
 	var scene := get_tree().current_scene
 	if scene != null:
@@ -40,7 +34,7 @@ func _ready() -> void:
 			_record_initial_persist(scene, current_level_index)
 
 
-# ==================== 对外接口 ====================
+# ==================== Public API ====================
 
 func is_in_gameplay() -> bool:
 	return _get_active_level_root() != null
@@ -56,8 +50,13 @@ func continue_game() -> void:
 		return
 	get_tree().paused = false
 	var idx := current_level_index
+	if idx == third_level_index:
+		_level_snapshots.erase(idx)
+		_log("Continue game -> Level 3 (%s): restarting from the beginning (no snapshot/key progress restored)" % _get_level_path(idx))
+		_load_level_by_index(idx, false)
+		return
 	var has_snap := _level_snapshots.has(idx)
-	_log("继续游戏 → 关卡 %d（%s）%s" % [idx, _get_level_path(idx), "，有快照" if has_snap else "，无快照"])
+	_log("Continue game -> Level %d (%s)%s" % [idx, _get_level_path(idx), ", with snapshot" if has_snap else ", no snapshot"])
 	_load_level_by_index(idx, has_snap)
 
 func restart_current_level() -> void:
@@ -79,10 +78,14 @@ func return_to_main_menu() -> void:
 	var level := _get_active_level_root()
 	if level != null:
 		current_level_index = _find_level_index(level.scene_file_path)
-		_save_snapshot(level, current_level_index)
+		if current_level_index != third_level_index:
+			_save_snapshot(level, current_level_index)
+		else:
+			_level_snapshots.erase(current_level_index)
+			_log("Returning to main menu: currently in Level 3, skipping snapshot so next Continue starts from the beginning")
 		can_continue = true
 	else:
-		_log("返回主菜单：当前不在任何关卡中，未保存（current_scene=%s）" % _scene_desc())
+		_log("Returning to main menu: not in any level, nothing saved (current_scene=%s)" % _scene_desc())
 	get_tree().paused = false
 	if not main_menu_scene.is_empty() and ResourceLoader.exists(main_menu_scene):
 		get_tree().change_scene_to_file(main_menu_scene)
@@ -92,7 +95,7 @@ func quit_game() -> void:
 	get_tree().quit()
 
 
-# ==================== 关卡追踪 ====================
+# ==================== Level Tracking ====================
 
 func _on_node_added(node: Node) -> void:
 	if node.scene_file_path.is_empty():
@@ -106,7 +109,7 @@ func _on_node_added(node: Node) -> void:
 		node.tree_exiting.connect(_on_level_exiting.bind(node))
 	if not node.is_node_ready():
 		node.ready.connect(_record_initial_persist.bind(node, idx), CONNECT_ONE_SHOT)
-	_log("进入关卡 %d：%s" % [idx, node.scene_file_path])
+	_log("Entered level %d: %s" % [idx, node.scene_file_path])
 
 func _on_level_exiting(node: Node) -> void:
 	if _active_level == node:
@@ -133,29 +136,29 @@ func _sync_level_index() -> void:
 		current_level_index = _find_level_index(level.scene_file_path)
 
 
-# ==================== 保存 ====================
+# ==================== Save ====================
 
 func _save_snapshot(level: Node, idx: int) -> void:
 	var snap: Dictionary = {}
 
-	# 1. 关卡根节点的自定义状态
+	# 1. Custom state from the level root node
 	if level.has_method("get_save_state"):
 		var custom = level.call("get_save_state")
 		if custom is Dictionary:
 			snap["custom"] = custom.duplicate(true)
-	# 2. 关卡根节点的脚本变量
+	# 2. Script variables on the level root node
 	if save_script_variables:
 		snap["root_vars"] = _collect_script_vars(level)
 
-	# 3. 玩家
+	# 3. Player state
 	var player := _find_player_node(level)
 	if player != null:
 		snap["player"] = _capture_player(player)
-		_log("保存玩家：%s  位置 %s" % [level.get_path_to(player), player.global_position])
+		_log("Saved player: %s at position %s" % [level.get_path_to(player), player.global_position])
 	else:
-		_log("⚠ 关卡 %d 找不到玩家节点！请把玩家加入 \"player\" 分组" % idx)
+		_log("Warning: Player node not found in level %d! Please add the player to the \"player\" group" % idx)
 
-	# 4. persist_state 分组的节点
+	# 4. Nodes in the "persist_state" group
 	var nodes_state: Dictionary = {}
 	var existing: Dictionary = {}
 	for n in get_tree().get_nodes_in_group("persist_state"):
@@ -166,7 +169,7 @@ func _save_snapshot(level: Node, idx: int) -> void:
 		nodes_state[rel] = _capture_node(n)
 	snap["nodes"] = nodes_state
 
-	# 5. 已被删掉的节点（比如捡走的道具），恢复时也删掉
+	# 5. Nodes removed since initial load (e.g., collected items)
 	var removed: Array[String] = []
 	for rel in _initial_persist_paths.get(idx, []):
 		if not existing.has(rel):
@@ -174,7 +177,7 @@ func _save_snapshot(level: Node, idx: int) -> void:
 	snap["removed"] = removed
 
 	_level_snapshots[idx] = snap
-	_log("已保存关卡 %d 快照（节点 %d 个，已移除 %d 个）" % [idx, nodes_state.size(), removed.size()])
+	_log("Saved snapshot for level %d (nodes: %d, removed: %d)" % [idx, nodes_state.size(), removed.size()])
 
 func _capture_player(player: Node2D) -> Dictionary:
 	var d: Dictionary = {
@@ -210,10 +213,9 @@ func _capture_node(n: Node) -> Dictionary:
 	return d
 
 
-# ==================== 恢复 ====================
+# ==================== Restore ====================
 
 func _restore_after_load(idx: int, token: int) -> void:
-	# 等新关卡真正进入场景树并完成 _ready（最多等约 5 秒）
 	var level: Node = null
 	for i in 300:
 		await get_tree().process_frame
@@ -224,10 +226,9 @@ func _restore_after_load(idx: int, token: int) -> void:
 			level = cand
 			break
 	if level == null:
-		_log("⚠ 恢复失败：等不到关卡 %d 加载完成" % idx)
+		_log("Warning: Restore failed, timed out waiting for level %d to finish loading" % idx)
 		return
 
-	# 让关卡自己的 _ready / call_deferred / 出生点逻辑先执行完
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	if token != _load_token or not is_instance_valid(level):
@@ -235,9 +236,8 @@ func _restore_after_load(idx: int, token: int) -> void:
 
 	var snap: Dictionary = _level_snapshots.get(idx, {})
 	_apply_snapshot(level, snap)
-	_log("已恢复关卡 %d 快照" % idx)
+	_log("Restored snapshot for level %d" % idx)
 
-	# 有些关卡开场几帧后又会把玩家放回出生点，这里再补一次玩家状态
 	for i in 6:
 		await get_tree().physics_frame
 	if token == _load_token and is_instance_valid(level) and snap.has("player"):
@@ -267,7 +267,7 @@ func _apply_snapshot(level: Node, snap: Dictionary) -> void:
 func _apply_player(level: Node, d: Dictionary) -> void:
 	var player := _find_player_node(level)
 	if player == null:
-		_log("⚠ 恢复时找不到玩家节点")
+		_log("Warning: Player node not found during restore")
 		return
 
 	if d.has("vars"):
@@ -277,7 +277,6 @@ func _apply_player(level: Node, d: Dictionary) -> void:
 	var rot: float = d.get("rot", player.global_rotation)
 
 	if player is RigidBody2D:
-		# 刚体必须通过物理服务器设置位置，否则下一帧会被物理引擎覆盖
 		var rb := player as RigidBody2D
 		var t := Transform2D(rot, pos)
 		PhysicsServer2D.body_set_state(rb.get_rid(), PhysicsServer2D.BODY_STATE_TRANSFORM, t)
@@ -295,7 +294,6 @@ func _apply_player(level: Node, d: Dictionary) -> void:
 			if d.has("up"):
 				cb.up_direction = d["up"]
 
-	# 镜头直接跳到玩家位置，不从出生点慢慢平滑过去
 	var cam := player.get_viewport().get_camera_2d()
 	if cam != null:
 		cam.reset_smoothing()
@@ -316,7 +314,7 @@ func _apply_node(n: Node, d: Dictionary) -> void:
 		(n as Area2D).set_deferred("monitoring", d["monitoring"])
 
 
-# ==================== 工具函数 ====================
+# ==================== Helpers ====================
 
 func _collect_script_vars(obj: Object) -> Dictionary:
 	var out: Dictionary = {}
@@ -333,22 +331,18 @@ func _apply_script_vars(obj: Object, vars: Dictionary) -> void:
 		obj.set(k, vars[k])
 
 func _find_player_node(root: Node) -> Node2D:
-	# 第 1 优先：player 分组（推荐做法）
 	for p in get_tree().get_nodes_in_group("player"):
 		if p is Node2D and is_instance_valid(p) and (p == root or root.is_ancestor_of(p)):
 			return p as Node2D
-	# 第 2：名字带 player 的物理体
 	var found := _find_node_recursive(root, true, true)
 	if found != null:
 		return found
-	# 第 3：名字带 player 的 Node2D（排除出生点、镜头、精灵）
 	found = _find_node_recursive(root, false, true)
 	if found != null:
 		return found
-	# 第 4：第一个 CharacterBody2D / RigidBody2D
 	found = _find_node_recursive(root, true, false)
 	if found != null:
-		_log("⚠ 按名字找不到玩家，暂时使用 %s。建议把玩家加入 \"player\" 分组" % found.name)
+		_log("Warning: Player not found by name, temporarily using %s. Consider adding the player to the \"player\" group" % found.name)
 	return found
 
 func _find_node_recursive(node: Node, need_body: bool, need_name: bool) -> Node2D:
@@ -372,18 +366,18 @@ func _get_level_path(index: int) -> String:
 
 func _load_level_by_index(index: int, restore: bool = false) -> void:
 	if level_scenes.is_empty():
-		push_warning("GameManager: level_scenes 为空，无法加载关卡。")
+		push_warning("GameManager: level_scenes is empty, cannot load level.")
 		return
 	current_level_index = clampi(index, 0, level_scenes.size() - 1)
 	var path := level_scenes[current_level_index]
 	if path.is_empty() or not ResourceLoader.exists(path):
-		push_error("GameManager: 关卡路径不存在 -> " + path)
+		push_error("GameManager: Level path does not exist -> " + path)
 		return
 	_load_token += 1
 	var token := _load_token
 	var err := get_tree().change_scene_to_file(path)
 	if err != OK:
-		push_error("GameManager: 切换场景失败 %s，错误码 %d" % [path, err])
+		push_error("GameManager: Failed to change scene to %s, error code %d" % [path, err])
 		return
 	if restore:
 		_restore_after_load(current_level_index, token)

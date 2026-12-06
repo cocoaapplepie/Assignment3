@@ -9,39 +9,25 @@ enum MoveAxis { NONE, HORIZONTAL, VERTICAL }
 
 @export_group("Grab & Jump Off")
 @export var prompt_text: String = ""
-## 抓住链条时的垂直偏移（正数=更低/偏下，负数=更高/偏上）
 @export var grab_y_offset: float = 110.0
 @export var jump_off_up_force: float = 340.0
 @export var jump_off_side_force: float = 160.0
 
 @export_group("Proximity SFX")
-## 玩家在指定距离内能听到的锁链音效（如铁链晃动/摩擦声）
 @export var proximity_sfx: AudioStream
-## 在距离内是否循环播放（持续环境/晃动声建议 true；单次提示音设为 false）
 @export var loop_while_near: bool = false
-## 刚好进入可听距离时的最小音量（dB）
 @export var min_volume_db: float = 0.0
-## 贴近锁链时的最大音量（dB）
 @export var max_volume_db: float = 0.0
-## 能听到声音的最大距离（像素，独立于碰撞体大小）
 @export var audible_distance: float = 500.0
-## 音量淡入/淡出时长（秒，0 表示直接生效）
 @export var fade_duration: float = 0.0
-## 可选：手动指定 AudioStreamPlayer2D 或 AudioStreamPlayer 节点（留空则自动查找或创建）
 @export var proximity_audio: Node
 
 @export_group("Prompt Label Settings")
-## 勾选后：完全使用你在锁链下手动摆好的 PromptLabel 位置与样式，脚本不覆盖 position 与字号
 @export var manual_prompt_mode: bool = false
-## 手动指定提示 Label 节点（留空则自动查找子节点 PromptLabel；若不存在且未开启手动模式会自动创建）
 @export var prompt_label: Label
-## 仅在 manual_prompt_mode = false 时生效：相对锁链中心的基准偏移
 @export var prompt_offset: Vector2 = Vector2(0.0, -42.0)
-## 仅在 manual_prompt_mode = false 时生效：自动创建的字号
 @export var prompt_font_size: int = 16
-## 上下浮动幅度（像素，设为 0 则不浮动）
 @export var float_amplitude: float = 4.0
-## 上下浮动速度（每秒周期数）
 @export var float_speed: float = 2.5
 
 var _start_pos: Vector2
@@ -143,9 +129,9 @@ func _update_proximity_audio() -> void:
 		if not loop_while_near and _one_shot_played_in_range:
 			return
 
-		player.volume_db = target_db          # 每帧只更新音量
+		player.volume_db = target_db          
 		if not player.playing:
-			if player.stream != proximity_sfx:  # 只在不同的时候才赋值
+			if player.stream != proximity_sfx:
 				player.stream = proximity_sfx
 			print("Chain play sfx, dist=", dist)
 			player.play()

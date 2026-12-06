@@ -1,11 +1,8 @@
 extends Node2D
 
 @export_group("Ghost Fire Animation")
-## 鬼火循环动画名称
 @export var fire_anim_name: StringName = &"default"
-## 鬼火轻微上下浮动幅度（像素，设为 0 则纯靠序列帧动画）
 @export var float_amplitude: float = 3.0
-## 鬼火浮动速度
 @export var float_speed: float = 2.5
 
 @onready var fire_anim: AnimatedSprite2D = get_node_or_null("FireAnim") as AnimatedSprite2D

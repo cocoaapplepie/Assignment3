@@ -10,11 +10,11 @@ var restart_btn: BaseButton
 var skip_next_btn: BaseButton
 var quit_btn: BaseButton
 
-var _last_in_game: int = -1 # 用于只在状态变化时打印日志
+var _last_in_game: int = -1 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	layer = 100 # 保证绘制在关卡内所有 UI 之上
+	layer = 100 
 
 	top_bar = get_node_or_null("TopBar") as Control
 	menu_button = get_node_or_null("TopBar/MenuButton") as BaseButton
@@ -68,12 +68,11 @@ func _check_nodes() -> void:
 func _process(_delta: float) -> void:
 	var in_game := _is_in_gameplay()
 
-	# 状态变化时打印一次，便于排查
 	var state := 1 if in_game else 0
 	if state != _last_in_game:
 		_last_in_game = state
 		var cur := get_tree().current_scene
-		print("[HUD] 当前场景：", cur.scene_file_path if cur else "<null>", "  是否在关卡中：", in_game)
+		print("[HUD] Current Scene：", cur.scene_file_path if cur else "<null>", "  In Level or Not：", in_game)
 
 	if is_instance_valid(top_bar):
 		top_bar.visible = in_game
@@ -81,7 +80,6 @@ func _process(_delta: float) -> void:
 		_set_paused(false)
 
 func _unhandled_input(event: InputEvent) -> void:
-	# 按 Esc 也能暂停/继续
 	if event.is_action_pressed("ui_cancel") and _is_in_gameplay():
 		_set_paused(not get_tree().paused)
 		get_viewport().set_input_as_handled()

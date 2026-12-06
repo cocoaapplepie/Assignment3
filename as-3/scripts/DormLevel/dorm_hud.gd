@@ -19,7 +19,7 @@ func _ready() -> void:
 
 	_game_state = get_tree().get_first_node_in_group("game_state")
 	if not is_instance_valid(_game_state):
-		push_warning("HUD: 未找到 game_state 分组节点")
+		push_warning("HUD: game_state Not Found")
 		return
 
 	if _game_state.has_signal("prompt_changed") and not _game_state.prompt_changed.is_connected(_on_prompt_changed):

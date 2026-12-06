@@ -1,28 +1,18 @@
 extends Area2D
 
-## 传送到的目标 Marker2D 节点（在 Inspector 中拖入场景里的 Marker2D）
 @export var target_marker: Marker2D
-## 若玩家有 teleport(pos) 方法，是否优先调用（推荐开启，可顺便重置速度/状态）
 @export var use_player_teleport: bool = true
-## 传送冷却时间（秒），防止落点紧挨传送门时反复触发
 @export var cooldown: float = 0.35
 
 @export_group("Portal SFX")
-## 按 E 触发传送时播放的音效
 @export var portal_sfx: AudioStream
-## 音效音量（dB）
 @export var sfx_volume_db: float = -3.0
-## 可选：手动指定 AudioStreamPlayer 节点（留空则自动查找或创建）
 @export var sfx_player: AudioStreamPlayer
 
 @export_group("Floating Prompt Label")
-## 拖入你在节点下手动添加的 Label（留空则自动查找子节点 PromptLabel）
 @export var prompt_label: Label
-## 浮动提示文本（默认单个 "E"）
 @export var prompt_text: String = "E"
-## 上下浮动幅度（像素，设为 0 则不浮动）
 @export var float_amplitude: float = 5.0
-## 上下浮动速度（每秒周期数）
 @export var float_speed: float = 2.5
 
 var _player_in_range: bool = false
@@ -66,7 +56,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _player_body == null or not is_instance_valid(_player_body):
 		return
 	if target_marker == null or not is_instance_valid(target_marker):
-		push_warning("PortalInLevel: 未设置有效的 target_marker")
+		push_warning("PortalInLevel: Not Srt Valid target_marker")
 		return
 
 	_cooling_down = true

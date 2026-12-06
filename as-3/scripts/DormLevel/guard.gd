@@ -1,25 +1,16 @@
 extends Node2D
 
 @export_group("Guard Breath Light")
-## 呼吸光最低透明度（建议 > 0，保证始终可见、无不可见时间）
 @export_range(0.05, 1.0, 0.01) var min_alpha: float = 0.45
-## 呼吸光最高透明度
 @export_range(0.05, 1.0, 0.01) var max_alpha: float = 0.95
-## 呼吸频率/速度
 @export var pulse_speed: float = 2.0
 
 @export_group("Beam Height (Keep Width Fixed)")
-## 光束投射方向：默认向下 (0, 1)；若光束向上照改为 (0, -1)
 @export var beam_direction: Vector2 = Vector2.DOWN
-## 呼吸时最短光束高度（像素）
 @export var min_beam_height: float = 120.0
-## 呼吸时最长光束高度（像素）
 @export var max_beam_height: float = 260.0
-## BeamSprite 贴图在未拉伸时的原始高度（像素，即贴图自身的 height）
 @export var base_sprite_height: float = 64.0
-## 是否让光束高度随 RayCast2D 撞到地面/障碍物时自动缩短
 @export var clip_by_raycast: bool = true
-## 是否让 RayCast2D 长度与当前呼吸高度同步
 @export var sync_raycast_length: bool = true
 
 @onready var beam_sprite: Sprite2D = get_node_or_null("BeamSprite") as Sprite2D
@@ -60,12 +51,12 @@ func _update_beam_and_light(delta: float) -> void:
 	_pulse_time += delta * pulse_speed
 	var wave: float = (sin(_pulse_time) + 1.0) * 0.5
 
-	# 1. 计算当前呼吸目标高度
+	# 1. Breathe Hight
 	var low_h: float = minf(min_beam_height, max_beam_height)
 	var high_h: float = maxf(min_beam_height, max_beam_height)
 	var current_height: float = lerpf(low_h, high_h, wave)
 
-	# 2. 若有 RayCast2D 且开启遮挡截断，则按实际射线碰撞距离缩短光束高度
+	# 2. Raycast detection
 	if clip_by_raycast and is_instance_valid(raycast):
 		if sync_raycast_length:
 			raycast.target_position = raycast.to_local(raycast.global_position + dir * current_height)
@@ -74,7 +65,7 @@ func _update_beam_and_light(delta: float) -> void:
 			var hit_dist: float = raycast.global_position.distance_to(raycast.get_collision_point())
 			current_height = minf(current_height, maxf(hit_dist, 0.0))
 
-	# 3. 保持光束宽度（scale.x）不变，仅改变高度（scale.y）与纵向偏移
+	# 3. Keep Light Width
 	if is_instance_valid(beam_sprite):
 		beam_sprite.visible = true
 		var low_a: float = maxf(minf(min_alpha, max_alpha), 0.05)
@@ -88,7 +79,6 @@ func _update_beam_and_light(delta: float) -> void:
 		beam_sprite.position = _base_beam_sprite_pos + dir * (current_height * 0.5)
 		beam_sprite.scale = Vector2(_base_beam_sprite_scale_x, height_scale)
 
-	# 4. 同步 BeamArea 的高度（size.y）与中心位置，保持宽度（size.x）不变
 	if is_instance_valid(beam_area):
 		beam_area.position = _base_area_pos + dir * (current_height * 0.5)
 		var shape_node := beam_area.get_node_or_null("CollisionShape2D") as CollisionShape2D
