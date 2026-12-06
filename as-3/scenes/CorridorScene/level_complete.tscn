@@ -82,7 +82,7 @@ theme_override_colors/font_outline_color = Color(1.129, 0.923, 0.568, 1)
 theme_override_constants/outline_size = 5
 theme_override_fonts/font = ExtResource("2_rt7tf")
 theme_override_font_sizes/font_size = 30
-text = "Congratulations on completing the level!"
+text = "Congratulations on completing the game!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -96,7 +96,7 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxTexture_6u4gx")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ki7m1")
 theme_override_styles/hover = SubResource("StyleBoxTexture_k0di6")
-text = "Restart Level 1: Dorm"
+text = "Restart Level 1: Light"
 
 [node name="BtnLevel2" type="Button" parent="CenterContainer/VBoxContainer" unique_id=92627526]
 custom_minimum_size = Vector2(420, 60)
@@ -108,7 +108,7 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxTexture_rt7tf")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_4nwuk")
 theme_override_styles/hover = SubResource("StyleBoxTexture_k36ri")
-text = "Restart Level 2: Library"
+text = "Restart Level 2: Wind"
 
 [node name="BtnLevel3" type="Button" parent="CenterContainer/VBoxContainer" unique_id=215759100]
 custom_minimum_size = Vector2(420, 60)
@@ -120,4 +120,4 @@ theme_override_font_sizes/font_size = 18
 theme_override_styles/normal = SubResource("StyleBoxTexture_q6mrr")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_vjr1r")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ur0mc")
-text = "Restart Level 3: Corridor"
+text = "Restart Level 3: Earth"
