@@ -7,9 +7,8 @@ extends CanvasLayer
 var _target_path: String = ""
 var _is_loading: bool = false
 var _elapsed_time: float = 0.0
-var _min_display_time: float = 3.5  # 稍微延长到 2 秒，让玩家看清两三次重力翻转
+var _min_display_time: float = 3.5 
 
-# 重力翻转动画参数
 var _flip_timer: float = 0.0
 var _is_ceiling: bool = false
 const FLOOR_Y: float = 160.5
@@ -49,7 +48,6 @@ func _process(delta: float) -> void:
 	_elapsed_time += delta
 	_flip_timer += delta
 	
-	# 1. 每隔 0.55 秒触发一次重力反转：小人上下倒置并迅速吸向另一侧平台
 	if _flip_timer >= 0.7:
 		_flip_timer = 0.0
 		_is_ceiling = not _is_ceiling
@@ -59,18 +57,15 @@ func _process(delta: float) -> void:
 			var flip_tween := create_tween()
 			flip_tween.tween_property(witch_anim, "position:y", target_y, 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			
-	# 2. 动态省略号
 	var dot_count := int(_elapsed_time * 3.0) % 4
 	loading_label.text = "Loading" + ".".repeat(dot_count)
 	
-	# 3. 进度条更新
 	var progress: Array = []
 	var status := ResourceLoader.load_threaded_get_status(_target_path, progress)
 	var real_progress: float = progress[0] * 100.0 if progress.size() > 0 else 0.0
 	var fake_progress: float = min((_elapsed_time / _min_display_time) * 100.0, 100.0)
 	progress_bar.value = min(real_progress, fake_progress)
 	
-	# 4. 加载完成切换场景
 	if status == ResourceLoader.THREAD_LOAD_LOADED and _elapsed_time >= _min_display_time:
 		progress_bar.value = 100.0
 		_is_loading = false

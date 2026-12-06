@@ -16,4 +16,4 @@ func _process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("mount_broom"):
 		body.mount_broom()
-		queue_free() # 玩家骑上扫帚后，场景里的道具扫帚消失
+		queue_free()

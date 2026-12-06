@@ -13,7 +13,6 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("die"):
-		# 如果没有穿透状态，直接死亡；如果有，则放行
 		if not body.can_phase:
 			body.die()
 

@@ -23,7 +23,6 @@ func _on_body_entered(body: Node) -> void:
 			tween.tween_property(fade_overlay, "modulate:a", 1.0, 0.8)
 			await tween.finished
 		GravityLoadingScreen.load_scene(target_scene_path)
-		# 如果项目有全局单例 SceneTransition（见下方），可记录目标出生点
 		if Engine.has_singleton("SceneTransition") or get_node_or_null("/root/SceneTransition") != null:
 			get_node("/root/SceneTransition").next_spawn_name = target_spawn_name
 		call_deferred("_switch_scene")

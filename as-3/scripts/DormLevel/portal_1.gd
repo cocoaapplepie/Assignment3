@@ -4,23 +4,15 @@ extends Area2D
 @export var target_spawn_name: String = "SpawnFromDorm"
 
 @export_group("Portal SFX")
-## 按 E 触发传送时播放的音效（可拖入 res://scenes/DormScene/portal.mp3）
 @export var portal_sfx: AudioStream
-## 音效音量（dB）
 @export var sfx_volume_db: float = -3.0
-## 触发后等待多少秒再切换场景（若音效较长可调大；设为 0.0 则立即切换）
 @export var switch_delay: float = 0.25
-## 可选：手动指定 AudioStreamPlayer 节点（留空则自动查找或创建）
 @export var sfx_player: AudioStreamPlayer
 
 @export_group("Floating Prompt Label")
-## 拖入你在节点下手动添加的 Label（留空则自动查找子节点 PromptLabel）
 @export var prompt_label: Label
-## 浮动提示文本（默认单个 "E"）
 @export var prompt_text: String = "Press [E]"
-## 上下浮动幅度（像素，设为 0 则不浮动）
 @export var float_amplitude: float = 3.0
-## 上下浮动速度（每秒周期数）
 @export var float_speed: float = 1.0
 
 var _player_in_range: bool = false

@@ -12,15 +12,12 @@ var initial_speed: float
 var is_active: bool = true
 
 func _ready() -> void:
-	# 同时加入两个分组：potions 负责显隐刷新，resettable 负责位置与动作同步
 	add_to_group("potions")
 	add_to_group("resettable")
 	
 	initial_position = position
 	initial_speed = speed
 	
-		
-	# 给光晕加上持续呼吸缩放效果（基于你在编辑器里设好的初始缩放比例）
 	if glow:
 		var base_scale: Vector2 = glow.scale
 		var tween = create_tween().set_loops()
@@ -33,7 +30,6 @@ func _physics_process(delta: float) -> void:
 		
 	position.y += speed * delta
 	
-	# 到达上下幅度边界后反向移动
 	if position.y <= initial_position.y - move_range:
 		position.y = initial_position.y - move_range
 		speed = abs(speed)
@@ -45,21 +41,17 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("activate_phase"):
 		magic_SFX.play()
 		body.activate_phase()
-		# hide() 会连同子节点 Glow 一起隐藏
 		hide()
 		collision.set_deferred("disabled", true)
 
-# 由 potions 分组调用：恢复显示与碰撞
 func reset_potion() -> void:
 	show()
 	collision.set_deferred("disabled", false)
 
-# 由 resettable 分组调用：回到初始位置并等待按空格起飞
 func reset_and_pause() -> void:
 	position = initial_position
 	speed = initial_speed
 	is_active = false
 
-# 由 resettable 分组调用：按下空格后同步开始移动
 func resume_moving() -> void:
 	is_active = true
